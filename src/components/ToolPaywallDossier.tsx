@@ -284,18 +284,18 @@ export default function ToolPaywallDossier({
 
             <div className="space-y-1.5 text-[11px] font-mono text-slate-300">
               {sampleLines?.map((s, idx) => (
-                <div key={idx} className="flex justify-between">
-                  <span className="text-slate-400">{s.label}:</span>
-                  <span className="text-white font-semibold tabular-nums">{s.value}</span>
+                <div key={idx} className="flex justify-between gap-2 items-baseline">
+                  <span className="text-slate-400 min-w-0 break-all sm:break-normal">{s.label}:</span>
+                  <span className="text-white font-semibold tabular-nums shrink-0 whitespace-nowrap">{s.value}</span>
                 </div>
               ))}
-              <div className="flex justify-between pt-1 border-t border-slate-800">
-                <span className="text-slate-400">Demand_Letter_Suite.docx</span>
-                <span className="text-emerald-400">Editable</span>
+              <div className="flex justify-between gap-2 items-baseline pt-1 border-t border-slate-800">
+                <span className="text-slate-400 min-w-0 break-all sm:break-normal">Demand_Letter_Suite.docx</span>
+                <span className="text-emerald-400 shrink-0 whitespace-nowrap">Editable</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400">Deposit_Depreciation_Audit.xlsx</span>
-                <span className="text-[#c8a24a]">Formulas</span>
+              <div className="flex justify-between gap-2 items-baseline">
+                <span className="text-slate-400 min-w-0 break-all sm:break-normal">Deposit_Depreciation_Audit.xlsx</span>
+                <span className="text-[#c8a24a] shrink-0 whitespace-nowrap">Formulas</span>
               </div>
             </div>
 
@@ -358,6 +358,15 @@ export default function ToolPaywallDossier({
             {dynamicAmount ? `Download ${dynamicAmount} Recovery & Demand Suite` : title}
           </h3>
           <p className="text-sm text-slate-300">{desc}</p>
+
+          {/* Trust Anchor Strip */}
+          <div className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-emerald-950/70 border border-emerald-500/40 px-3 py-1.5 text-[11px] font-semibold text-emerald-200">
+            <span>🔒 100% Private</span>
+            <span className="text-emerald-500/60">·</span>
+            <span>Zero Subscription Trap (vs. LawDepot/DoNotPay)</span>
+            <span className="text-emerald-500/60">·</span>
+            <span>Instant State Demand Letter Preview</span>
+          </div>
 
           {/* Free vs VIP Contrast Box */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">

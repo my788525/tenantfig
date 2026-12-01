@@ -139,6 +139,10 @@ export default function JunkFeeAuditCalc() {
           <div><strong className="text-white">Total Disputed Lease-Term Fees:</strong> ${result.totalUndisclosed.toLocaleString()} (${result.annualRecurring.toLocaleString()} recurring + ${oneTimeUndisclosed.toLocaleString()} one-time)</div>
         </div>
 
+        <div className="rounded-xl bg-emerald-950/60 border border-emerald-500/35 px-3 py-2 text-[11px] font-semibold text-emerald-200">
+          🔒 100% Private · Zero Subscription Trap (vs. LawDepot/DoNotPay) · Instant State Demand Letter Preview
+        </div>
+
         <pre className="bg-slate-950/90 border border-slate-800 rounded-xl p-4 text-[11px] font-mono text-slate-200 whitespace-pre-wrap leading-relaxed">
           {result.notice}
         </pre>

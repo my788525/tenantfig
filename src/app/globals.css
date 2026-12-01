@@ -36,18 +36,18 @@ body {
 .container-page {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding-inline: 1.25rem;
 }
 
 @media (min-width: 640px) {
   .container-page {
-    padding: 0 1.5rem;
+    padding-inline: 1.5rem;
   }
 }
 
 @media (min-width: 1024px) {
   .container-page {
-    padding: 0 2rem;
+    padding-inline: 2rem;
   }
 }
 

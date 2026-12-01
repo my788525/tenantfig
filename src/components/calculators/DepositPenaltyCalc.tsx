@@ -578,6 +578,9 @@ Sincerely,
                 <span>✓ Pre-filled with your {fmt(results.totalClaim)} claim</span>
                 <span>✓ Instant .DOCX + .XLSX + Printable PDF</span>
               </div>
+              <div className="mt-1.5 text-[10px] font-sans font-semibold text-emerald-800 bg-emerald-100/80 border border-emerald-300 rounded-full px-3 py-0.5">
+                100% Private · Zero Subscription Trap (vs. LawDepot/DoNotPay) · Instant State Demand Letter Preview
+              </div>
             </div>
           </div>
         </div>
