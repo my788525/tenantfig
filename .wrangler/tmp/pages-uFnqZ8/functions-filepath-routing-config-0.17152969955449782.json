@@ -1,0 +1,29 @@
+{
+  "routes": [
+    {
+      "routePath": "/api/ai-letter",
+      "mountPath": "/api",
+      "method": "OPTIONS",
+      "module": [
+        "api/ai-letter.ts:onRequestOptions"
+      ]
+    },
+    {
+      "routePath": "/api/ai-letter",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/ai-letter.ts:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/geo",
+      "mountPath": "/api",
+      "method": "GET",
+      "module": [
+        "api/geo.ts:onRequestGet"
+      ]
+    }
+  ],
+  "baseURL": "/"
+}

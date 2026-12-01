@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import EmailNumbersButton from '@/components/EmailNumbersButton';
 
 interface StatutoryBriefBoxProps {
   title: string;
@@ -56,7 +57,14 @@ export default function StatutoryBriefBox({
             <h3 className="text-lg font-extrabold text-[#0f2747] mt-0.5">{title}</h3>
             <p className="text-xs font-mono text-slate-500 mt-0.5">Authority: {citation}</p>
           </div>
-          <div className="no-print flex flex-wrap gap-2">
+          <div className="no-print flex flex-wrap items-start gap-2">
+            <EmailNumbersButton
+              title={title}
+              jurisdiction={jurisdiction}
+              amount={metrics.find((m) => m.highlight)?.value || metrics[0]?.value || ''}
+              summary={threeLineSummary}
+              variant="light"
+            />
             <button
               type="button"
               onClick={handleCopySummary}

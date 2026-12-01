@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { TENANT_STATUTES_2026 } from '@/data/tenant_statutes_2026';
 import StatutoryBriefBox from '@/components/StatutoryBriefBox';
 import ToolPaywallDossier from '@/components/ToolPaywallDossier';
+import { saveProPrefill } from '@/lib/proPrefill';
 
 export default function SmallClaimsRoiCalc() {
   const [stateCode, setStateCode] = useState('CA');
@@ -67,6 +68,15 @@ export default function SmallClaimsRoiCalc() {
   }, [statute, principalWithheld, statutoryEligible, prepHours, hourlyRate, winProbPct]);
 
   const fmt = (n: number) => `$${n.toLocaleString('en-US')}`;
+
+  useEffect(() => {
+    saveProPrefill({
+      amount: fmt(results.cappedClaim),
+      state: statute.name,
+      calcTitle: `${statute.name} Small Claims ROI (${results.roiPct}% net ROI)`,
+      issueSummary: `Pre-suit Small Claims demand for ${fmt(principalWithheld)} withheld deposit (${fmt(results.cappedClaim)} capped statutory claim, ${fmt(results.filingFee)} filing fee).`,
+    });
+  }, [results.cappedClaim, results.roiPct, results.filingFee, statute.name, principalWithheld]);
 
   const noticeText = `FINAL PRE-SUIT SMALL CLAIMS NOTICE
 Jurisdiction: ${statute.name} Small Claims Court (Limit: ${fmt(statute.smallClaimsLimitUsd)})

@@ -1,7 +1,9 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import IcsDeadlineButton from '@/components/IcsDeadlineButton';
+import EmailNumbersButton from '@/components/EmailNumbersButton';
+import { saveProPrefill } from '@/lib/proPrefill';
 
 export default function JunkFeeAuditCalc() {
   const [state, setState] = useState<'IL' | 'CA' | 'NY' | 'CO' | 'OTHER'>('IL');
@@ -34,6 +36,15 @@ export default function JunkFeeAuditCalc() {
 
     return { annualRecurring, totalUndisclosed, voidable, recoverable, statute, notice };
   }, [state, monthlyUndisclosed, oneTimeUndisclosed, leaseMonths, onPageOne]);
+
+  useEffect(() => {
+    saveProPrefill({
+      amount: `$${result.recoverable.toLocaleString()}`,
+      state: state === 'IL' ? 'Illinois' : state === 'CA' ? 'California' : state === 'NY' ? 'New York' : state === 'CO' ? 'Colorado' : 'United States',
+      calcTitle: `2027 Rental Junk-Fee Audit ($${result.totalUndisclosed.toLocaleString()} disputed)`,
+      issueSummary: `Undisclosed mandatory fees ($${monthlyUndisclosed}/mo x ${leaseMonths} mo + $${oneTimeUndisclosed} one-time) under ${result.statute}.`,
+    });
+  }, [result.recoverable, result.totalUndisclosed, result.statute, state, monthlyUndisclosed, leaseMonths, oneTimeUndisclosed]);
 
   const copyNotice = () => {
     navigator.clipboard?.writeText(result.notice).catch(() => {});
@@ -132,7 +143,7 @@ export default function JunkFeeAuditCalc() {
           {result.notice}
         </pre>
 
-        <div className="flex flex-wrap gap-3 no-print">
+        <div className="flex flex-wrap items-start gap-3 no-print">
           <button
             type="button"
             onClick={copyNotice}
@@ -140,6 +151,13 @@ export default function JunkFeeAuditCalc() {
           >
             {copied ? '✓ Copied Fee Demand' : 'Copy Free Fee Objection Notice'}
           </button>
+          <EmailNumbersButton
+            title="2027 Rental Junk-Fee Audit"
+            jurisdiction={state}
+            amount={`$${result.recoverable.toLocaleString()}`}
+            summary={result.notice}
+            variant="dark"
+          />
           <button
             type="button"
             onClick={() => window.print()}
@@ -154,6 +172,35 @@ export default function JunkFeeAuditCalc() {
             url="https://tenantfig.com/calculators/2027-rental-junk-fee-audit/"
             label="Add 14-Day Deadline (.ics)"
           />
+        </div>
+
+        <div className="rounded-xl bg-[#0f2747] border border-[#c8a24a]/50 p-4 space-y-3 no-print">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div className="text-[10px] font-mono uppercase tracking-wider text-[#e2be68] font-bold">
+                7-FILE STATUTORY RECOVERY BUNDLE · ONLY $9.90
+              </div>
+              <div className="text-sm font-extrabold text-white">
+                21-Day Security Deposit Demand Letter &amp; Itemized Deduction Rebuttal Kit (2027)
+              </div>
+            </div>
+            <a
+              href="https://checkout.dodopayments.com/buy/pdt_0NszjPtYBALqTp2fjXLnN?src=tenantfig_calculators_JunkFeeAuditCalc&redirect_url=https%3A%2F%2Ftenantfig.com%2Ftoolkits%2F%3Fstatus%3Dsuccess"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-offer-action="buy"
+              data-offer-id="pdt_0NszjPtYBALqTp2fjXLnN"
+              className="inline-flex items-center justify-center rounded-xl bg-[#059669] hover:bg-emerald-500 px-4 py-2.5 text-xs font-black text-white transition no-underline shadow shrink-0"
+            >
+              Download 7-File Kit ($9.90) →
+            </a>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] text-slate-200">
+            <div>✓ 2x/3x Certified Mail Demand Letter .DOCX</div>
+            <div>✓ Carpet/Paint Depreciation .XLSX</div>
+            <div>✓ 50-State Statutory DB</div>
+            <div>✓ Small Claims Playbook .PDF</div>
+          </div>
         </div>
       </div>
     </div>

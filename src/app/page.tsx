@@ -7,6 +7,7 @@ import { CASE_STUDIES_2026, GUIDES_2026 } from '@/data/cases_and_guides';
 import { JsonLd, faqJsonLd } from '@/components/JsonLd';
 import ToolPaywallDossier from '@/components/ToolPaywallDossier';
 import HiddenTrapsCallout from '@/components/HiddenTrapsCallout';
+import TenantStatutoryMatrix from '@/components/TenantStatutoryMatrix';
 
 export const metadata: Metadata = {
   alternates: {
@@ -221,6 +222,9 @@ export default function HomePage() {
       <section className="container-page pb-4">
         <ToolPaywallDossier />
       </section>
+
+      {/* 2026 10-State Tenant Deposit & Notice Statutory Matrix */}
+      <TenantStatutoryMatrix />
 
       {/* Real-Ledger Case Studies */}
       <section className="bg-white border-y border-slate-200 py-12">

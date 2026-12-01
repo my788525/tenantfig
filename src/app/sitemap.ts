@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/calculators/deduction-invoice-auditor/',
     '/states/',
     '/cities/',
+    '/reports/2026-us-50-state-tenant-rights-and-notice-index/',
     '/cases/',
     '/pitfalls/',
     '/guides/',
@@ -49,6 +50,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85
   }));
 
+  const top10DemandSlugs = [
+    'california',
+    'texas',
+    'florida',
+    'new-york',
+    'illinois',
+    'pennsylvania',
+    'ohio',
+    'georgia',
+    'north-carolina',
+    'washington'
+  ];
+
+  const demandRoutes: MetadataRoute.Sitemap = top10DemandSlugs.map((slug) => ({
+    url: `${BASE}/states/${slug}/demand-letter/`,
+    lastModified: '2026-11-30',
+    changeFrequency: 'monthly',
+    priority: 0.85
+  }));
+
   const cityRoutes: MetadataRoute.Sitemap = CITY_RENT_CAPS_2026.map((c) => ({
     url: `${BASE}/cities/${c.slug}/`,
     lastModified: '2026-10-25',
@@ -70,5 +91,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85
   }));
 
-  return [...routes, ...stateRoutes, ...cityRoutes, ...caseRoutes, ...guideRoutes];
+  return [...routes, ...stateRoutes, ...demandRoutes, ...cityRoutes, ...caseRoutes, ...guideRoutes];
 }

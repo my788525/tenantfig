@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { TENANT_STATUTES_2026 } from '@/data/tenant_statutes_2026';
 import StatutoryBriefBox from '@/components/StatutoryBriefBox';
 import ToolPaywallDossier from '@/components/ToolPaywallDossier';
+import { saveProPrefill } from '@/lib/proPrefill';
 
 export default function LeaseBreakCalc() {
   const [stateCode, setStateCode] = useState('CA');
@@ -61,6 +62,15 @@ export default function LeaseBreakCalc() {
   }, [monthlyRent, monthsRemaining, buyoutFee, expectedVacancyDays, relettingCost]);
 
   const fmt = (n: number) => `$${n.toLocaleString('en-US')}`;
+
+  useEffect(() => {
+    saveProPrefill({
+      amount: fmt(results.savingsVsGross),
+      state: statute.name,
+      calcTitle: `${statute.name} Lease-Break Mitigation (${monthsRemaining} mo @ ${fmt(monthlyRent)}/mo)`,
+      issueSummary: `Early lease surrender with ${expectedVacancyDays}d projected vacancy (${fmt(results.totalMitigatedCost)} mitigated liability vs. ${fmt(buyoutFee)} buyout fee).`,
+    });
+  }, [results.savingsVsGross, results.totalMitigatedCost, statute.name, monthsRemaining, monthlyRent, expectedVacancyDays, buyoutFee]);
 
   const noticeText = `NOTICE OF EARLY LEASE SURRENDER & STATUTORY DUTY TO MITIGATE
 Jurisdiction: ${statute.name} (${statute.statuteCitation})

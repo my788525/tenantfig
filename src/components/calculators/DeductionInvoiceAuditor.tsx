@@ -1,9 +1,11 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { TENANT_STATUTES_2026, type StateStatute } from '@/data/tenant_statutes_2026';
 import IcsDeadlineButton from '@/components/IcsDeadlineButton';
 import ToolPaywallDossier from '@/components/ToolPaywallDossier';
+import EmailNumbersButton from '@/components/EmailNumbersButton';
+import { saveProPrefill } from '@/lib/proPrefill';
 
 type ItemCategory = 'cleaning' | 'paint' | 'carpet' | 'blinds' | 'other';
 type MetroTier = 'high' | 'mid' | 'standard';
@@ -245,6 +247,15 @@ export default function DeductionInvoiceAuditor() {
       setTimeout(() => setCopiedNotice(false), 2500);
     } catch {}
   };
+
+  useEffect(() => {
+    saveProPrefill({
+      amount: `$${totals.totalDisputed.toLocaleString()}`,
+      state: selectedState.name,
+      calcTitle: `${selectedState.name} Deduction Invoice Audit (${selectedState.penaltyMultiplier}x exposure: $${totals.badFaithExposure.toLocaleString()})`,
+      issueSummary: `Disputing $${totals.totalDisputed.toLocaleString()} of $${totals.totalBilled.toLocaleString()} billed move-out deductions under ${selectedState.statuteCitation}.`,
+    });
+  }, [totals.totalDisputed, totals.totalBilled, totals.badFaithExposure, selectedState.name, selectedState.penaltyMultiplier, selectedState.statuteCitation]);
 
   return (
     <div className="space-y-8">
@@ -555,13 +566,22 @@ export default function DeductionInvoiceAuditor() {
                 Ready for Certified Mail &amp; email transmission to landlord/property manager.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={handleCopyNotice}
-              className="px-3.5 py-2 rounded-lg bg-[#059669] hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer"
-            >
-              {copiedNotice ? '✓ Copied Dispute Letter' : 'Copy Dispute Letter'}
-            </button>
+            <div className="flex flex-wrap items-start gap-2">
+              <EmailNumbersButton
+                title={`${selectedState.name} Deduction Invoice Audit`}
+                jurisdiction={selectedState.name}
+                amount={`$${totals.totalDisputed.toLocaleString()}`}
+                summary={disputeNoticeText}
+                variant="light"
+              />
+              <button
+                type="button"
+                onClick={handleCopyNotice}
+                className="px-3.5 py-2 rounded-lg bg-[#059669] hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer"
+              >
+                {copiedNotice ? '✓ Copied Dispute Letter' : 'Copy Dispute Letter'}
+              </button>
+            </div>
           </div>
           <pre className="bg-white border border-slate-200 rounded-lg p-4 text-xs font-mono text-slate-800 whitespace-pre-wrap leading-relaxed overflow-x-auto">
             {disputeNoticeText}

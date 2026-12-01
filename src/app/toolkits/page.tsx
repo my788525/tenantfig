@@ -4,11 +4,14 @@ import Link from 'next/link';
 import { JsonLd, breadcrumbJsonLd, faqJsonLd } from '@/components/JsonLd';
 import { TENANT_STATUTES_2026 } from '@/data/tenant_statutes_2026';
 import ToolkitsHeroClient from './ToolkitsHeroClient';
+import ProFulfillmentSuite from '@/components/ProFulfillmentSuite';
 
+const STARTER_KIT_URL =
+  'https://checkout.dodopayments.com/buy/pdt_0NszjPtYBALqTp2fjXLnN?src=tenantfig_toolkits&redirect_url=https%3A%2F%2Ftenantfig.com%2Ftoolkits%2F%3Fstatus%3Dsuccess';
 const CHECKOUT_URL =
-  'https://checkout.dodopayments.com/buy/pdt_0Nsmkl1NJxiaPAsPE2UhB?src=toolkits_hub';
+  'https://checkout.dodopayments.com/buy/pdt_0Nsmkl1NJxiaPAsPE2UhB?src=toolkits_hub&redirect_url=https%3A%2F%2Ftenantfig.com%2Ftoolkits%2F%3Fstatus%3Dsuccess';
 const ALL_ACCESS_URL =
-  'https://checkout.dodopayments.com/buy/pdt_0NryTUNyfdta6f959Z51a?src=toolkits_hub';
+  'https://checkout.dodopayments.com/buy/pdt_0NryTUNyfdta6f959Z51a?src=toolkits_hub&redirect_url=https%3A%2F%2Ftenantfig.com%2Ftoolkits%2F%3Fstatus%3Dsuccess';
 
 export const metadata: Metadata = {
   title: {
@@ -87,11 +90,40 @@ export default function ToolkitsStorePage() {
     }
   };
 
+  const starterKitJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: '21-Day Security Deposit Demand Letter & Itemized Deduction Rebuttal Kit (2027)',
+    description:
+      '7-file .DOCX + .XLSX + 50-State DB + .PDF bundle: 2x/3x Certified Mail Demand Letter .DOCX, Carpet/Paint Depreciation .XLSX, 50-State DB, and Small Claims Playbook .PDF.',
+    sku: 'pdt_0NszjPtYBALqTp2fjXLnN',
+    brand: {
+      '@type': 'Brand',
+      name: 'TenantFig'
+    },
+    category: 'Digital Legal & Financial Templates',
+    offers: {
+      '@type': 'Offer',
+      url: STARTER_KIT_URL,
+      priceCurrency: 'USD',
+      price: '9.90',
+      priceValidUntil: '2027-12-31',
+      availability: 'https://schema.org/InStock',
+      itemCondition: 'https://schema.org/NewCondition',
+      seller: {
+        '@type': 'Organization',
+        name: 'TenantFig',
+        url: 'https://tenantfig.com'
+      }
+    }
+  };
+
   return (
     <div className="container-page py-10 space-y-10">
       <JsonLd
         data={[
           collectionPageJsonLd,
+          starterKitJsonLd,
           productOfferJsonLd,
           faqJsonLd(TOOLKIT_FAQS),
           breadcrumbJsonLd([
@@ -202,6 +234,139 @@ export default function ToolkitsStorePage() {
           </div>
         </div>
       </header>
+
+      {/* Featured $9.90 Starter Kit Alongside VIP Suite */}
+      <section className="space-y-5" aria-label="Featured 2027 Starter Kit and VIP Suites">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <div className="text-[11px] font-mono uppercase tracking-widest text-[#059669] font-bold">
+              CHOOSE YOUR RECOVERY KIT · INSTANT DOWNLOAD
+            </div>
+            <h2 className="text-2xl font-extrabold text-[#0f2747] tracking-tight">
+              Featured $9.90 Starter Kit &amp; Full Defense Suites
+            </h2>
+          </div>
+          <span className="text-xs font-mono text-slate-600">
+            Secure Dodo Payments Checkout · 30-Day Guarantee
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Featured $9.90 Starter Kit */}
+          <div className="lg:col-span-7 bg-[#09192e] text-white border-2 border-[#059669] rounded-2xl p-6 sm:p-8 shadow-xl flex flex-col justify-between space-y-5">
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#059669] text-white text-[11px] font-mono font-extrabold tracking-wide">
+                  FEATURED STARTER KIT · BEST VALUE
+                </span>
+                <span className="text-[11px] font-mono text-emerald-300">
+                  SKU: pdt_0NszjPtYBALqTp2fjXLnN
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-white/10 pb-4">
+                <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight max-w-xl">
+                  21-Day Security Deposit Demand Letter &amp; Itemized Deduction Rebuttal Kit (2027)
+                </h3>
+                <div className="text-right shrink-0">
+                  <div className="text-[10px] font-mono uppercase text-emerald-300">One-Time</div>
+                  <div className="text-4xl font-black text-emerald-400 tabular-nums">$9.90</div>
+                </div>
+              </div>
+
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Complete <strong className="text-white">7-file .DOCX + .XLSX + 50-State DB + .PDF bundle</strong> built for immediate deposit recovery and improper deduction rebuttals.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-100">
+                <div className="flex items-start gap-2 bg-[#0f2747] border border-white/10 rounded-xl p-3">
+                  <span className="text-emerald-400 font-bold">✓</span>
+                  <span>
+                    <strong className="text-white">2x/3x Certified Mail Demand Letter .DOCX</strong>
+                  </span>
+                </div>
+                <div className="flex items-start gap-2 bg-[#0f2747] border border-white/10 rounded-xl p-3">
+                  <span className="text-emerald-400 font-bold">✓</span>
+                  <span>
+                    <strong className="text-white">Carpet/Paint Depreciation .XLSX</strong>
+                  </span>
+                </div>
+                <div className="flex items-start gap-2 bg-[#0f2747] border border-white/10 rounded-xl p-3">
+                  <span className="text-emerald-400 font-bold">✓</span>
+                  <span>
+                    <strong className="text-white">50-State Statutory DB</strong>
+                  </span>
+                </div>
+                <div className="flex items-start gap-2 bg-[#0f2747] border border-white/10 rounded-xl p-3">
+                  <span className="text-emerald-400 font-bold">✓</span>
+                  <span>
+                    <strong className="text-white">Small Claims Playbook .PDF</strong>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-2 flex flex-col sm:flex-row gap-3">
+              <a
+                href={STARTER_KIT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-offer-action="buy"
+                data-offer-id="pdt_0NszjPtYBALqTp2fjXLnN"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#059669] hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg transition"
+              >
+                <span>Get 7-File Starter Kit — $9.90</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Existing Full VIP Suite & All-Access Comparison Card */}
+          <div className="lg:col-span-5 bg-white border border-[#dbe3ed] rounded-2xl p-6 shadow-sm flex flex-col justify-between space-y-5">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-[#c8a24a] font-bold">
+                  FULL 50-STATE SUITE
+                </span>
+                <span className="text-[11px] font-mono text-slate-500">
+                  SKU: pdt_0Nsmkl1NJxiaPAsPE2UhB
+                </span>
+              </div>
+              <div className="flex items-baseline justify-between border-b border-slate-100 pb-3">
+                <h3 className="text-lg font-extrabold text-[#0f2747]">
+                  VIP Deposit &amp; Rent-Cap Defense Suite
+                </h3>
+                <div className="text-2xl font-black text-[#0f2747] tabular-nums">$24.99</div>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Includes the full <code className="text-[#0f2747]">TenantFig_Demand_Letter_Suite_2026.docx</code> and multi-tab <code className="text-[#0f2747]">TenantFig_Audit_Workstation_2026.xlsx</code> across all 50 states + DC.
+              </p>
+            </div>
+            <div className="flex flex-col gap-2.5">
+              <a
+                href={CHECKOUT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-offer-action="buy"
+                data-offer-id="pdt_0Nsmkl1NJxiaPAsPE2UhB"
+                className="w-full text-center py-3 px-4 rounded-xl bg-[#c8a24a] hover:bg-[#e2be68] text-[#09192e] font-extrabold text-xs transition"
+              >
+                Buy Full VIP Suite ($24.99) →
+              </a>
+              <a
+                href={ALL_ACCESS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-offer-action="buy"
+                data-offer-id="pdt_0NryTUNyfdta6f959Z51a"
+                className="w-full text-center py-2.5 px-4 rounded-xl border border-slate-300 hover:border-[#0f2747] text-[#0f2747] font-semibold text-xs transition"
+              >
+                Explore All-Access Matrix Pass →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Itemized "What's Inside" File Manifest */}
       <section className="space-y-5">
@@ -425,6 +590,10 @@ export default function ToolkitsStorePage() {
           </Link>
         </div>
       </section>
-    </div>
+    
+        <div className="max-w-5xl mx-auto px-4">
+          <ProFulfillmentSuite siteDomain="tenantfig.com" defaultPartyPlaceholder="Property Management / Landlord" defaultIssuePlaceholder="Withheld security deposit past state statutory 21/30-day deadline" />
+        </div>
+</div>
   );
 }

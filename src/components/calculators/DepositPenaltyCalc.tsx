@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { TENANT_STATUTES_2026 } from '@/data/tenant_statutes_2026';
 import StatutoryBriefBox from '@/components/StatutoryBriefBox';
 import ToolPaywallDossier from '@/components/ToolPaywallDossier';
+import { saveProPrefill } from '@/lib/proPrefill';
 
 export default function DepositPenaltyCalc() {
   const [mode, setMode] = useState<'quick' | 'pro'>('quick');
@@ -90,6 +91,15 @@ export default function DepositPenaltyCalc() {
   }, [statute, withheldAmount, daysSinceMoveOut, forwardingSentDay, itemizedReceived, badFaith]);
 
   const fmt = (n: number) => `$${n.toLocaleString('en-US')}`;
+
+  useEffect(() => {
+    saveProPrefill({
+      amount: fmt(results.totalClaim),
+      state: statute.name,
+      calcTitle: `${statute.name} Security Deposit Penalty (${statute.penaltyMultiplier}x · ${results.daysOverdue}d overdue)`,
+      issueSummary: `Landlord withheld ${fmt(withheldAmount)} of ${fmt(depositPaid)} security deposit (${results.isOverdue ? `${results.daysOverdue} days past ${results.deadlineDays}-day statutory deadline` : 'improper deduction'}).`,
+    });
+  }, [results.totalClaim, results.daysOverdue, results.isOverdue, results.deadlineDays, statute.name, statute.penaltyMultiplier, withheldAmount, depositPaid]);
 
   const noticeText = `STATUTORY NOTICE & DEMAND FOR RETURN OF SECURITY DEPOSIT
 Date: ${new Date().toISOString().slice(0, 10)}
@@ -383,14 +393,28 @@ Sincerely,
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => setShowSampleModal(true)}
-                className="inline-flex items-center gap-2 rounded-xl bg-amber-400 hover:bg-amber-300 px-4 py-2 text-xs font-black text-slate-950 transition cursor-pointer"
-              >
-                Preview Sample .DOCX Demand Letter &amp; .XLSX Ledger →
-              </button>
-              <span className="text-[11px] text-slate-300">Certified Mail Ready · HUD Depreciation</span>
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href="https://checkout.dodopayments.com/buy/pdt_0NszjPtYBALqTp2fjXLnN?src=tenantfig_calculators_DepositPenaltyCalc&redirect_url=https%3A%2F%2Ftenantfig.com%2Ftoolkits%2F%3Fstatus%3Dsuccess"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-offer-action="buy"
+                  data-offer-id="pdt_0NszjPtYBALqTp2fjXLnN"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#059669] hover:bg-emerald-500 px-4 py-2 text-xs font-black text-white transition no-underline shadow"
+                >
+                  Get 21-Day Demand &amp; Rebuttal Kit — $9.90 →
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setShowSampleModal(true)}
+                  className="inline-flex items-center gap-2 rounded-xl bg-amber-400 hover:bg-amber-300 px-4 py-2 text-xs font-black text-slate-950 transition cursor-pointer"
+                >
+                  Preview Sample .DOCX &amp; .XLSX →
+                </button>
+              </div>
+              <span className="text-[11px] text-slate-300">
+                7-File Bundle: 2x/3x Demand .DOCX · Depreciation .XLSX · 50-State DB · Playbook .PDF
+              </span>
             </div>
           </div>
         </div>
@@ -465,9 +489,114 @@ Sincerely,
         noticeText={noticeText}
       />
 
+      {/* Live Personalized A4 Demand Letter Preview (Sharp Top + Blurred Bottom) */}
+      <div className="rounded-2xl border-2 border-slate-300 bg-white shadow-lg overflow-hidden">
+        <div className="bg-slate-900 px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-white">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider">
+            <span className="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>Live Personalized Draft · Ready for {statute.name}</span>
+          </div>
+          <span className="text-[11px] font-mono text-slate-300">{statute.statuteCitation}</span>
+        </div>
+
+        <div className="p-6 sm:p-8 font-serif text-slate-800 space-y-4">
+          {/* Sharp Top Half */}
+          <div className="border-b border-slate-200 pb-4 space-y-2">
+            <div className="text-[11px] font-sans font-bold uppercase tracking-widest text-rose-700">
+              VIA USPS CERTIFIED MAIL — RETURN RECEIPT REQUESTED
+            </div>
+            <h4 className="text-lg font-extrabold text-slate-950 font-sans">
+              FORMAL STATUTORY DEMAND FOR SECURITY DEPOSIT REFUND ({statute.name.toUpperCase()})
+            </h4>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 text-xs font-sans">
+              <div className="rounded-lg bg-slate-50 border border-slate-200 p-2.5">
+                <div className="text-slate-500">Deposit Withheld</div>
+                <div className="font-extrabold text-slate-900 text-sm tabular-nums">{fmt(results.principalClaim)}</div>
+              </div>
+              <div className="rounded-lg bg-slate-50 border border-slate-200 p-2.5">
+                <div className="text-slate-500">Statutory Penalty ({statute.penaltyMultiplier}x)</div>
+                <div className="font-extrabold text-emerald-700 text-sm tabular-nums">+{fmt(results.statutoryDamages)}</div>
+              </div>
+              <div className="rounded-lg bg-emerald-50 border border-emerald-200 p-2.5">
+                <div className="text-emerald-800 font-semibold">Total Demand Claim</div>
+                <div className="font-extrabold text-emerald-900 text-sm tabular-nums">{fmt(results.totalClaim)}</div>
+              </div>
+              <div className="rounded-lg bg-slate-50 border border-slate-200 p-2.5">
+                <div className="text-slate-500">Statutory Clock</div>
+                <div className="font-extrabold text-slate-900 text-sm tabular-nums">{results.effectiveDaysElapsed} / {results.deadlineDays}d</div>
+              </div>
+            </div>
+          </div>
+
+          <p className="text-sm leading-relaxed text-slate-800">
+            <strong>Dear [Landlord / Property Management],</strong> Under <strong>{statute.statuteCitation}</strong>, you were legally required to return my <strong>{fmt(depositPaid)}</strong> security deposit or provide an itemized deduction accounting within <strong>{results.deadlineDays} days</strong>. To date, <strong>{fmt(results.principalClaim)}</strong> remains wrongfully withheld{results.isOverdue ? ` (${results.daysOverdue} days overdue)` : ''}, exposing you to <strong>{fmt(results.totalClaim)}</strong> in principal plus statutory damages.
+          </p>
+
+          {/* Blurred Bottom Half with Floating Unlock CTA */}
+          <div className="relative pt-2">
+            <div className="select-none pointer-events-none blur-[3.5px] opacity-65 space-y-3 text-sm leading-relaxed text-slate-700">
+              <p>
+                <strong>2. ITEMIZED WEAR-AND-TEAR &amp; DEPRECIATION REBUTTAL:</strong> Any deduction of {fmt(wearAndTearDeduction)} for ordinary wear, repainting, or depreciated flooring violates {statute.name} statutory useful-life proration rules and must be refunded in full.
+              </p>
+              <p>
+                <strong>3. FINAL CURE DEMAND (7 CALENDAR DAYS):</strong> Remit {fmt(results.principalClaim)} via check or ACH within 7 calendar days or a Small Claims complaint seeking {fmt(results.totalClaim)} plus filing fees ({fmt(results.filingFee)}) will be filed immediately.
+              </p>
+              <div className="pt-2 font-mono text-xs border-t border-slate-200">
+                Sincerely, [Your Printed Name] · Certified Tracking #: [USPS Label]
+              </div>
+            </div>
+
+            <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-white via-white/85 to-transparent p-4 text-center">
+              <a
+                href={`https://checkout.dodopayments.com/buy/pdt_0NszjPtYBALqTp2fjXLnN`}
+                data-offer-id="pdt_0NszjPtYBALqTp2fjXLnN"
+                onClick={() => {
+                  try {
+                    localStorage.setItem('tenantfig_last_calc', JSON.stringify({
+                      stateCode,
+                      stateName: statute.name,
+                      statuteCitation: statute.statuteCitation,
+                      depositPaid,
+                      withheldAmount,
+                      wearAndTearDeduction,
+                      principalClaim: results.principalClaim,
+                      statutoryDamages: results.statutoryDamages,
+                      totalClaim: results.totalClaim,
+                      deadlineDays: results.deadlineDays,
+                      daysOverdue: results.daysOverdue,
+                      penaltyMultiplier: statute.penaltyMultiplier,
+                      smallClaimsLimitUsd: statute.smallClaimsLimitUsd,
+                      savedAt: new Date().toISOString(),
+                    }));
+                  } catch {}
+                }}
+                className="inline-flex items-center justify-center rounded-xl bg-emerald-600 hover:bg-emerald-500 px-6 py-3.5 text-sm font-black text-white shadow-lg transition no-underline font-sans"
+              >
+                Unlock Your Custom {statute.name} Demand Letter + 7-File Kit ($9.90) →
+              </a>
+              <div className="mt-2 flex flex-wrap items-center justify-center gap-3 text-[11px] font-sans text-slate-600">
+                <span>✓ Pre-filled with your {fmt(results.totalClaim)} claim</span>
+                <span>✓ Instant .DOCX + .XLSX + Printable PDF</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <ToolPaywallDossier
+        badge="2027 STARTER KIT · 7-FILE BUNDLE"
+        title="21-Day Security Deposit Demand Letter & Itemized Deduction Rebuttal Kit (2027)"
+        desc="Everything you need to recover your deposit for only $9.90: 7-file .DOCX + .XLSX + 50-State DB + .PDF bundle."
+        price="$9.90"
+        pid="pdt_0NszjPtYBALqTp2fjXLnN"
+        features={[
+          '2x/3x Certified Mail Demand Letter .DOCX',
+          'Carpet/Paint Depreciation .XLSX',
+          '50-State Statutory DB',
+          'Small Claims Playbook .PDF'
+        ]}
         dynamicAmount={fmt(results.totalClaim)}
-        docType={`${statute.code} Security Deposit Demand Packet`}
+        docType="21-Day Security Deposit Demand & Rebuttal Kit (2027)"
         storageKey="deposit_penalty"
         sampleLines={[
           { label: 'Jurisdiction', value: statute.name },

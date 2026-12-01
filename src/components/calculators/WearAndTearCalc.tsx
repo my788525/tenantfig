@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import StatutoryBriefBox from '@/components/StatutoryBriefBox';
 import ToolPaywallDossier from '@/components/ToolPaywallDossier';
+import { saveProPrefill } from '@/lib/proPrefill';
 
 type AssetKey = 'carpet_5' | 'carpet_7' | 'paint_2' | 'paint_3' | 'blinds' | 'appliances';
 
@@ -64,6 +65,15 @@ export default function WearAndTearCalc() {
   }, [schedule, billedCost, itemAgeMonths, isNormalWear]);
 
   const fmt = (n: number) => `$${n.toLocaleString('en-US')}`;
+
+  useEffect(() => {
+    saveProPrefill({
+      amount: fmt(results.illegalOvercharge),
+      state: 'California',
+      calcTitle: `Wear & Tear Depreciation Audit (${schedule.label})`,
+      issueSummary: `Landlord billed ${fmt(billedCost)} for ${itemAgeMonths}-month-old ${schedule.label}; legal max is ${fmt(results.legalAllowed)} (${fmt(results.illegalOvercharge)} illegal overcharge).`,
+    });
+  }, [results.illegalOvercharge, results.legalAllowed, schedule.label, billedCost, itemAgeMonths]);
 
   const noticeText = `LINE-ITEM DEPRECIATION REBUTTAL (NORMAL WEAR & TEAR)
 Asset Audited: ${schedule.label}

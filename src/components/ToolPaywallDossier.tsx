@@ -38,6 +38,7 @@ export default function ToolPaywallDossier({
   sampleLines
 }: ToolPaywallDossierProps) {
   const [showQr, setShowQr] = useState(false);
+  const [showSamplePreview, setShowSamplePreview] = useState(false);
   const [previewTab, setPreviewTab] = useState<'docx' | 'xlsx'>('docx');
   const [paymentSuccess, setPaymentSuccess] = useState(false);
   const [hasActivePass, setHasActivePass] = useState(false);
@@ -45,6 +46,75 @@ export default function ToolPaywallDossier({
   const [inputKey, setInputKey] = useState('');
   const [passError, setPassError] = useState('');
   const [verifyingPass, setVerifyingPass] = useState(false);
+  const [sampleEmail, setSampleEmail] = useState('');
+  const [emailStatus, setEmailStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [emailError, setEmailError] = useState('');
+  const [emailFormTracked, setEmailFormTracked] = useState(false);
+
+  const trackEvent = (eventName: string, props: Record<string, unknown>) => {
+    if (typeof window !== 'undefined') {
+      const fn = (window as unknown as { matrixTrack?: (ev: string, data?: Record<string, unknown>) => void }).matrixTrack;
+      if (typeof fn === 'function') {
+        try {
+          fn(eventName, props);
+        } catch {}
+      }
+    }
+  };
+
+  const handleToggleSample = () => {
+    const next = !showSamplePreview;
+    setShowSamplePreview(next);
+    if (next) {
+      trackEvent('SampleOpened', { site: site || 'tenantfig.com', pid, docType });
+    }
+  };
+
+  const handleEmailFocus = () => {
+    if (!emailFormTracked) {
+      setEmailFormTracked(true);
+      trackEvent('EmailFormOpened', { site: site || 'tenantfig.com', pid, docType });
+    }
+  };
+
+  const handleEmailSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const clean = sampleEmail.trim();
+    if (!clean || !clean.includes('@')) {
+      setEmailStatus('error');
+      setEmailError('Please enter a valid email address.');
+      return;
+    }
+    setEmailStatus('sending');
+    setEmailError('');
+    trackEvent('EmailSubmitted', { site: site || 'tenantfig.com', pid, docType });
+    try {
+      const res = await fetch('https://send.lianu.com/api/report/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          recipient_email: clean,
+          site_domain: site || 'tenantfig.com',
+          calculation_type: docType || title,
+          summary_data: {
+            pid,
+            title,
+            dynamicAmount: dynamicAmount || null,
+            sampleLines: sampleLines || [],
+            page: typeof window !== 'undefined' ? window.location.pathname : '/',
+          },
+        }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || 'Failed to send sample.');
+      }
+      setEmailStatus('sent');
+    } catch (err: unknown) {
+      setEmailStatus('error');
+      setEmailError(err instanceof Error ? err.message : 'Network error. Please try again.');
+    }
+  };
 
   const checkoutUrl = `https://checkout.dodopayments.com/buy/${encodeURIComponent(pid)}`;
   const allAccessUrl = `https://checkout.dodopayments.com/buy/${encodeURIComponent(MATRIX_ALL_ACCESS_PID)}`;
@@ -369,16 +439,136 @@ export default function ToolPaywallDossier({
             </div>
           )}
 
-          <div className="flex flex-wrap justify-between items-center text-[11px] text-slate-400 pt-2 border-t border-white/10">
-            <span>30-Day Money-Back Guarantee · Instant Receipt</span>
+          {/* Prominent Preview Sample + Direct /toolkits/ AI Customize Row */}
+          <div className="flex flex-wrap items-center gap-2.5 pt-1">
             <button
               type="button"
-              onClick={() => setShowPassModal(true)}
-              className="text-[#c8a24a] hover:underline font-semibold cursor-pointer"
+              onClick={handleToggleSample}
+              className="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/45 text-xs font-bold cursor-pointer transition"
             >
-              Enter Pass Key
+              {showSamplePreview ? 'Hide Sample Preview ▴' : 'Preview Sample (Free) ▾'}
             </button>
+            <a
+              href="/toolkits/"
+              className="px-3.5 py-2 rounded-xl bg-[#c8a24a]/15 hover:bg-[#c8a24a]/25 text-[#e2be68] border border-[#c8a24a]/45 text-xs font-bold no-underline transition"
+            >
+              Or Customize w/ AI &rarr;
+            </a>
           </div>
+
+          <div className="flex flex-wrap justify-between items-center text-[11px] text-slate-400 pt-2 border-t border-white/10 gap-2">
+            <span>14-Day Money-Back Guarantee · Instant Receipt</span>
+            <div className="flex items-center gap-4">
+              <button
+                type="button"
+                onClick={() => setShowPassModal(true)}
+                className="text-[#c8a24a] hover:underline font-semibold cursor-pointer"
+              >
+                Enter Pass Key
+              </button>
+            </div>
+          </div>
+
+          {showSamplePreview && (
+            <div className="mt-3 rounded-xl border border-slate-700 bg-white text-slate-900 p-4 sm:p-5 space-y-3 shadow-inner">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+                <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-[#0f2747]">
+                  LIVE PRE-FILLED SAMPLE · {docType}
+                </span>
+                <span className="text-[10px] font-mono font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                  {dynamicAmount || 'Auto-Calculated'}
+                </span>
+              </div>
+
+              {/* 40% Live Pre-Filled Demand Letter */}
+              <div className="font-serif text-xs leading-relaxed text-slate-800 space-y-2">
+                <p className="font-sans text-[11px] font-bold uppercase tracking-wider text-rose-700">
+                  VIA USPS CERTIFIED MAIL — RETURN RECEIPT REQUESTED
+                </p>
+                <p>
+                  <strong>Re: Formal Statutory Demand ({docType})</strong> — Claim Amount:{' '}
+                  <strong>{dynamicAmount || '[Calculated Amount]'}</strong>
+                  {sampleLines && sampleLines.length > 0
+                    ? ` (${sampleLines.map((s) => `${s.label}: ${s.value}`).join(' · ')})`
+                    : ''}
+                </p>
+                <p>
+                  Dear Landlord / Property Management, pursuant to governing state residential landlord-tenant statutes, please take notice that you are required to remit the full undisputed balance and itemized statutory accounting within the statutory cure window.
+                </p>
+              </div>
+
+              {/* 60% Blurred Continuation + Link to /toolkits/#pro-suite */}
+              <div className="relative pt-1">
+                <div
+                  className="select-none pointer-events-none opacity-65 font-serif text-xs leading-relaxed text-slate-700 space-y-2"
+                  style={{ filter: 'blur(4px)' }}
+                >
+                  <p>
+                    <strong>2. STATUTORY DAMAGES &amp; DEPRECIATION REBUTTAL:</strong> Failure to return the withheld principal or substantiate deductions with compliant vendor invoices and HUD useful-life proration exposes you to 2x–3x bad-faith statutory damages, court filing fees, and recoverable costs.
+                  </p>
+                  <p>
+                    <strong>3. FINAL 7-DAY CURE DEADLINE:</strong> Remit payment in full via certified check or ACH within 7 calendar days of receipt. Absent timely cure, a Small Claims complaint and itemized evidence ledger will be filed without further notice.
+                  </p>
+                  <p>
+                    Sincerely, [Tenant Full Name] · [Current Forwarding Address] · Certified Mail # [USPS Tracking]
+                  </p>
+                </div>
+                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-t from-white via-white/80 to-transparent p-3">
+                  <a
+                    href="/toolkits/#pro-suite"
+                    className="inline-flex items-center justify-center rounded-xl bg-[#0f2747] hover:bg-[#1a3b68] px-4 py-2.5 text-xs font-extrabold text-white no-underline shadow-md transition"
+                  >
+                    Auto-Fill Full Letter in Pro Suite ($9.90) &rarr;
+                  </a>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Inline Email Free Sample Mini-Form */}
+          <form
+            onSubmit={handleEmailSubmit}
+            className="mt-3 p-3.5 rounded-xl bg-[#09192e]/90 border border-slate-700 space-y-2"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-bold text-slate-200">
+                ✉️ Email Free Sample &amp; Statutory Summary
+              </span>
+              <span className="text-[10px] font-mono text-slate-400">
+                Zero spam · Instant delivery
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <input
+                type="email"
+                required
+                value={sampleEmail}
+                onFocus={handleEmailFocus}
+                onChange={(e) => setSampleEmail(e.target.value)}
+                placeholder="Enter email for free sample..."
+                className="flex-1 min-w-[180px] bg-slate-950 border border-slate-600 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#c8a24a]"
+              />
+              <button
+                type="submit"
+                disabled={emailStatus === 'sending' || emailStatus === 'sent'}
+                className={`px-3.5 py-2 rounded-lg text-xs font-bold text-white border transition ${
+                  emailStatus === 'sent'
+                    ? 'bg-[#059669] border-emerald-500 cursor-default'
+                    : 'bg-slate-800 hover:bg-slate-700 border-slate-600 cursor-pointer'
+                }`}
+              >
+                {emailStatus === 'sending' ? 'Sending...' : emailStatus === 'sent' ? '✓ Sample Sent' : 'Email Free Sample'}
+              </button>
+            </div>
+            {emailStatus === 'error' && (
+              <div className="text-[11px] text-rose-400">{emailError}</div>
+            )}
+            {emailStatus === 'sent' && (
+              <div className="text-[11px] text-emerald-400">
+                Free sample dispatched to {sampleEmail}. Check your inbox!
+              </div>
+            )}
+          </form>
         </div>
       </div>
     </div>

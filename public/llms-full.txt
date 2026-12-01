@@ -4,7 +4,7 @@
 
 This is the machine-readable companion to https://tenantfig.com/llms.txt. It lists every
 indexable page on tenantfig.com with its canonical URL.
-## Complete page index (122 pages)
+## Complete page index (133 pages)
 
 ### Home
 - [TenantFig — 2026 U.S. Tenant & Deposit Defense](https://tenantfig.com)
@@ -98,6 +98,9 @@ indexable page on tenantfig.com with its canonical URL.
 ### /privacy
 - [Privacy Policy & Cookie Disclosures | TenantFig](https://tenantfig.com/privacy/)
 
+### /reports
+- [2026–2027 U.S. 50-State Tenant Rights & Notice Index | TenantFig](https://tenantfig.com/reports/2026-us-50-state-tenant-rights-and-notice-index/)
+
 ### /states
 - [50 States + DC Deposit Statutes (2026) | TenantFig](https://tenantfig.com/states/)
 - [Alabama Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/alabama/)
@@ -105,15 +108,19 @@ indexable page on tenantfig.com with its canonical URL.
 - [Arizona Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/arizona/)
 - [Arkansas Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/arkansas/)
 - [California Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/california/)
+- [California Deposit Demand & Notice (2026) | TenantFig](https://tenantfig.com/states/california/demand-letter/)
 - [Colorado Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/colorado/)
 - [Connecticut Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/connecticut/)
 - [Delaware Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/delaware/)
 - [District of Columbia Deposit Laws (2026) | TenantFig](https://tenantfig.com/states/district-of-columbia/)
 - [Florida Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/florida/)
+- [Florida Deposit Demand & Notice (2026) | TenantFig](https://tenantfig.com/states/florida/demand-letter/)
 - [Georgia Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/georgia/)
+- [Georgia Deposit Demand & Notice (2026) | TenantFig](https://tenantfig.com/states/georgia/demand-letter/)
 - [Hawaii Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/hawaii/)
 - [Idaho Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/idaho/)
 - [Illinois Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/illinois/)
+- [Illinois Deposit Demand & Notice (2026) | TenantFig](https://tenantfig.com/states/illinois/demand-letter/)
 - [Indiana Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/indiana/)
 - [Iowa Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/iowa/)
 - [Kansas Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/kansas/)
@@ -133,21 +140,27 @@ indexable page on tenantfig.com with its canonical URL.
 - [New Jersey Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/new-jersey/)
 - [New Mexico Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/new-mexico/)
 - [New York Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/new-york/)
+- [New York Deposit Demand & Notice (2026) | TenantFig](https://tenantfig.com/states/new-york/demand-letter/)
 - [North Carolina Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/north-carolina/)
+- [North Carolina Deposit Demand & Notice (2026) | TenantFig](https://tenantfig.com/states/north-carolina/demand-letter/)
 - [North Dakota Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/north-dakota/)
 - [Ohio Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/ohio/)
+- [Ohio Deposit Demand & Notice (2026) | TenantFig](https://tenantfig.com/states/ohio/demand-letter/)
 - [Oklahoma Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/oklahoma/)
 - [Oregon Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/oregon/)
 - [Pennsylvania Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/pennsylvania/)
+- [Pennsylvania Deposit Demand & Notice (2026) | TenantFig](https://tenantfig.com/states/pennsylvania/demand-letter/)
 - [Rhode Island Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/rhode-island/)
 - [South Carolina Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/south-carolina/)
 - [South Dakota Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/south-dakota/)
 - [Tennessee Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/tennessee/)
 - [Texas Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/texas/)
+- [Texas Deposit Demand & Notice (2026) | TenantFig](https://tenantfig.com/states/texas/demand-letter/)
 - [Utah Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/utah/)
 - [Vermont Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/vermont/)
 - [Virginia Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/virginia/)
 - [Washington Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/washington/)
+- [Washington Deposit Demand & Notice (2026) | TenantFig](https://tenantfig.com/states/washington/demand-letter/)
 - [West Virginia Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/west-virginia/)
 - [Wisconsin Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/wisconsin/)
 - [Wyoming Deposit Laws & Deadlines (2026) | TenantFig](https://tenantfig.com/states/wyoming/)

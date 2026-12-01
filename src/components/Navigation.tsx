@@ -56,6 +56,11 @@ const JURISDICTION_LINKS = [
     href: '/statutes/',
     label: 'Statute Reference Table',
     desc: 'Verified deadlines, multipliers & venue limits'
+  },
+  {
+    href: '/reports/2026-us-50-state-tenant-rights-and-notice-index/',
+    label: '2026–2027 Annual Index Report',
+    desc: '51-jurisdiction empirical audit, charts & CSV export'
   }
 ];
 

@@ -75,7 +75,21 @@ export default function JunkFee2027Page() {
         </div>
       </section>
 
-      <ToolPaywallDossier />
+      <ToolPaywallDossier
+        badge="2027 STARTER KIT · 7-FILE BUNDLE"
+        title="21-Day Security Deposit Demand Letter & Itemized Deduction Rebuttal Kit (2027)"
+        desc="Everything you need to demand fee refunds & challenge improper deductions for only $9.90: 7-file .DOCX + .XLSX + 50-State DB + .PDF bundle."
+        price="$9.90"
+        pid="pdt_0NszjPtYBALqTp2fjXLnN"
+        docType="21-Day Demand Letter & Deduction Rebuttal Kit (2027)"
+        storageKey="junk_fee_2027"
+        features={[
+          '2x/3x Certified Mail Demand Letter .DOCX',
+          'Carpet/Paint Depreciation .XLSX',
+          '50-State Statutory DB',
+          'Small Claims Playbook .PDF'
+        ]}
+      />
     </div>
   );
 }

@@ -1,9 +1,11 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { TENANT_STATUTES_2026, type StateStatute } from '@/data/tenant_statutes_2026';
 import IcsDeadlineButton from '@/components/IcsDeadlineButton';
 import ToolPaywallDossier from '@/components/ToolPaywallDossier';
+import EmailNumbersButton from '@/components/EmailNumbersButton';
+import { saveProPrefill } from '@/lib/proPrefill';
 
 interface TestClausePreset {
   id: string;
@@ -253,6 +255,17 @@ export default function LeaseClauseScanner() {
     } catch {}
   };
 
+  useEffect(() => {
+    saveProPrefill({
+      amount: '$2,500',
+      state: selectedState.name,
+      calcTitle: `${selectedState.name} Lease Clause Scan (${analysis.findings.length} violation${analysis.findings.length === 1 ? '' : 's'} · ${analysis.enforceabilityScore}% score)`,
+      issueSummary: analysis.findings.length > 0
+        ? `Flagged ${analysis.findings.map((f) => f.title).join(', ')} under ${selectedState.statuteCitation}.`
+        : `Lease clause enforceability review under ${selectedState.statuteCitation}.`,
+    });
+  }, [selectedState.name, selectedState.statuteCitation, analysis.findings, analysis.enforceabilityScore]);
+
   return (
     <div className="space-y-8">
       {/* Input & One-Click Test Clauses */}
@@ -453,13 +466,22 @@ export default function LeaseClauseScanner() {
                 Copyable Statutory Objection Paragraph
               </h3>
             </div>
-            <button
-              type="button"
-              onClick={handleCopyRebuttal}
-              className="no-print px-3.5 py-2 rounded-lg bg-[#059669] hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer"
-            >
-              {copiedRebuttal ? '✓ Copied Rebuttal' : 'Copy Rebuttal'}
-            </button>
+            <div className="no-print flex flex-wrap items-start gap-2">
+              <EmailNumbersButton
+                title={`${selectedState.name} Lease Clause Audit`}
+                jurisdiction={selectedState.name}
+                amount={`${analysis.findings.length} Violation(s)`}
+                summary={analysis.rebuttalParagraph}
+                variant="light"
+              />
+              <button
+                type="button"
+                onClick={handleCopyRebuttal}
+                className="px-3.5 py-2 rounded-lg bg-[#059669] hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer"
+              >
+                {copiedRebuttal ? '✓ Copied Rebuttal' : 'Copy Rebuttal'}
+              </button>
+            </div>
           </div>
           <p className="text-xs font-mono text-slate-800 bg-white border border-slate-200 rounded-lg p-4 leading-relaxed">
             {analysis.rebuttalParagraph}

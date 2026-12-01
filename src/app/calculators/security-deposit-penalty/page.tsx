@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import DepositPenaltyCalc from '@/components/calculators/DepositPenaltyCalc';
 import CalculatorAuthoritySection from '@/components/CalculatorAuthoritySection';
 import StatutoryAuditStamp from '@/components/StatutoryAuditStamp';
+import VideoWalkthroughFacade from '@/components/VideoWalkthroughFacade';
 import {
   JsonLd,
   breadcrumbJsonLd,
@@ -64,6 +65,19 @@ export default function SecurityDepositPenaltyPage() {
               '51-jurisdiction statutory deposit return deadline and 2x/3x bad-faith multiplier calculator.',
             url: 'https://tenantfig.com/calculators/security-deposit-penalty/'
           }),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'VideoObject',
+            name: 'Landlord Keeping Your Security Deposit? Deadlines, Illegal Deductions & 2x–3x Claims | TenantFig.com',
+            description:
+              '5-minute legal briefing on state security deposit laws: Cal. Civ. Code § 1950.5, 50-state return deadlines, normal wear and tear vs. depreciation, and live 2x–3x statutory penalty calculation on TenantFig.com.',
+            thumbnailUrl: ['https://tenantfig.com/assets/video/security-deposit-law-16x9.webp'],
+            uploadDate: '2026-11-28',
+            duration: 'PT4M59S',
+            inLanguage: 'en-US',
+            embedUrl: 'https://www.youtube-nocookie.com/embed/OcYC40S54Yw',
+            contentUrl: 'https://www.youtube.com/watch?v=OcYC40S54Yw'
+          },
           faqJsonLd(DEPOSIT_PENALTY_FAQS)
         ]}
       />
@@ -80,6 +94,15 @@ export default function SecurityDepositPenaltyPage() {
       </div>
       <StatutoryAuditStamp />
       <DepositPenaltyCalc />
+      <VideoWalkthroughFacade
+        youtubeId="OcYC40S54Yw"
+        title="Landlord Keeping Your Security Deposit? Deadlines, Illegal Deductions & 2x–3x Claims | TenantFig.com"
+        durationLabel="04:59"
+        thumbnailSrc="/assets/video/security-deposit-law-16x9.webp"
+        transcript="Five-minute legal briefing on security deposit return deadlines, normal wear-and-tear depreciation for carpet and paint, California Civil Code 1950.5 21-day rules, Texas 3x treble damages, and live statutory penalty verification on TenantFig.com."
+        toolkitsHref="/toolkits/"
+        toolkitsLabel="Inspect Paid VIP Toolkit ($19 .DOCX / .XLSX) →"
+      />
 
       {/* Worked Verification Math Example */}
       <section className="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-3 no-print">

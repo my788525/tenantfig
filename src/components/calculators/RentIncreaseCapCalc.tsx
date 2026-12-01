@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { CITY_RENT_CAPS_2026 } from '@/data/city_rent_caps_2026';
 import StatutoryBriefBox from '@/components/StatutoryBriefBox';
 import ToolPaywallDossier from '@/components/ToolPaywallDossier';
+import { saveProPrefill } from '@/lib/proPrefill';
 
 export default function RentIncreaseCapCalc() {
   const [mode, setMode] = useState<'quick' | 'pro'>('quick');
@@ -79,6 +80,15 @@ export default function RentIncreaseCapCalc() {
   }, [city, currentRent, proposedRent, localCpi, noticeDaysGiven, isCoveredUnit]);
 
   const fmt = (n: number) => `$${n.toLocaleString('en-US')}`;
+
+  useEffect(() => {
+    saveProPrefill({
+      amount: fmt(results.annualOvercharge),
+      state: `${city.city}, ${city.stateCode}`,
+      calcTitle: `${city.city} Rent Increase Cap Audit (+${results.proposedPct}% vs ${results.maxAllowedPct !== null ? `${results.maxAllowedPct.toFixed(2)}%` : 'No Cap'})`,
+      issueSummary: `Proposed rent hike from ${fmt(currentRent)} to ${fmt(proposedRent)}/mo exceeds ${city.ordinanceName} cap (${fmt(results.annualOvercharge)}/yr excess).`,
+    });
+  }, [results.annualOvercharge, results.proposedPct, results.maxAllowedPct, city.city, city.stateCode, city.ordinanceName, currentRent, proposedRent]);
 
   const noticeText = `STATUTORY OBJECTION TO PROPOSED RENT INCREASE
 Jurisdiction: ${city.city}, ${city.stateCode}
