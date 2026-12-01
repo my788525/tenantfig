@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useMemo, useEffect } from 'react';
-import ToolPaywallDossier, { TENANTFIG_PACK_PID } from '@/components/ToolPaywallDossier';
+import ToolPaywallDossier from '@/components/ToolPaywallDossier';
 import { saveProPrefill } from '@/lib/proPrefill';
 
 interface ChecklistItem {
@@ -295,9 +295,16 @@ export default function IgnoredDemandEscalationClient() {
       {/* Mid-Page VIP Dossier Offer */}
       <ToolPaywallDossier
         badge="STEP-2 ESCALATION & SMALL CLAIMS KIT"
-        title="Download Editable Small Claims Complaint, AG Letter & Evidence Index"
-        desc="Get the editable .DOCX Attorney General & Real Estate Board CC notice, Small Claims Statement of Claim template, and 5-Tab Evidence & Depreciation Workstation."
-        pid={TENANTFIG_PACK_PID}
+        title="Ignored Demand Escalation & Small Claims Binder Pack (2026)"
+        desc="Get the editable .DOCX State AG & Licensing Board Complaint Templates, Small Claims Damages & Filing Fee Calculator, and Evidence Binder Checklist."
+        price="$14.90"
+        pid="pdt_0Nt8gtUTwwNEM8ITBvzN9"
+        features={[
+          '00_START_HERE_AG_&_SMALL_CLAIMS_ESCALATION_PLAYBOOK.pdf',
+          '01_State_AG_&_Licensing_Board_Complaint_Templates.docx',
+          '02_Small_Claims_Damages_&_Filing_Fee_Calculator.xlsx',
+          '03_Small_Claims_Evidence_Binder_Checklist.txt'
+        ]}
         dynamicAmount={fmt(calc.totalClaimable)}
         docType="Step-2 Escalation & Small Claims Evidence Dossier"
         storageKey="ignored_demand_escalation"
