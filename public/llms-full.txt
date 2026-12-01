@@ -4,7 +4,7 @@
 
 This is the machine-readable companion to https://tenantfig.com/llms.txt. It lists every
 indexable page on tenantfig.com with its canonical URL.
-## Complete page index (134 pages)
+## Complete page index (135 pages)
 
 ### Home
 - [TenantFig — 2026 U.S. Tenant & Deposit Defense](https://tenantfig.com)
@@ -83,6 +83,7 @@ indexable page on tenantfig.com with its canonical URL.
 ### /guides
 - [2026 Tenant Statutory Defense Guides | TenantFig](https://tenantfig.com/guides/)
 - [How to Write a Statutory Security Deposit | TenantFig](https://tenantfig.com/guides/how-to-write-statutory-deposit-demand-letter/)
+- [Landlord Ignored Your Demand Letter? 3-Step Escalation Roadmap (2026) | TenantFig](https://tenantfig.com/guides/landlord-ignored-demand-letter/)
 - [Breaking a Lease Early: Landlord Duty to | TenantFig](https://tenantfig.com/guides/lease-break-landlord-duty-to-mitigate/)
 - [Normal Wear & Tear vs. Damage: HUD Carpet & | TenantFig](https://tenantfig.com/guides/normal-wear-and-tear-carpet-paint-depreciation/)
 - [2026 Rent Increase Caps: CA AB 1482, NYC Good | TenantFig](https://tenantfig.com/guides/rent-increase-caps-ab1482-nyc-good-cause/)

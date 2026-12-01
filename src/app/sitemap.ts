@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/cases/',
     '/pitfalls/',
     '/guides/',
+    '/guides/landlord-ignored-demand-letter/',
     '/methodology/',
     '/statutes/',
     '/changelog/',
