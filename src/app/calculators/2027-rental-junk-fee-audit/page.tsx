@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import JunkFeeAuditCalc from '@/components/calculators/JunkFeeAuditCalc';
 import ToolPaywallDossier from '@/components/ToolPaywallDossier';
+import TableExitCaptureStrip from '@/components/TableExitCaptureStrip';
 import StatutoryAuditStamp from '@/components/StatutoryAuditStamp';
 import { JsonLd, breadcrumbJsonLd, faqJsonLd, webApplicationJsonLd } from '@/components/JsonLd';
 
@@ -61,6 +62,14 @@ export default function JunkFee2027Page() {
 
       <StatutoryAuditStamp />
 
+      <section className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 space-y-1.5 text-xs sm:text-sm text-slate-800">
+        <div className="font-extrabold uppercase tracking-wider text-emerald-900 text-xs">Key Takeaways · Illinois HB 3564 (P.A. 104-0479)</div>
+        <ul className="list-disc pl-5 space-y-1">
+          <li><strong>First-Page Rule:</strong> All mandatory recurring or one-time fees must appear on <strong>Page 1 of the lease</strong>; omitted fees are legally uncollectible.</li>
+          <li><strong>Hard Caps &amp; Bans:</strong> Application/background check fees are capped at <strong>$50</strong> (unless verified third-party receipts exceed $50), and 11 junk-fee categories (portal, renewal, routine maintenance) are banned.</li>
+        </ul>
+      </section>
+
       <JunkFeeAuditCalc />
 
       <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-4">
@@ -73,6 +82,10 @@ export default function JunkFee2027Page() {
             </details>
           ))}
         </div>
+        <TableExitCaptureStrip
+          calculationType="2027 Rental Junk-Fee Page-1 Audit Checklist"
+          summaryData="IL HB 3564 / P.A. 104-0479 ($50 app fee cap, Page-1 rule)"
+        />
       </section>
 
       <ToolPaywallDossier
