@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/calculators/lease-clause-scanner/',
     '/calculators/deduction-invoice-auditor/',
     '/states/',
+    '/small-claims-limits/',
     '/cities/',
     '/reports/2026-us-50-state-tenant-rights-and-notice-index/',
     '/cases/',

@@ -58,6 +58,11 @@ const JURISDICTION_LINKS = [
     desc: 'Verified deadlines, multipliers & venue limits'
   },
   {
+    href: '/small-claims-limits/',
+    label: 'Small Claims Limits Directory',
+    desc: '51-jurisdiction court caps, deadlines & CSV export'
+  },
+  {
     href: '/reports/2026-us-50-state-tenant-rights-and-notice-index/',
     label: '2026–2027 Annual Index Report',
     desc: '51-jurisdiction empirical audit, charts & CSV export'
@@ -106,6 +111,7 @@ const MOBILE_DIRECTORY = [
   { href: '/guides/', label: 'Guides' },
   { href: '/toolkits/', label: 'VIP Toolkits' },
   { href: '/statutes/', label: 'Statute Index' },
+  { href: '/small-claims-limits/', label: 'Small Claims Limits' },
   { href: '/methodology/', label: 'Methodology' },
   { href: '/editorial-policy/', label: 'Editorial Policy' }
 ];

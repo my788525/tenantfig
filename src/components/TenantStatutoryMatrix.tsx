@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { TENANT_STATUTES_2026 } from '@/data/tenant_statutes_2026';
+import TableExitCaptureStrip from '@/components/TableExitCaptureStrip';
 
 const TOP_10_CODES = ['CA', 'TX', 'FL', 'NY', 'IL', 'PA', 'OH', 'GA', 'NC', 'WA'];
 
@@ -30,6 +31,12 @@ export default function TenantStatutoryMatrix() {
               className="px-4 py-2 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white text-xs font-bold transition"
             >
               2026–2027 50-State Index Report →
+            </Link>
+            <Link
+              href="/small-claims-limits/"
+              className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0f2747] text-xs font-bold transition"
+            >
+              51-State Small Claims Limits
             </Link>
             <Link
               href="/calculators/security-deposit-penalty/"
@@ -90,6 +97,9 @@ export default function TenantStatutoryMatrix() {
             </tbody>
           </table>
         </div>
+      </div>
+      <div className="mt-4">
+        <TableExitCaptureStrip />
       </div>
     </section>
   );

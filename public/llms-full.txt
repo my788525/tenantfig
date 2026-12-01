@@ -4,7 +4,7 @@
 
 This is the machine-readable companion to https://tenantfig.com/llms.txt. It lists every
 indexable page on tenantfig.com with its canonical URL.
-## Complete page index (133 pages)
+## Complete page index (134 pages)
 
 ### Home
 - [TenantFig — 2026 U.S. Tenant & Deposit Defense](https://tenantfig.com)
@@ -100,6 +100,9 @@ indexable page on tenantfig.com with its canonical URL.
 
 ### /reports
 - [2026–2027 U.S. 50-State Tenant Rights & Notice Index | TenantFig](https://tenantfig.com/reports/2026-us-50-state-tenant-rights-and-notice-index/)
+
+### /small-claims-limits
+- [2026 Small Claims Limits & Deposit Deadlines (51 Jurisdictions) | TenantFig | TenantFig](https://tenantfig.com/small-claims-limits/)
 
 ### /states
 - [50 States + DC Deposit Statutes (2026) | TenantFig](https://tenantfig.com/states/)
