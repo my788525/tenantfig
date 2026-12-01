@@ -580,6 +580,19 @@ export default function ToolPaywallDossier({
           </form>
         </div>
       </div>
+
+      {/* Primary Statutory Scope & When NOT to DIY (Limitations) */}
+      <div className="mt-6 rounded-xl bg-[#09192e]/85 border border-amber-500/30 px-4 py-3 text-[11px] leading-relaxed text-slate-300 space-y-1">
+        <div className="font-bold uppercase tracking-wider text-amber-300 text-[10px]">
+          Primary Statutory Scope &amp; When NOT to DIY (Limitations)
+        </div>
+        <p className="break-words">
+          <strong className="text-slate-200">Primary Citations:</strong> State Security Deposit Return &amp; Bad-Faith Multiplier Statutes (1x–3x), State AG Consumer Protection Acts
+        </p>
+        <p className="break-words text-slate-400">
+          <strong className="text-amber-200/90">When NOT to DIY:</strong> Do not rely solely on a demand letter if an Unlawful Detainer / eviction summons has already been served or claims exceed your state Small Claims limit — consult a tenant-rights attorney.
+        </p>
+      </div>
     </div>
   );
 }
