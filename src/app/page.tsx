@@ -10,6 +10,9 @@ import HiddenTrapsCallout from '@/components/HiddenTrapsCallout';
 import TenantStatutoryMatrix from '@/components/TenantStatutoryMatrix';
 
 export const metadata: Metadata = {
+  title: 'Tenant Rights & Security Deposit Calculator (2026) — 50-State Rent Caps',
+  description:
+    'Audit illegal security deposit deductions, 2x/3x bad-faith penalties, and 2026 city rent-increase caps across 51 US jurisdictions. Free, no signup.',
   alternates: {
     canonical: '/'
   }
