@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { GUIDES_2026 } from '@/data/cases_and_guides';
 import { JsonLd, breadcrumbJsonLd } from '@/components/JsonLd';
 import ToolPaywallDossier from '@/components/ToolPaywallDossier';
+import DepositStateLookupTimeline from '@/components/DepositStateLookupTimeline';
 import { fitTitle } from '@/lib/seo';
 
 export function generateStaticParams() {
@@ -91,6 +92,9 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
           </table>
         </div>
       </div>
+
+      {/* Interactive 51-State Lookup & Move-Out Countdown Widget on Primary Deposit Deadlines Guide */}
+      {g.slug === 'security-deposit-return-deadlines-50-states' && <DepositStateLookupTimeline />}
 
       {/* 35-40% Scroll Depth Offer Placement */}
       <ToolPaywallDossier />
