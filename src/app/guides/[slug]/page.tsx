@@ -6,6 +6,7 @@ import { GUIDES_2026 } from '@/data/cases_and_guides';
 import { JsonLd, breadcrumbJsonLd } from '@/components/JsonLd';
 import ToolPaywallDossier from '@/components/ToolPaywallDossier';
 import DepositStateLookupTimeline from '@/components/DepositStateLookupTimeline';
+import VideoWalkthroughEmbed from '@/components/VideoWalkthroughEmbed';
 import { fitTitle } from '@/lib/seo';
 
 export function generateStaticParams() {
@@ -39,6 +40,20 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
           { name: g.title, url: `https://tenantfig.com/guides/${g.slug}/` }
         ])}
       />
+      {g.slug === 'security-deposit-return-deadlines-50-states' && (
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'VideoObject',
+            name: g.title,
+            description: g.summary,
+            thumbnailUrl: 'https://i.ytimg.com/vi/OcYC40S54Yw/hqdefault.jpg',
+            uploadDate: '2026-12-01T00:00:00Z',
+            embedUrl: 'https://www.youtube.com/embed/OcYC40S54Yw',
+            contentUrl: 'https://www.youtube.com/watch?v=OcYC40S54Yw',
+          }}
+        />
+      )}
 
       <div className="space-y-3 border-b border-slate-200 pb-6">
         <div className="text-xs font-mono uppercase tracking-widest text-[#c8a24a] font-bold">
@@ -94,7 +109,12 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
       </div>
 
       {/* Interactive 51-State Lookup & Move-Out Countdown Widget on Primary Deposit Deadlines Guide */}
-      {g.slug === 'security-deposit-return-deadlines-50-states' && <DepositStateLookupTimeline />}
+      {g.slug === 'security-deposit-return-deadlines-50-states' && (
+        <>
+          <DepositStateLookupTimeline />
+          <VideoWalkthroughEmbed />
+        </>
+      )}
 
       {/* 35-40% Scroll Depth Offer Placement */}
       <ToolPaywallDossier />
