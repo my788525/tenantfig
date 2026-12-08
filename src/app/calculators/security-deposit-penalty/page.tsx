@@ -233,6 +233,51 @@ export default function SecurityDepositPenaltyPage() {
         ]}
         faqs={DEPOSIT_PENALTY_FAQS}
       />
+
+      <section className="rounded-2xl border border-slate-200 bg-slate-50 p-6 space-y-4 text-sm text-slate-700 leading-relaxed">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-xl font-extrabold text-[#0f2747]">
+            Texas Pet Deposit Laws vs. Nonrefundable Pet Fees &amp; 2027.1.1 Junk-Fee Rules
+          </h2>
+          <a
+            href="/calculators/2027-rental-junk-fee-audit/"
+            className="text-xs font-bold text-teal-800 underline underline-offset-2"
+          >
+            Audit 2027.1.1 Rental Junk Fees &rarr;
+          </a>
+        </div>
+        <p>
+          In high-volume states like <strong>Texas (Tex. Prop. Code §§ 92.102–92.109)</strong>, landlords often blur the line between a <strong>refundable pet deposit</strong> and a <strong>nonrefundable pet fee</strong>. Under Texas law, any payment labeled a &ldquo;pet deposit&rdquo; is legally treated as part of the security deposit—meaning the landlord must return it or provide an itemized deduction list within <strong>30 days</strong> after you surrender the unit and provide a written forwarding address, or face <strong>3x damages + $100 + attorney fees</strong>.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs sm:text-sm border border-slate-200 bg-white rounded-lg">
+            <thead className="bg-slate-100 text-slate-900 text-left">
+              <tr>
+                <th className="py-2 px-3 font-bold">Charge Type</th>
+                <th className="py-2 px-3 font-bold">Refundable?</th>
+                <th className="py-2 px-3 font-bold">Statutory Cap / 2027 Rule</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200">
+              <tr>
+                <td className="py-2 px-3 font-semibold">Texas Refundable Pet Deposit</td>
+                <td className="py-2 px-3">Yes (less actual pet damage beyond normal wear)</td>
+                <td className="py-2 px-3">Tex. Prop. Code § 92.103: 30-day return clock + 3x bad-faith penalty</td>
+              </tr>
+              <tr>
+                <td className="py-2 px-3 font-semibold">Nonrefundable Pet Fee / Pet Rent</td>
+                <td className="py-2 px-3">No (unless undisclosed in lease)</td>
+                <td className="py-2 px-3">Starting Jan 1, 2027 (IL HB 3564 &amp; state transparency laws), undisclosed mandatory fees are uncollectible</td>
+              </tr>
+              <tr>
+                <td className="py-2 px-3 font-semibold">ESA / Service Animal (FHA)</td>
+                <td className="py-2 px-3">Pet deposits &amp; pet fees prohibited</td>
+                <td className="py-2 px-3">42 U.S.C. § 3604(f): Landlord cannot charge pet deposit/fee for verified assistance animals</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
   );
 }
