@@ -44,7 +44,16 @@ export default function JunkFee2027Page() {
             description: 'Audit undisclosed mandatory rental fees under Illinois HB 3564 (Jan 1, 2027) and state junk-fee statutes.',
             url: 'https://tenantfig.com/calculators/2027-rental-junk-fee-audit/'
           }),
-          faqJsonLd(FAQS)
+          faqJsonLd(FAQS),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'VideoObject',
+            name: '2027 Rental Junk-Fee & Trash Fee Transparency Law (IL HB 3564)',
+            description: '60-second briefing on Page-1 lease fee disclosure rules and banned junk fees effective Jan 1, 2027.',
+            thumbnailUrl: 'https://i.ytimg.com/vi/7LRaihfLqTA/hqdefault.jpg',
+            uploadDate: '2026-12-09T00:00:00Z',
+            embedUrl: 'https://www.youtube.com/embed/7LRaihfLqTA'
+          }
         ]}
       />
 
@@ -71,6 +80,23 @@ export default function JunkFee2027Page() {
       </section>
 
       <JunkFeeAuditCalc />
+
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col sm:flex-row items-center gap-6 no-print">
+        <div className="w-[210px] shrink-0 aspect-[9/16] rounded-xl overflow-hidden bg-slate-900 shadow">
+          <iframe
+            className="w-full h-full"
+            src="https://www.youtube.com/embed/7LRaihfLqTA"
+            title="2027 Rental Junk-Fee Law Breakdown"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          />
+        </div>
+        <div className="space-y-2">
+          <span className="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase">Jan 1, 2027 Effective · 23-Day Countdown</span>
+          <h2 className="text-lg font-extrabold text-[#0f2747]">Page-1 Lease Fee Disclosure &amp; Trash/Portal Fee Ban</h2>
+          <p className="text-sm text-slate-600">See how Illinois HB 3564 (P.A. 104-0479) and state junk-fee statutes block undisclosed trash, valet, and portal fees omitted from Page 1 of your 2027 lease.</p>
+        </div>
+      </div>
 
       <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-4">
         <h2 className="text-xl font-extrabold text-[#0f2747]">2027 Rental Junk-Fee FAQs</h2>
