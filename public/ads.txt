@@ -1,0 +1,5 @@
+# ads.txt — tenantfig.com
+# https://tenantfig.com/ads.txt
+#
+# Authorized Digital Seller:
+google.com, pub-5014006117898962, DIRECT, f08c47fec0942fa0
