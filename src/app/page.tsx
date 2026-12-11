@@ -318,7 +318,17 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {GUIDES_2026.slice(0, 3).map((g) => (
+            <Link
+              href="/guides/landlord-ignored-demand-letter/"
+              className="bg-white border border-slate-200 hover:border-[#0f2747] rounded-2xl p-5 space-y-2 transition"
+            >
+              <span className="text-[10px] font-mono uppercase text-[#c8a24a] font-bold">ESCALATION PLAYBOOK</span>
+              <h3 className="text-sm font-extrabold text-[#0f2747]">Landlord Ignored Your Demand Letter? 3-Step Escalation</h3>
+              <p className="text-xs text-slate-600 line-clamp-2">
+                Copy the State AG &amp; Real Estate Board, calculate 2x–3x Small Claims damages, and pack your court evidence binder.
+              </p>
+            </Link>
+            {GUIDES_2026.slice(0, 2).map((g) => (
               <Link
                 key={g.slug}
                 href={`/guides/${g.slug}/`}
