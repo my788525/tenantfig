@@ -57,7 +57,7 @@ export default function ContactPage() {
           </div>
           <h2 className="text-lg font-extrabold text-[#0f2747]">Compliance &amp; Kit Support</h2>
           <p>
-            For questions regarding our digital Statutory Defense Kits, Matrix All-Access Pass activation, GDPR/CCPA data inquiries, or WCAG accessibility feedback, reach our support team directly. We review all compliance and customer support messages within two business days.
+            For questions regarding our digital Statutory Defense Kits, TenantFig All-Access Pass activation, GDPR/CCPA data inquiries, or WCAG accessibility feedback, reach our support team directly. We review all compliance and customer support messages within two business days.
           </p>
           <p>
             Support &amp; Privacy:{' '}

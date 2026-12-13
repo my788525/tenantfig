@@ -10,9 +10,9 @@ import HiddenTrapsCallout from '@/components/HiddenTrapsCallout';
 import TenantStatutoryMatrix from '@/components/TenantStatutoryMatrix';
 
 export const metadata: Metadata = {
-  title: 'Tenant Rights & Security Deposit Calculator (2026) — 50-State Rent Caps',
+  title: 'Security Deposit & Tenant Rights Calculator (2026)',
   description:
-    'Audit illegal security deposit deductions, 2x/3x bad-faith penalties, and 2026 city rent-increase caps across 51 US jurisdictions. Free, no signup.',
+    'Audit security deposit deductions, 2x/3x bad-faith penalties, and 2026 rent-increase caps across all 51 US jurisdictions. Free, no signup.',
   alternates: {
     canonical: '/'
   }
@@ -110,7 +110,7 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-6 text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-              Audit withheld security deposits, prorate HUD carpet &amp; paint depreciation, verify CA AB 1482 &amp; NYC Good Cause rent caps, and generate printable 《Statutory Briefs》 with certified demand notices.
+              Audit withheld security deposits, prorate HUD carpet &amp; paint depreciation, verify CA AB 1482 &amp; NYC Good Cause rent caps, and generate printable Statutory Briefs with certified demand notices.
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3.5 sm:gap-4">

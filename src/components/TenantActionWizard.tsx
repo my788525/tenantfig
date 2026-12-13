@@ -645,7 +645,7 @@ Failure to cure within 7 business days will result in formal escalation to Small
       {step === 4 && (
         <div className="space-y-8">
           <StatutoryBriefBox
-            title="《Personalized Tenant Statutory Action Brief》"
+            title="Personalized Tenant Statutory Action Brief"
             jurisdiction={audit.jurisdictionLabel}
             citation={audit.citation}
             metrics={[

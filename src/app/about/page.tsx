@@ -42,7 +42,7 @@ export default function AboutPage() {
 
         <h2 className="text-xl font-extrabold text-[#0f2747] pt-2">100% Client-Side Privacy Architecture</h2>
         <p>
-          Every calculator, clause scanner, and action wizard on TenantFig executes 100% locally inside your web browser. We do not upload, log, or store your lease text, monthly rent, security deposit amount, landlord name, or generated statutory brief on any remote server. When you print a 《Statutory Brief》 or copy a Certified Mail notice, your sensitive dispute data remains strictly on your device.
+          Every calculator, clause scanner, and action wizard on TenantFig executes 100% locally inside your web browser. We do not upload, log, or store your lease text, monthly rent, security deposit amount, landlord name, or generated statutory brief on any remote server. When you print a Statutory Brief or copy a Certified Mail notice, your sensitive dispute data remains strictly on your device.
         </p>
 
         <h2 className="text-xl font-extrabold text-[#0f2747] pt-2">Editorial Independence &amp; Primary Sources</h2>
@@ -87,14 +87,13 @@ export default function AboutPage() {
         </p>
       </div>
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: `{"@context": "https://schema.org", "@type": "AboutPage", "url": "https://tenantfig.com/about/", "author": {"@type": "Person", "name": "Claire Beaumont", "jobTitle": "Housing Policy & Tenant Rights Researcher", "knowsAbout": ["Security Deposit Statutes", "Rent Stabilization", "HUD Useful-Life Tables"], "url": "https://tenantfig.com/about/#claire-beaumont"}, "reviewedBy": {"@type": "Person", "name": "TenantFig Housing Research Team", "jobTitle": "Residential Landlord-Tenant Legal Reviewer", "knowsAbout": ["State Eviction Notice Rules", "Habitability Standards", "Deposit Bad-Faith Penalties"], "url": "https://tenantfig.com/about/#marcus-vance"}}` }} />
-      <section id="claire-beaumont" className="mt-8 p-4 border border-slate-200 rounded-xl">
-        <h2 className="text-lg font-bold">Claire Beaumont — Housing Policy & Tenant Rights Researcher</h2>
-        <p className="mt-2 text-sm text-slate-600">Claire researches state residential landlord-tenant codes, security deposit return deadlines, and small-claims filing thresholds across all 50 states.</p>
-      </section>
-      <section id="marcus-vance" className="mt-4 p-4 border border-slate-200 rounded-xl">
-        <h2 className="text-lg font-bold">TenantFig Housing Research Team — Residential Landlord-Tenant Legal Reviewer</h2>
-        <p className="mt-2 text-sm text-slate-600">Marcus is a housing-law specialist who reviews TenantFig statutory calculators and state-by-state legal citation accuracy.</p>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: `{"@context": "https://schema.org", "@type": "AboutPage", "url": "https://tenantfig.com/about/", "author": {"@type": "Organization", "name": "The TenantFig Housing Research Team", "url": "https://tenantfig.com/about/#research-team"}, "reviewedBy": {"@type": "Organization", "name": "The TenantFig Housing Research Team", "url": "https://tenantfig.com/about/#research-team"}}` }} />
+      <section id="research-team" className="mt-8 p-4 border border-slate-200 rounded-xl">
+        <h2 className="text-lg font-bold">The TenantFig Housing Research Team</h2>
+        <p className="mt-2 text-sm text-slate-600">
+          The TenantFig Housing Research Team maintains our 51-jurisdiction residential landlord-tenant statutory database, security deposit return deadlines, HUD useful-life depreciation tables, and small-claims filing thresholds. For editorial corrections or statutory updates, contact{' '}
+          <a href="mailto:editorial@tenantfig.com" className="text-[#059669] font-semibold underline">editorial@tenantfig.com</a>.
+        </p>
       </section>
     </div>
   );

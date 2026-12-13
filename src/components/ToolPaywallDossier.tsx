@@ -211,7 +211,7 @@ export default function ToolPaywallDossier({
       {showPassModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
           <div className="bg-white border border-slate-200 rounded-xl p-6 max-w-md w-full space-y-4 text-left shadow-xl">
-            <h4 className="text-lg font-bold text-slate-900">Unlock with Matrix All-Access Pass</h4>
+            <h4 className="text-lg font-bold text-slate-900">Unlock with TenantFig All-Access Pass</h4>
             <p className="text-xs text-slate-600">
               Enter your license key (<code className="bg-slate-100 px-1 py-0.5 rounded text-slate-800 font-mono">PASS-XXXX-XXXX-XXXX-XXXX</code>).
             </p>
@@ -375,7 +375,7 @@ export default function ToolPaywallDossier({
                 ✓ Already Included Free
               </div>
               <p className="text-slate-600 leading-relaxed">
-                Printable 《Statutory Brief》 (PDF), 3-line statutory summary, and plain-text notice.
+                Printable Statutory Brief (PDF), 3-line statutory summary, and plain-text notice.
               </p>
             </div>
             <div className="bg-white border border-slate-200 rounded-lg p-3 space-y-1">
@@ -426,7 +426,7 @@ export default function ToolPaywallDossier({
               data-offer-id={MATRIX_ALL_ACCESS_PID}
               className="px-4 py-3 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-semibold cursor-pointer transition"
             >
-              All-Access Matrix Pass
+              TenantFig All-Access Pass
             </button>
 
             <button

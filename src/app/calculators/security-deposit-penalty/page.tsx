@@ -65,19 +65,6 @@ export default function SecurityDepositPenaltyPage() {
               '51-jurisdiction statutory deposit return deadline and 2x/3x bad-faith multiplier calculator.',
             url: 'https://tenantfig.com/calculators/security-deposit-penalty/'
           }),
-          {
-            '@context': 'https://schema.org',
-            '@type': 'VideoObject',
-            name: 'Landlord Keeping Your Security Deposit? Deadlines, Illegal Deductions & 2x–3x Claims | TenantFig.com',
-            description:
-              '5-minute legal briefing on state security deposit laws: Cal. Civ. Code § 1950.5, 50-state return deadlines, normal wear and tear vs. depreciation, and live 2x–3x statutory penalty calculation on TenantFig.com.',
-            thumbnailUrl: ['https://tenantfig.com/assets/video/security-deposit-law-16x9.webp'],
-            uploadDate: '2026-11-28',
-            duration: 'PT4M59S',
-            inLanguage: 'en-US',
-            embedUrl: 'https://www.youtube-nocookie.com/embed/OcYC40S54Yw',
-            contentUrl: 'https://www.youtube.com/watch?v=OcYC40S54Yw'
-          },
           faqJsonLd(DEPOSIT_PENALTY_FAQS)
         ]}
       />

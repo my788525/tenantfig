@@ -27,7 +27,7 @@ const WIZARD_FAQS = [
   {
     question: 'Is the Personalized Tenant Statutory Action Brief free to print and copy?',
     answer:
-      'Yes. Step 4 generates a free printable 《Personalized Tenant Statutory Action Brief》, a 1-click Copy Free 3-Line Statutory Summary button, and a copyable Certified Demand / Rebuttal Notice at $0.'
+      'Yes. Step 4 generates a free printable Personalized Tenant Statutory Action Brief, a 1-click Copy Free 3-Line Statutory Summary button, and a copyable Certified Demand / Rebuttal Notice at $0.'
   },
   {
     question: 'Which digital kit should I choose if my landlord refuses to settle?',
@@ -78,7 +78,7 @@ export default function WizardPage() {
           4-Step Tenant Action &amp; Recovery Wizard
         </h1>
         <p className="text-slate-600 max-w-3xl text-sm sm:text-base">
-          Diagnose your deposit, rent-hike, lease-break, or small-claims dispute in 60 seconds and print a free personalized 《Statutory Action Brief》.
+          Diagnose your deposit, rent-hike, lease-break, or small-claims dispute in 60 seconds and print a free personalized Statutory Action Brief.
         </p>
         <p className="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 max-w-3xl">
           <strong className="text-[#0f2747]">Ballpark vs. Exact Audit:</strong> General state averages only provide a rough estimate—exact statutory deadlines, forwarding-address triggers, 2x/3x multipliers, and 25-city rent caps must be calculated interactively on-site below.
@@ -119,7 +119,7 @@ export default function WizardPage() {
                 <td className="py-3 px-4 text-emerald-700 font-semibold">✓ Included + Full Citation Matrix</td>
               </tr>
               <tr>
-                <td className="py-3 px-4 font-semibold text-[#0f2747]">Printable 《Statutory Action Brief》 (PDF)</td>
+                <td className="py-3 px-4 font-semibold text-[#0f2747]">Printable Statutory Action Brief (PDF)</td>
                 <td className="py-3 px-4 text-emerald-700 font-semibold">✓ 1-Page Summary</td>
                 <td className="py-3 px-4 text-emerald-700 font-semibold">✓ Multi-Exhibit Trial Binder</td>
               </tr>

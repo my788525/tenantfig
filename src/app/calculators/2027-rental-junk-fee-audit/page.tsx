@@ -44,16 +44,7 @@ export default function JunkFee2027Page() {
             description: 'Audit undisclosed mandatory rental fees under Illinois HB 3564 (Jan 1, 2027) and state junk-fee statutes.',
             url: 'https://tenantfig.com/calculators/2027-rental-junk-fee-audit/'
           }),
-          faqJsonLd(FAQS),
-          {
-            '@context': 'https://schema.org',
-            '@type': 'VideoObject',
-            name: '2027 Rental Junk-Fee & Trash Fee Transparency Law (IL HB 3564)',
-            description: '60-second briefing on Page-1 lease fee disclosure rules and banned junk fees effective Jan 1, 2027.',
-            thumbnailUrl: 'https://i.ytimg.com/vi/7LRaihfLqTA/hqdefault.jpg',
-            uploadDate: '2026-12-09T00:00:00Z',
-            embedUrl: 'https://www.youtube.com/embed/7LRaihfLqTA'
-          }
+          faqJsonLd(FAQS)
         ]}
       />
 

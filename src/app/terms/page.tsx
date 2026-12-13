@@ -56,7 +56,7 @@ export default function TermsPage() {
         <section className="space-y-2">
           <h2 className="text-xl font-extrabold text-[#0f2747]">4. Digital Products &amp; 30-Day Guarantee</h2>
           <p>
-            Optional digital Statutory Defense Kits and Matrix All-Access Passes are delivered electronically upon checkout completion via Dodo Payments and are backed by our 30-day satisfaction guarantee.
+            Optional digital Statutory Defense Kits and TenantFig All-Access Passes are delivered electronically upon checkout completion via Dodo Payments (<code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded">checkout.dodopayments.com</code>) and are backed by our 30-day satisfaction guarantee.
           </p>
         </section>
 

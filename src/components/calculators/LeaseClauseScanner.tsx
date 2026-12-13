@@ -342,7 +342,7 @@ export default function LeaseClauseScanner() {
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-4">
           <div>
             <div className="text-[11px] font-mono uppercase tracking-widest text-[#c8a24a] font-bold">
-              《STATUTORY CLAUSE AUDIT BRIEF》 · {selectedState.name} ({selectedState.code})
+              STATUTORY CLAUSE AUDIT BRIEF · {selectedState.name} ({selectedState.code})
             </div>
             <h2 className="text-xl font-extrabold text-[#0f2747] mt-0.5">
               Lease Clause Enforceability &amp; Statutory Violation Report

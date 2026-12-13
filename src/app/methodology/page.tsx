@@ -75,7 +75,7 @@ export default function MethodologyPage() {
         <section className="space-y-2">
           <h2 className="text-xl font-extrabold text-[#0f2747]">5. Client-Side Reproducibility</h2>
           <p>
-            All TenantFig calculators are deterministic and execute entirely in browser JavaScript with zero hidden heuristics, ensuring that identical inputs always yield identical statutory outputs and printable 《Statutory Briefs》.
+            All TenantFig calculators are deterministic and execute entirely in browser JavaScript with zero hidden heuristics, ensuring that identical inputs always yield identical statutory outputs and printable Statutory Briefs.
           </p>
         </section>
 

@@ -35,7 +35,7 @@ export default function DisclaimerPage() {
         <section className="space-y-2">
           <h2 className="text-xl font-extrabold text-[#0f2747]">1. Not a Law Firm &amp; No Legal Advice</h2>
           <p>
-            TenantFig (<strong>tenantfig.com</strong>) is an independent quantitative research and educational software publisher. TenantFig is <strong>not a law firm</strong>, is not registered as a legal services provider, and does not provide legal advice, legal opinions, or legal representation. All calculators, 51-state statutory tables, municipal rent-cap summaries, 《Statutory Briefs》, and downloadable <code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded">.docx</code> / <code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded">.xlsx</code> templates are provided strictly for general informational and educational modeling purposes.
+            TenantFig (<strong>tenantfig.com</strong>) is an independent quantitative research and educational software publisher. TenantFig is <strong>not a law firm</strong>, is not registered as a legal services provider, and does not provide legal advice, legal opinions, or legal representation. All calculators, 51-state statutory tables, municipal rent-cap summaries, Statutory Briefs, and downloadable <code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded">.docx</code> / <code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded">.xlsx</code> templates are provided strictly for general informational and educational modeling purposes.
           </p>
         </section>
 

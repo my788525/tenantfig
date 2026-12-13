@@ -8,6 +8,7 @@ export interface StateStatute {
   forwardingAddressTrigger: boolean;
   forwardingAddressNote: string;
   penaltyMultiplier: number;
+  penaltyAdditive?: boolean;
   fixedPenaltyUsd: number;
   attorneyFeesAllowed: boolean;
   penaltySummary: string;
@@ -125,6 +126,7 @@ export const TENANT_STATUTES_2026: StateStatute[] = [
     forwardingAddressTrigger: false,
     forwardingAddressNote: 'Strict 21 calendar days from surrender of premises regardless of forwarding address (mailed to last known address if none given).',
     penaltyMultiplier: 2,
+    penaltyAdditive: true,
     fixedPenaltyUsd: 0,
     attorneyFeesAllowed: false,
     penaltySummary: 'Up to 2x security deposit in bad-faith statutory damages plus actual wrongful deductions (effective total up to 3x principal).',

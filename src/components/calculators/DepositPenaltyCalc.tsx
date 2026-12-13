@@ -62,8 +62,11 @@ export default function DepositPenaltyCalc() {
     const principalClaim = withheldAmount;
     let statutoryDamages = 0;
     if (isOverdue || badFaith) {
-      if (statute.penaltyMultiplier > 1) {
-        // Most states award multiplier total or multiplier on top; we show statutory penalty = (mult - 1)*withheld or full mult
+      if (statute.penaltyAdditive && statute.penaltyMultiplier >= 1) {
+        // Additive states (e.g., CA Cal. Civ. Code § 1950.5(l)): up to 2x statutory damages ON TOP of actual damages (3x total)
+        statutoryDamages = Math.round(withheldAmount * statute.penaltyMultiplier) + statute.fixedPenaltyUsd;
+      } else if (statute.penaltyMultiplier > 1) {
+        // Inclusive cap states (e.g., 2x total = 1x principal + 1x statutory penalty)
         statutoryDamages = Math.round(withheldAmount * (statute.penaltyMultiplier - 1)) + statute.fixedPenaltyUsd;
       } else {
         statutoryDamages = statute.fixedPenaltyUsd;
@@ -351,7 +354,9 @@ Sincerely,
                 <div className="text-2xl font-black tabular-nums mt-1">{fmt(results.principalClaim)}</div>
               </div>
               <div className="bg-[#09192e] rounded-xl p-4 border border-white/10">
-                <div className="text-xs text-slate-400">Statutory Penalty ({statute.penaltyMultiplier}x)</div>
+                <div className="text-xs text-slate-400">
+                  Statutory Penalty ({statute.penaltyAdditive ? `Up to ${statute.penaltyMultiplier}x Additive = ${statute.penaltyMultiplier + 1}x Total` : `${statute.penaltyMultiplier}x Inclusive`})
+                </div>
                 <div className="text-2xl font-black text-[#c8a24a] tabular-nums mt-1">
                   +{fmt(results.statutoryDamages)}
                 </div>

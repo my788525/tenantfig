@@ -44,7 +44,7 @@ export default function ChangelogPage() {
           <div className="font-mono text-xs text-[#c8a24a] font-bold">2026-10-25 · RELEASE 1.0 (INSTITUTIONAL LAUNCH)</div>
           <h2 className="text-lg font-extrabold text-[#0f2747]">51-Jurisdiction &amp; 25-Metro Benchmark Release</h2>
           <p>
-            Initial institutional release covering all 50 U.S. states plus the District of Columbia, 25 major metro rent-cap ordinances, 7 interactive statutory calculators, the 4-Step Tenant Action Wizard, and printable 《Statutory Briefs》.
+            Initial institutional release covering all 50 U.S. states plus the District of Columbia, 25 major metro rent-cap ordinances, 7 interactive statutory calculators, the 4-Step Tenant Action Wizard, and printable Statutory Briefs.
           </p>
         </section>
 

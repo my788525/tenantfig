@@ -361,7 +361,7 @@ export default function ToolkitsStorePage() {
                 data-offer-id="pdt_0NryTUNyfdta6f959Z51a"
                 className="w-full text-center py-2.5 px-4 rounded-xl border border-slate-300 hover:border-[#0f2747] text-[#0f2747] font-semibold text-xs transition"
               >
-                Explore All-Access Matrix Pass →
+                Explore TenantFig All-Access Pass →
               </a>
             </div>
           </div>
@@ -522,7 +522,7 @@ export default function ToolkitsStorePage() {
             Need Cross-Platform Matrix Access?
           </h3>
           <p className="text-xs text-slate-600 leading-relaxed">
-            Prefer an All-Access Matrix Pass covering every calculator and dossier export across the TenantFig statutory suite?
+            Prefer an TenantFig All-Access Pass covering every calculator and dossier export across the TenantFig statutory suite?
           </p>
           <div className="flex flex-col gap-2.5 pt-1">
             <a
@@ -539,7 +539,7 @@ export default function ToolkitsStorePage() {
               rel="noopener noreferrer"
               className="w-full text-center py-2.5 px-4 rounded-xl border border-slate-300 hover:border-[#0f2747] text-[#0f2747] font-semibold text-xs transition"
             >
-              Explore All-Access Matrix Pass
+              Explore TenantFig All-Access Pass
             </a>
           </div>
         </div>

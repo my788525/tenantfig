@@ -113,7 +113,7 @@ export default function GuidesIndexPage() {
           <Link href="/wizard/" className="text-[#059669] font-bold underline">
             4-Step Tenant Action Wizard
           </Link>{' '}
-          to generate a printable 《Statutory Brief》 in under two minutes.
+          to generate a printable Statutory Brief in under two minutes.
         </p>
       </section>
     </div>

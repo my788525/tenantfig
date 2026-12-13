@@ -48,7 +48,7 @@ export default function EditorialPolicyPage() {
         <section className="space-y-2">
           <h2 className="text-xl font-extrabold text-[#0f2747]">2. Editorial Independence &amp; Monetization Disclosure</h2>
           <p>
-            TenantFig is committed to objective, tenant-focused quantitative analysis. All 7 interactive calculators, the 4-Step Tenant Action Wizard, all 51 state statutory guides, all 25 city rent-cap pages, and printable 《Statutory Briefs》 are free to use without registration.
+            TenantFig is committed to objective, tenant-focused quantitative analysis. All 7 interactive calculators, the 4-Step Tenant Action Wizard, all 51 state statutory guides, all 25 city rent-cap pages, and printable Statutory Briefs are free to use without registration.
           </p>
           <p>
             TenantFig is funded through two transparent channels: (a) optional digital Statutory Defense Kits (<code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded">.docx</code> demand templates and <code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded">.xlsx</code> audit workbooks) and (b) programmatic display advertising (such as Google AdSense). Advertising partners and sponsors have zero influence over our statutory calculations, state rankings, case studies, or editorial conclusions.
