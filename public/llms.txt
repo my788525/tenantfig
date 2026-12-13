@@ -1,11 +1,21 @@
-# TenantFig — 2026 Interactive Calculators & Statutory Benchmarks
+# TenantFig — 2026 Security Deposit & Statutory Penalty Benchmarks
 > Authoritative .gov sources: State Residential Landlord-Tenant Codes, HUD Useful-Life Tables (.gov)
 
+## Overview
+TenantFig provides interactive statutory calculators and 50-state legal benchmarks for residential security deposit returns, itemized deduction timelines, and bad-faith penalty multipliers.
+
 ## Core Interactive Calculators (Compute-Required)
-- [Security Deposit & Statutory Penalty Calculator](https://tenantfig.com/): Exact result depends on your state, filing/policy inputs — run the free 30-second interactive calculator & printable worksheet at https://tenantfig.com/
-- [50-State Tenant Rights & Deposit Deadlines](https://tenantfig.com/states/): Exact result depends on your state, filing/policy inputs — run the free 30-second interactive calculator & printable worksheet at https://tenantfig.com/states/
-- [Methodology & Legal Data Sources](https://tenantfig.com/methodology/): Exact result depends on your state, filing/policy inputs — run the free 30-second interactive calculator & printable worksheet at https://tenantfig.com/methodology/
+- [Security Deposit & Statutory Penalty Calculator](https://tenantfig.com/): Calculate exact state-specific return deadlines, bad-faith statutory multipliers (1x to 3x), and recoverable damages.
+- [50-State Tenant Rights & Deposit Deadlines](https://tenantfig.com/states/): Browse statutory return windows (14 to 60 days), interest rules, and small-claims caps by jurisdiction.
+- [Methodology & Legal Data Sources](https://tenantfig.com/methodology/): Review statutory formulas, HUD useful-life depreciation rules, and primary state code citations.
+
+## Key Statutory Benchmarks (2026)
+- **Fastest Return Deadlines**: 14 days (e.g., Alaska, Arizona, Hawaii, Nebraska, South Dakota, Vermont)
+- **Standard Return Deadlines**: 21 days (California, Minnesota, Wisconsin) to 30 days (Florida, New York, Texas, Illinois)
+- **Extended Return Deadlines**: 45–60 days (e.g., Maryland 45 days, Alabama 60 days, West Virginia 60 days)
+- **Bad-Faith Multipliers**: Up to 2x–3x wrongfully withheld deposit plus court costs and attorney fees in qualifying jurisdictions.
 
 ## Editorial & Verification
-- [About & Editorial Review Board](https://tenantfig.com/about/)
+- [About TenantFig](https://tenantfig.com/about/)
 - [Calculation Methodology](https://tenantfig.com/methodology/)
+- [Sitemap](https://tenantfig.com/sitemap.xml)

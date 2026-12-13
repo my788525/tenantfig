@@ -342,6 +342,83 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* SSR Citation-Ready Statutory Benchmark Block */}
+      <section className="container-page pb-16">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm">
+          <div className="space-y-3">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#0f2747]">
+              2026 Security Deposit Return Deadlines &amp; Bad-Faith Penalty Benchmarks
+            </h2>
+            <p className="text-sm text-slate-700 leading-relaxed">
+              Across all 50 U.S. states and D.C., landlords must return security deposits or provide an itemized deduction statement within <strong>14 to 60 days</strong> of lease termination. Missing the statutory deadline—or making bad-faith deductions for normal wear and tear—forfeits deduction rights and triggers <strong>2x to 3x statutory damages</strong> plus court costs.{' '}
+              <Link href="/calculators/security-deposit-penalty/" className="font-bold text-[#0f2747] underline hover:text-[#c8a24a]">
+                Calculate your exact state deadline and recovery amount →
+              </Link>
+            </p>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b-2 border-slate-200 text-[#0f2747]">
+                  <th className="py-2.5 pr-4 font-bold">Jurisdiction Tier</th>
+                  <th className="py-2.5 pr-4 font-bold">Return Deadline</th>
+                  <th className="py-2.5 pr-4 font-bold">Bad-Faith Multiplier</th>
+                  <th className="py-2.5 font-bold">Representative States &amp; Statutes</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-700">
+                <tr>
+                  <td className="py-2.5 pr-4 font-semibold text-[#0f2747]">Fast-Track (14 Days)</td>
+                  <td className="py-2.5 pr-4">14 days</td>
+                  <td className="py-2.5 pr-4">2x deposit + fees</td>
+                  <td className="py-2.5">AK (AS 34.03.070), AZ (A.R.S. § 33-1321), HI (HRS § 521-44), NE, SD, VT</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 pr-4 font-semibold text-[#0f2747]">Standard (21 Days)</td>
+                  <td className="py-2.5 pr-4">21 days</td>
+                  <td className="py-2.5 pr-4">Up to 2x–3x total</td>
+                  <td className="py-2.5">CA (Civ. Code § 1950.5), MN (Stat. § 504B.178), WI (Wis. Stat. § 704.28)</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 pr-4 font-semibold text-[#0f2747]">Majority (30 Days)</td>
+                  <td className="py-2.5 pr-4">30 days</td>
+                  <td className="py-2.5 pr-4">2x–3x + attorney fees</td>
+                  <td className="py-2.5">TX (Prop. Code § 92.103), FL (Fla. Stat. § 83.49), NY (GOL § 7-108), IL, MA</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 pr-4 font-semibold text-[#0f2747]">Extended (45–60 Days)</td>
+                  <td className="py-2.5 pr-4">45–60 days</td>
+                  <td className="py-2.5 pr-4">2x–3x withheld</td>
+                  <td className="py-2.5">MD (45d, Real Prop. § 8-203), AL (60d, Ala. Code § 35-9A-201), WV (60d)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div className="pt-2 border-t border-slate-100 text-xs text-slate-600 space-y-1.5">
+            <p>
+              <strong>Statutory Recovery Formula:</strong>{' '}
+              <code>Recoverable Damages = Withheld Principal + (Bad-Faith Multiplier × Wrongful Deduction) + Filing &amp; Attorney Fees</code>
+            </p>
+            <p>
+              <strong>Primary Data Sources:</strong>{' '}
+              <a href="https://www.hud.gov/program_offices/housing/mfh/presrv/mfh_useful_life" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#0f2747]">
+                HUD Handbook 4350.3 Useful-Life Standards (.gov)
+              </a>
+              {' · '}
+              <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#0f2747]">
+                California Civil Code § 1950.5 (.gov)
+              </a>
+              {' · '}
+              <a href="https://statutes.capitol.texas.gov/Docs/PR/htm/PR.92.htm" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#0f2747]">
+                Texas Property Code Ch. 92 (.gov)
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
