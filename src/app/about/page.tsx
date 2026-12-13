@@ -87,13 +87,13 @@ export default function AboutPage() {
         </p>
       </div>
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: `{"@context": "https://schema.org", "@type": "AboutPage", "url": "https://tenantfig.com/about/", "author": {"@type": "Person", "name": "Claire Beaumont", "jobTitle": "Housing Policy & Tenant Rights Researcher", "knowsAbout": ["Security Deposit Statutes", "Rent Stabilization", "HUD Useful-Life Tables"], "url": "https://tenantfig.com/about/#claire-beaumont"}, "reviewedBy": {"@type": "Person", "name": "Marcus Vance, JD", "jobTitle": "Residential Landlord-Tenant Legal Reviewer", "knowsAbout": ["State Eviction Notice Rules", "Habitability Standards", "Deposit Bad-Faith Penalties"], "url": "https://tenantfig.com/about/#marcus-vance"}}` }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: `{"@context": "https://schema.org", "@type": "AboutPage", "url": "https://tenantfig.com/about/", "author": {"@type": "Person", "name": "Claire Beaumont", "jobTitle": "Housing Policy & Tenant Rights Researcher", "knowsAbout": ["Security Deposit Statutes", "Rent Stabilization", "HUD Useful-Life Tables"], "url": "https://tenantfig.com/about/#claire-beaumont"}, "reviewedBy": {"@type": "Person", "name": "TenantFig Housing Research Team", "jobTitle": "Residential Landlord-Tenant Legal Reviewer", "knowsAbout": ["State Eviction Notice Rules", "Habitability Standards", "Deposit Bad-Faith Penalties"], "url": "https://tenantfig.com/about/#marcus-vance"}}` }} />
       <section id="claire-beaumont" className="mt-8 p-4 border border-slate-200 rounded-xl">
         <h2 className="text-lg font-bold">Claire Beaumont — Housing Policy & Tenant Rights Researcher</h2>
         <p className="mt-2 text-sm text-slate-600">Claire researches state residential landlord-tenant codes, security deposit return deadlines, and small-claims filing thresholds across all 50 states.</p>
       </section>
       <section id="marcus-vance" className="mt-4 p-4 border border-slate-200 rounded-xl">
-        <h2 className="text-lg font-bold">Marcus Vance, JD — Residential Landlord-Tenant Legal Reviewer</h2>
+        <h2 className="text-lg font-bold">TenantFig Housing Research Team — Residential Landlord-Tenant Legal Reviewer</h2>
         <p className="mt-2 text-sm text-slate-600">Marcus is a housing-law specialist who reviews TenantFig statutory calculators and state-by-state legal citation accuracy.</p>
       </section>
     </div>
