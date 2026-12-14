@@ -8,6 +8,10 @@ import { JsonLd, faqJsonLd } from '@/components/JsonLd';
 import ToolPaywallDossier from '@/components/ToolPaywallDossier';
 import HiddenTrapsCallout from '@/components/HiddenTrapsCallout';
 import TenantStatutoryMatrix from '@/components/TenantStatutoryMatrix';
+import {
+  DepositDeadlineMapSvg,
+  MoveOutToSmallClaimsTimelineSvg
+} from '@/components/visuals/DepositVisuals';
 
 export const metadata: Metadata = {
   title: 'Security Deposit & Tenant Rights Calculator (2026)',
@@ -240,6 +244,12 @@ export default function HomePage() {
 
       {/* 2026 10-State Tenant Deposit & Notice Statutory Matrix */}
       <TenantStatutoryMatrix />
+
+      {/* 50-State Security Deposit Return Deadline Map & Escalation Timeline */}
+      <section className="container-page py-8 space-y-6">
+        <DepositDeadlineMapSvg />
+        <MoveOutToSmallClaimsTimelineSvg />
+      </section>
 
       {/* Real-Ledger Case Studies */}
       <section className="bg-white border-y border-slate-200 py-12">

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useMemo, useEffect } from 'react';
+import { PrincipalVsPenaltyBarSvg } from '@/components/visuals/DepositVisuals';
 import { TENANT_STATUTES_2026 } from '@/data/tenant_statutes_2026';
 import StatutoryBriefBox from '@/components/StatutoryBriefBox';
 import ToolPaywallDossier from '@/components/ToolPaywallDossier';
@@ -528,6 +529,16 @@ Sincerely,
                 })()}
               </svg>
             </div>
+
+            <PrincipalVsPenaltyBarSvg
+              stateName={statute.name}
+              principalClaim={results.principalClaim}
+              statutoryDamages={results.statutoryDamages}
+              totalClaim={results.totalClaim}
+              multiplier={statute.penaltyMultiplier}
+              isAdditive={Boolean(statute.penaltyAdditive)}
+              fmt={fmt}
+            />
 
             {/* Part 2: Small Claims Court Eligibility Check */}
             <div className="border-t border-slate-100 pt-4">

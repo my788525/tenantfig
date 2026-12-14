@@ -1,14 +1,25 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { TENANT_STATUTES_2026 } from '@/data/tenant_statutes_2026';
 
-function EmbedCopyBar({ title, embedUrl }: { title: string; embedUrl: string }) {
+export function EmbedCopyBar({
+  title,
+  canonicalUrl,
+  svgRef
+}: {
+  title: string;
+  canonicalUrl: string;
+  svgRef: React.RefObject<SVGSVGElement | null>;
+}) {
   const [copied, setCopied] = useState(false);
-  const snippet = `<iframe src="${embedUrl}" title="${title}" width="100%" height="420" style="border:1px solid #e2e8f0;border-radius:12px;" loading="lazy"></iframe>\n<p style="font-size:12px;color:#64748b;">Source: <a href="https://tenantfig.com/research/2026-2027-50-state-security-deposit-index/" target="_blank" rel="noopener">TenantFig 2026–2027 50-State Security Deposit Index</a> (Free with Attribution)</p>`;
 
   const handleCopy = () => {
-    navigator.clipboard?.writeText(snippet);
+    const svgMarkup = svgRef.current
+      ? svgRef.current.outerHTML
+      : `<svg viewBox="0 0 760 150" role="img" aria-label="${title}"><title>${title}</title></svg>`;
+    const snippet = `<figure style="margin:0;padding:16px;background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;font-family:system-ui,-apple-system,sans-serif;">\n  ${svgMarkup}\n  <figcaption style="margin-top:8px;font-size:12px;color:#475569;">Source: <a href="${canonicalUrl}" rel="canonical" target="_blank" style="color:#0f2747;font-weight:700;">TenantFig — ${title}</a> (Free with Attribution)</figcaption>\n</figure>`;
+    navigator.clipboard?.writeText(snippet).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
   };
@@ -30,6 +41,7 @@ function EmbedCopyBar({ title, embedUrl }: { title: string; embedUrl: string }) 
 }
 
 export function DepositDeadlineMapSvg() {
+  const svgRef = useRef<SVGSVGElement | null>(null);
   const getTierColor = (days: number) => {
     if (days <= 15) return { fill: '#059669', text: '#ffffff', label: '14–15d' };
     if (days <= 21) return { fill: '#0284c7', text: '#ffffff', label: '21d' };
@@ -57,11 +69,13 @@ export function DepositDeadlineMapSvg() {
       </div>
 
       <svg
+        ref={svgRef}
         viewBox="0 0 780 310"
         className="w-full h-auto bg-slate-50 rounded-xl border border-slate-200"
         role="img"
         aria-label="50-State Security Deposit Return Deadline SVG Map"
       >
+        <title>2026–2027 50-State Security Deposit Return Deadline Map</title>
         {TENANT_STATUTES_2026.slice(0, 51).map((st, idx) => {
           const col = idx % 11;
           const row = Math.floor(idx / 11);
@@ -84,13 +98,15 @@ export function DepositDeadlineMapSvg() {
 
       <EmbedCopyBar
         title="2026–2027 50-State Security Deposit Return Deadline Map"
-        embedUrl="https://tenantfig.com/research/2026-2027-50-state-security-deposit-index/"
+        canonicalUrl="https://tenantfig.com/research/2026-2027-50-state-security-deposit-index/"
+        svgRef={svgRef}
       />
     </div>
   );
 }
 
 export function MoveOutToSmallClaimsTimelineSvg() {
+  const svgRef = useRef<SVGSVGElement | null>(null);
   const steps = [
     { day: 'Day 0', title: 'Move-Out & Forwarding Addr', desc: 'Send forwarding address via certified mail + photo/video walkthrough.' },
     { day: 'Day 14–60', title: 'Statutory Return Window', desc: 'Landlord must return deposit or mail itemized deductions + receipts.' },
@@ -110,11 +126,13 @@ export function MoveOutToSmallClaimsTimelineSvg() {
       </div>
 
       <svg
+        ref={svgRef}
         viewBox="0 0 760 150"
         className="w-full h-auto bg-slate-50 rounded-xl border border-slate-200"
         role="img"
         aria-label="Move-Out to Small Claims Statutory Timeline SVG"
       >
+        <title>Move-Out to Small Claims Statutory Timeline</title>
         <line x1="70" y1="45" x2="690" y2="45" stroke="#0f2747" strokeWidth="3" />
         {steps.map((step, i) => {
           const cx = 70 + i * 206;
@@ -140,13 +158,15 @@ export function MoveOutToSmallClaimsTimelineSvg() {
 
       <EmbedCopyBar
         title="Move-Out to Small Claims Statutory Timeline"
-        embedUrl="https://tenantfig.com/calculators/security-deposit-penalty/"
+        canonicalUrl="https://tenantfig.com/calculators/security-deposit-penalty/"
+        svgRef={svgRef}
       />
     </div>
   );
 }
 
 export function HudUsefulLifeBarChartSvg() {
+  const svgRef = useRef<SVGSVGElement | null>(null);
   const items = [
     { label: 'Interior Paint (Standard)', years: 4, max: 12, note: '3–5 yrs (HUD 4350.3)' },
     { label: 'Rental Carpet (Standard)', years: 6, max: 12, note: '5–7 yrs (HUD 4350.3)' },
@@ -167,11 +187,13 @@ export function HudUsefulLifeBarChartSvg() {
       </div>
 
       <svg
+        ref={svgRef}
         viewBox="0 0 720 210"
         className="w-full h-auto bg-slate-50 rounded-xl border border-slate-200"
         role="img"
         aria-label="HUD Handbook 4350.3 Useful-Life Lifespan Bar Chart SVG"
       >
+        <title>HUD Handbook 4350.3 Useful-Life Depreciation Lifespan Chart</title>
         {items.map((item, i) => {
           const y = 20 + i * 36;
           const barWidth = Math.round((item.years / item.max) * 340);
@@ -192,7 +214,105 @@ export function HudUsefulLifeBarChartSvg() {
 
       <EmbedCopyBar
         title="HUD Handbook 4350.3 Useful-Life Lifespan Chart"
-        embedUrl="https://tenantfig.com/guides/normal-wear-and-tear-vs-deductible-damage-hud-4350-3/"
+        canonicalUrl="https://tenantfig.com/guides/normal-wear-and-tear-vs-deductible-damage-hud-4350-3/"
+        svgRef={svgRef}
+      />
+    </div>
+  );
+}
+
+export function PrincipalVsPenaltyBarSvg({
+  stateName,
+  principalClaim,
+  statutoryDamages,
+  totalClaim,
+  multiplier,
+  isAdditive,
+  fmt
+}: {
+  stateName: string;
+  principalClaim: number;
+  statutoryDamages: number;
+  totalClaim: number;
+  multiplier: number;
+  isAdditive: boolean;
+  fmt: (n: number) => string;
+}) {
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const maxVal = Math.max(totalClaim, principalClaim, 1);
+  const maxBarWidth = 340;
+  const principalW = Math.max(8, Math.round((principalClaim / maxVal) * maxBarWidth));
+  const penaltyW = Math.max(0, Math.round((statutoryDamages / maxVal) * maxBarWidth));
+  const totalW = Math.max(8, Math.round((totalClaim / maxVal) * maxBarWidth));
+
+  const rows = [
+    {
+      label: 'Principal Withheld',
+      width: principalW,
+      fill: '#0284c7',
+      value: fmt(principalClaim),
+      note: '1x Deposit'
+    },
+    {
+      label: `Bad-Faith Penalty (${multiplier}x)`,
+      width: penaltyW,
+      fill: '#d97706',
+      value: `+${fmt(statutoryDamages)}`,
+      note: isAdditive ? 'Additive' : 'Inclusive'
+    },
+    {
+      label: 'Total Statutory Claim',
+      width: totalW,
+      fill: '#059669',
+      value: fmt(totalClaim),
+      note: 'Court Max'
+    }
+  ];
+
+  return (
+    <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500">
+            Live Statutory Recovery Breakdown
+          </div>
+          <h4 className="text-sm font-extrabold text-[#0f2747]">
+            {stateName}: Principal vs. {multiplier}x Bad-Faith Penalty
+          </h4>
+        </div>
+      </div>
+
+      <svg
+        ref={svgRef}
+        viewBox="0 0 640 132"
+        className="w-full h-auto bg-slate-50 rounded-xl border border-slate-200"
+        role="img"
+        aria-label={`${stateName} Principal vs ${multiplier}x Statutory Bad-Faith Penalty Bar Chart`}
+      >
+        <title>{`${stateName} Principal vs. ${multiplier}x Statutory Bad-Faith Penalty`}</title>
+        {rows.map((row, idx) => {
+          const y = 18 + idx * 38;
+          return (
+            <g key={row.label}>
+              <text x="14" y={y + 15} fontSize="11" fontWeight="700" fill="#0f2747">
+                {row.label}
+              </text>
+              <rect x="195" y={y + 2} width={maxBarWidth} height="18" rx="4" fill="#e2e8f0" />
+              {row.width > 0 && (
+                <rect x="195" y={y + 2} width={row.width} height="18" rx="4" fill={row.fill} />
+              )}
+              <text x="546" y={y + 15} fontSize="11" fontWeight="800" fill="#0f2747">
+                {row.value}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+
+      <EmbedCopyBar
+        title={`${stateName} Principal vs. ${multiplier}x Statutory Bad-Faith Penalty`}
+        canonicalUrl="https://tenantfig.com/calculators/security-deposit-penalty/"
+        svgRef={svgRef}
       />
     </div>
   );
