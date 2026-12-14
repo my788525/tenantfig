@@ -103,7 +103,7 @@ const DODO_TIERS: DodoTier[] = [
       'Editable .DOCX Certified Deposit Demand Letter',
       'HUD 4350.3 Carpet/Paint Depreciation .XLSX',
       '51-State Return Deadline & Penalty Matrix',
-      'Instant In-Browser Certified PDF Brief'
+      'Attorney-Style Statutory Demand & Small Claims Reference Kit'
     ]
   },
   {
@@ -118,7 +118,7 @@ const DODO_TIERS: DodoTier[] = [
       'Editable .DOCX Rent-Cap & Mitigation Rebuttal Letters',
       '25-Metro Rent Cap & Vacancy Proration .XLSX',
       'Statutory Notice & Relocation Audit Checklist',
-      'Instant In-Browser Certified PDF Brief'
+      'Attorney-Style Statutory Demand & Small Claims Reference Kit'
     ]
   },
   {

@@ -204,7 +204,7 @@ export default function SecurityDepositPenaltyPage() {
           }
         ]}
         roiHeadline="Convert a Late Deposit Into 2x–3x Settlement Leverage"
-        roiSubhead="Verify your exact deadline for free, or send a Certified Statutory Demand Letter before filing in Small Claims."
+        roiSubhead="Verify your exact deadline for free, or send an Attorney-Style Statutory Demand & Small Claims Reference Kit before filing in Small Claims."
         proRoiExample="300x ROI ($7,500 ÷ $24.99)"
         freeItems={[
           '51-jurisdiction return deadline & forwarding-address check',

@@ -97,10 +97,10 @@ export default function CookieConsent() {
     <div
       role="dialog"
       aria-label="Cookie and Privacy Consent"
-      className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-4xl bg-[#09192e] text-slate-200 border border-[#c8a24a]/40 rounded-2xl p-4 sm:p-5 shadow-2xl no-print"
+      className="fixed bottom-3 left-3 right-3 z-50 mx-auto max-w-4xl bg-[#09192e] text-slate-200 border border-[#c8a24a]/40 rounded-xl px-4 py-2.5 shadow-2xl no-print"
     >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-1 text-xs leading-relaxed">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="space-y-0.5 text-xs leading-snug pr-6 sm:pr-0">
           <div className="font-bold text-white uppercase tracking-wider text-[11px]">
             Privacy &amp; Cookie Preferences (GDPR / CCPA)
           </div>
@@ -124,9 +124,17 @@ export default function CookieConsent() {
           <button
             type="button"
             onClick={() => handleChoice('accepted')}
-            className="px-4 py-2 rounded-xl bg-[#c8a24a] hover:bg-[#e2be68] text-[#09192e] text-xs font-extrabold cursor-pointer transition"
+            className="px-3.5 py-1.5 rounded-lg bg-[#c8a24a] hover:bg-[#e2be68] text-[#09192e] text-xs font-extrabold cursor-pointer transition"
           >
             Accept All
+          </button>
+          <button
+            type="button"
+            onClick={() => handleChoice('essential')}
+            aria-label="Dismiss cookie banner"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
+          >
+            <span aria-hidden="true" className="text-base leading-none font-bold">×</span>
           </button>
         </div>
       </div>

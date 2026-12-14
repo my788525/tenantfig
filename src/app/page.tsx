@@ -169,12 +169,24 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Direct Answer Summary */}
+      <section className="container-page pt-8 pb-2">
+        <div className="rounded-2xl bg-slate-50 border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <div className="text-xs font-mono uppercase tracking-widest text-[#92400e] font-bold">
+            DIRECT ANSWER · 2026 STATUTORY OVERVIEW
+          </div>
+          <p className="mt-2 text-sm sm:text-base text-slate-800 leading-relaxed">
+            <strong>Most U.S. states require landlords to return your security deposit—or send an itemized deduction list—within 14 to 30 days</strong> of move-out (or forwarding-address delivery). Missing that statutory deadline or charging for normal wear and tear can trigger <strong>2x to 3x bad-faith damages</strong> plus court costs in Small Claims Court. Use our free, 100% browser-based calculators below to verify your exact state deadline and compute your statutory claim.
+          </p>
+        </div>
+      </section>
+
       {/* 5 Executive Calculators */}
       <section className="container-page py-12 space-y-6">
         <HiddenTrapsCallout variant="home" />
         <div className="flex flex-wrap justify-between items-end gap-2">
           <div>
-            <div className="text-xs font-mono uppercase tracking-widest text-[#c8a24a] font-bold">
+            <div className="text-xs font-mono uppercase tracking-widest text-[#92400e] font-bold">
               PRECISION WORKBENCH
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f2747]">
@@ -201,7 +213,7 @@ export default function HomePage() {
             >
               <div className="space-y-2.5">
                 <div className="flex justify-between items-center">
-                  <span className="text-[10px] font-mono font-bold text-[#c8a24a] uppercase tracking-wider">
+                  <span className="text-[10px] font-mono font-bold text-[#92400e] uppercase tracking-wider">
                     {c.badge}
                   </span>
                   <span className="text-[11px] font-mono font-semibold text-[#059669] bg-emerald-50 px-2 py-0.5 rounded">
@@ -234,7 +246,7 @@ export default function HomePage() {
         <div className="container-page space-y-6">
           <div className="flex justify-between items-end">
             <div>
-              <div className="text-xs font-mono uppercase tracking-widest text-[#c8a24a] font-bold">
+              <div className="text-xs font-mono uppercase tracking-widest text-[#92400e] font-bold">
                 REAL-LEDGER CASE STUDIES
               </div>
               <h2 className="text-2xl font-extrabold text-[#0f2747]">Verified Recovery Outcomes</h2>
@@ -322,7 +334,7 @@ export default function HomePage() {
               href="/guides/landlord-ignored-demand-letter/"
               className="bg-white border border-slate-200 hover:border-[#0f2747] rounded-2xl p-5 space-y-2 transition"
             >
-              <span className="text-[10px] font-mono uppercase text-[#c8a24a] font-bold">ESCALATION PLAYBOOK</span>
+              <span className="text-[10px] font-mono uppercase text-[#92400e] font-bold">ESCALATION PLAYBOOK</span>
               <h3 className="text-sm font-extrabold text-[#0f2747]">Landlord Ignored Your Demand Letter? 3-Step Escalation</h3>
               <p className="text-xs text-slate-600 line-clamp-2">
                 Copy the State AG &amp; Real Estate Board, calculate 2x–3x Small Claims damages, and pack your court evidence binder.
@@ -334,7 +346,7 @@ export default function HomePage() {
                 href={`/guides/${g.slug}/`}
                 className="bg-white border border-slate-200 hover:border-[#0f2747] rounded-2xl p-5 space-y-2 transition"
               >
-                <span className="text-[10px] font-mono uppercase text-[#c8a24a] font-bold">{g.category}</span>
+                <span className="text-[10px] font-mono uppercase text-[#92400e] font-bold">{g.category}</span>
                 <h3 className="text-sm font-extrabold text-[#0f2747]">{g.title}</h3>
                 <p className="text-xs text-slate-600 line-clamp-2">{g.summary}</p>
               </Link>

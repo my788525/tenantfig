@@ -60,18 +60,18 @@ export default function DepositPenaltyCalc() {
     const daysOverdue = Math.max(0, effectiveDaysElapsed - deadlineDays);
 
     const principalClaim = withheldAmount;
-    let statutoryDamages = 0;
-    if (isOverdue || badFaith) {
-      if (statute.penaltyAdditive && statute.penaltyMultiplier >= 1) {
-        // Additive states (e.g., CA Cal. Civ. Code § 1950.5(l)): up to 2x statutory damages ON TOP of actual damages (3x total)
-        statutoryDamages = Math.round(withheldAmount * statute.penaltyMultiplier) + statute.fixedPenaltyUsd;
-      } else if (statute.penaltyMultiplier > 1) {
-        // Inclusive cap states (e.g., 2x total = 1x principal + 1x statutory penalty)
-        statutoryDamages = Math.round(withheldAmount * (statute.penaltyMultiplier - 1)) + statute.fixedPenaltyUsd;
-      } else {
-        statutoryDamages = statute.fixedPenaltyUsd;
-      }
+    let potentialDamages = 0;
+    if (statute.penaltyAdditive && statute.penaltyMultiplier >= 1) {
+      // Additive states (e.g., CA Cal. Civ. Code § 1950.5(l)): up to 2x statutory damages ON TOP of actual damages (3x total)
+      potentialDamages = Math.round(withheldAmount * statute.penaltyMultiplier) + statute.fixedPenaltyUsd;
+    } else if (statute.penaltyMultiplier > 1) {
+      // Inclusive cap states (e.g., 2x total = 1x principal + 1x statutory penalty)
+      potentialDamages = Math.round(withheldAmount * (statute.penaltyMultiplier - 1)) + statute.fixedPenaltyUsd;
+    } else {
+      potentialDamages = statute.fixedPenaltyUsd;
     }
+    const statutoryDamages = isOverdue ? potentialDamages : 0;
+    const projectedDamages = isOverdue ? 0 : potentialDamages;
     const totalClaim = principalClaim + statutoryDamages;
     const withinSmallClaims = totalClaim <= statute.smallClaimsLimitUsd;
     const filingFee = statute.smallClaimsFilingFeeEstUsd || 75;
@@ -85,6 +85,7 @@ export default function DepositPenaltyCalc() {
       daysOverdue,
       principalClaim,
       statutoryDamages,
+      projectedDamages,
       totalClaim,
       withinSmallClaims,
       filingFee,
@@ -341,10 +342,12 @@ Sincerely,
                 className={`px-3 py-1 rounded-full text-xs font-bold ${
                   results.isOverdue
                     ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                    : 'bg-amber-500/20 text-amber-200 border border-amber-500/40'
+                    : 'bg-sky-500/20 text-sky-200 border border-sky-500/40'
                 }`}
               >
-                {results.isOverdue ? `DEADLINE BREACHED (+${results.daysOverdue}d)` : 'WITHIN STATUTORY WINDOW'}
+                {results.isOverdue
+                  ? `DEADLINE BREACHED (+${results.daysOverdue}d)`
+                  : `WITHIN STATUTORY WINDOW (${Math.max(0, results.deadlineDays - results.effectiveDaysElapsed)}d remaining)`}
               </span>
             </div>
 
@@ -360,6 +363,11 @@ Sincerely,
                 <div className="text-2xl font-black text-[#c8a24a] tabular-nums mt-1">
                   +{fmt(results.statutoryDamages)}
                 </div>
+                {!results.isOverdue && results.projectedDamages > 0 && (
+                  <div className="text-[11px] text-slate-300 mt-1 italic">
+                    If landlord misses the Day {results.deadlineDays} deadline: +{fmt(results.projectedDamages)}
+                  </div>
+                )}
               </div>
               <div className="bg-emerald-950/60 rounded-xl p-4 border border-emerald-500/40">
                 <div className="text-xs text-emerald-300 font-semibold">Total Statutory Claim</div>
@@ -407,7 +415,7 @@ Sincerely,
                   data-offer-id="pdt_0NszjPtYBALqTp2fjXLnN"
                   className="inline-flex items-center gap-2 rounded-xl bg-[#059669] hover:bg-emerald-500 px-4 py-2 text-xs font-black text-white transition no-underline shadow"
                 >
-                  Get 21-Day Demand &amp; Rebuttal Kit — $9.90 →
+                  Get {statute.name} {results.deadlineDays}-Day Demand &amp; Rebuttal Kit — $9.90 →
                 </a>
                 <button
                   type="button"

@@ -21,7 +21,7 @@ interface ToolPaywallDossierProps {
 
 export default function ToolPaywallDossier({
   badge = 'VIP STATUTORY DEFENSE KIT',
-  title = 'Export Certified Statutory Demand & Small Claims Dossier',
+  title = 'Attorney-Style Statutory Demand & Small Claims Reference Kit',
   desc = 'Unlock the editable .docx Demand Letter Suite, 5-Tab Small Claims & Depreciation Excel Workstation, and offline 51-state statutory reference.',
   price = '$24.99',
   pid = TENANTFIG_PACK_PID,
@@ -30,7 +30,7 @@ export default function ToolPaywallDossier({
     'Editable .DOCX Demand & Rebuttal Templates',
     '5-Tab .XLSX Depreciation & ROI Workstation',
     '51-State Statutory Citation Matrix',
-    'Instant In-Browser Certified PDF Brief'
+    'Attorney-Style Statutory Demand & Small Claims Reference Kit'
   ],
   dynamicAmount,
   docType = 'Statutory Demand & Audit Brief',
@@ -195,7 +195,7 @@ export default function ToolPaywallDossier({
               onClick={() => window.print()}
               className="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 px-4 rounded-lg text-sm cursor-pointer"
             >
-              Print / Save Certified PDF Brief
+              Print / Save Attorney-Style Statutory Demand &amp; Small Claims Reference Kit
             </button>
             <button
               type="button"

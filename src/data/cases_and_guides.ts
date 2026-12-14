@@ -40,7 +40,7 @@ export const CASE_STUDIES_2026: CaseStudy[] = [
       { day: 'Day 0', event: 'Tenant surrenders keys to 2BR apartment in Uptown Oakland after 38 months of occupancy; takes 42 timestamped move-out photos.' },
       { day: 'Day 23', event: 'Property manager emails $2,800 deduction ledger ($1,650 full carpet replacement, $950 full interior repaint, $200 "standard turn clean") — 2 days past the 21-day statutory deadline.' },
       { day: 'Day 24', event: 'Tenant runs TenantFig Depreciation Auditor: carpet was 6 years old (0% remaining value on 5-year schedule; 14% on 7-year), paint was 38 months old (0% on 3-year schedule), and 21-day deadline was breached.' },
-      { day: 'Day 25', event: 'Certified Statutory Demand Letter served demanding $2,800 principal within 5 business days or Small Claims filing for $2,800 + $5,000 bad-faith damages ($7,800 total).' },
+      { day: 'Day 25', event: 'Attorney-Style Statutory Demand & Small Claims Reference Kit served demanding $2,800 principal within 5 business days or Small Claims filing for $2,800 + $5,000 bad-faith damages ($7,800 total).' },
       { day: 'Day 33', event: 'Property management counsel issues full $2,800 ACH refund to avoid Alameda County Small Claims exposure.' }
     ],
     ledgerRows: [
