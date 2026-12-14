@@ -17,6 +17,41 @@ export default function DepositPenaltyCalc() {
   const [wearAndTearDeduction, setWearAndTearDeduction] = useState(850);
   const [badFaith, setBadFaith] = useState(true);
   const [showSampleModal, setShowSampleModal] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  // Hydrate shareable URL state on mount
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const st = params.get('state');
+    const dep = Number(params.get('deposit'));
+    const wh = Number(params.get('withheld'));
+    const d = Number(params.get('days'));
+    const fwd = Number(params.get('fwd'));
+    const itm = params.get('itemized');
+    if (st && TENANT_STATUTES_2026.some((s) => s.code === st.toUpperCase())) {
+      setStateCode(st.toUpperCase());
+    }
+    if (!Number.isNaN(dep) && dep > 0) setDepositPaid(dep);
+    if (!Number.isNaN(wh) && wh >= 0) setWithheldAmount(wh);
+    if (!Number.isNaN(d) && d >= 0) setDaysSinceMoveOut(d);
+    if (!Number.isNaN(fwd) && fwd >= 0) setForwardingSentDay(fwd);
+    if (itm === 'none' || itm === 'late' || itm === 'timely') setItemizedReceived(itm);
+  }, []);
+
+  const copyShareableLink = () => {
+    if (typeof window === 'undefined') return;
+    const url = new URL(window.location.href);
+    url.searchParams.set('state', stateCode);
+    url.searchParams.set('deposit', String(depositPaid));
+    url.searchParams.set('withheld', String(withheldAmount));
+    url.searchParams.set('days', String(daysSinceMoveOut));
+    url.searchParams.set('fwd', String(forwardingSentDay));
+    url.searchParams.set('itemized', itemizedReceived);
+    navigator.clipboard?.writeText(url.toString());
+    setCopiedLink(true);
+    setTimeout(() => setCopiedLink(false), 2500);
+  };
 
   const statute = useMemo(
     () => TENANT_STATUTES_2026.find((s) => s.code === stateCode) || TENANT_STATUTES_2026[4],
@@ -415,7 +450,9 @@ Sincerely,
                   data-offer-id="pdt_0NszjPtYBALqTp2fjXLnN"
                   className="inline-flex items-center gap-2 rounded-xl bg-[#059669] hover:bg-emerald-500 px-4 py-2 text-xs font-black text-white transition no-underline shadow"
                 >
-                  Get {statute.name} {results.deadlineDays}-Day Demand &amp; Rebuttal Kit — $9.90 →
+                  {results.isOverdue
+                    ? `Send ${statute.name} ${results.deadlineDays}-Day Demand & Rebuttal Kit — $9.90 →`
+                    : `Prepare ${statute.name} Demand & Rebuttal Kit — $9.90 →`}
                 </a>
                 <button
                   type="button"
@@ -424,10 +461,128 @@ Sincerely,
                 >
                   Preview Sample .DOCX &amp; .XLSX →
                 </button>
+                <button
+                  type="button"
+                  onClick={copyShareableLink}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 px-3 py-2 text-xs font-bold text-white transition cursor-pointer border border-white/20"
+                >
+                  {copiedLink ? '✓ Link Copied' : 'Share Calculation URL'}
+                </button>
               </div>
               <span className="text-[11px] text-slate-300">
                 7-File Bundle: 2x/3x Demand .DOCX · Depreciation .XLSX · 50-State DB · Playbook .PDF
               </span>
+            </div>
+          </div>
+
+          {/* 3-Part Action Dashboard: (a) Statutory Countdown / Overdue Penalty Meter + Live SVG */}
+          <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500">
+                  Action Dashboard · Part 1 of 3
+                </div>
+                <h3 className="text-base font-extrabold text-[#0f2747]">
+                  Statutory Countdown &amp; Overdue Penalty Meter
+                </h3>
+              </div>
+              <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${results.isOverdue ? 'bg-rose-100 text-rose-800' : 'bg-sky-100 text-sky-800'}`}>
+                Day {results.effectiveDaysElapsed} of {results.deadlineDays}
+              </span>
+            </div>
+
+            {/* Live SVG Penalty Escalation Chart */}
+            <div className="bg-slate-50 rounded-xl p-3 border border-slate-200">
+              <svg viewBox="0 0 480 110" className="w-full h-auto" role="img" aria-label="Statutory deposit return timeline and penalty escalation meter">
+                <rect x="10" y="38" width="460" height="12" rx="6" fill="#e2e8f0" />
+                {(() => {
+                  const maxDays = Math.max(results.deadlineDays * 1.5, results.effectiveDaysElapsed + 5, 30);
+                  const deadlineX = 10 + Math.min(460, Math.round((results.deadlineDays / maxDays) * 460));
+                  const currentX = 10 + Math.min(460, Math.round((results.effectiveDaysElapsed / maxDays) * 460));
+                  return (
+                    <>
+                      <rect
+                        x="10"
+                        y="38"
+                        width={Math.max(8, currentX - 10)}
+                        height="12"
+                        rx="6"
+                        fill={results.isOverdue ? '#e11d48' : '#0284c7'}
+                      />
+                      <line x1={deadlineX} y1="22" x2={deadlineX} y2="64" stroke="#0f2747" strokeWidth="2" strokeDasharray="3 3" />
+                      <text x={deadlineX} y="16" textAnchor="middle" fontSize="10" fontWeight="700" fill="#0f2747">
+                        Day {results.deadlineDays} Deadline
+                      </text>
+                      <circle cx={currentX} cy="44" r="7" fill={results.isOverdue ? '#be123c' : '#0369a1'} stroke="#ffffff" strokeWidth="2" />
+                      <text x={Math.min(440, Math.max(40, currentX))} y="78" textAnchor="middle" fontSize="10" fontWeight="700" fill={results.isOverdue ? '#be123c' : '#0369a1'}>
+                        You: Day {results.effectiveDaysElapsed}
+                      </text>
+                      <text x="10" y="98" fontSize="10" fill="#475569">
+                        Day 0: Principal Only ({fmt(results.principalClaim)})
+                      </text>
+                      <text x="470" y="98" textAnchor="end" fontSize="10" fontWeight="700" fill="#059669">
+                        Post-Deadline: {fmt(results.principalClaim + (results.isOverdue ? results.statutoryDamages : results.projectedDamages))} ({statute.penaltyMultiplier}x)
+                      </text>
+                    </>
+                  );
+                })()}
+              </svg>
+            </div>
+
+            {/* Part 2: Small Claims Court Eligibility Check */}
+            <div className="border-t border-slate-100 pt-4">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500">
+                Action Dashboard · Part 2 of 3
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-2 mt-1">
+                <h3 className="text-base font-extrabold text-[#0f2747]">
+                  {statute.name} Small Claims Court Eligibility Check
+                </h3>
+                <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${results.withinSmallClaims ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>
+                  {results.withinSmallClaims ? '✓ Eligible for Small Claims' : '⚠ Exceeds Small Claims Cap'}
+                </span>
+              </div>
+              <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                {results.withinSmallClaims
+                  ? `Your total statutory claim of ${fmt(results.totalClaim)} is within ${statute.name}'s ${fmt(statute.smallClaimsLimitUsd)} small claims limit. Estimated filing fee is ${fmt(results.filingFee)} (${results.filingRoiMultiple}x gross ROI).`
+                  : `Your total statutory claim of ${fmt(results.totalClaim)} exceeds ${statute.name}'s ${fmt(statute.smallClaimsLimitUsd)} small claims cap. You may waive the excess to file in small claims or file in limited civil court.`}
+              </p>
+            </div>
+
+            {/* Part 3: Next-Step Decision Cards */}
+            <div className="border-t border-slate-100 pt-4">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-2">
+                Action Dashboard · Part 3 of 3 — Next-Step Decision Cards
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <a
+                  href="/calculators/wear-and-tear-deduction/"
+                  className="block rounded-xl border border-slate-200 bg-slate-50 hover:border-[#0f2747] p-3 transition no-underline"
+                >
+                  <div className="text-xs font-extrabold text-[#0f2747]">1. Audit Deductions</div>
+                  <div className="text-[11px] text-slate-600 mt-1">
+                    Apply HUD 4350.3 useful-life depreciation to carpet &amp; paint charges.
+                  </div>
+                </a>
+                <a
+                  href="/calculators/small-claims-roi/"
+                  className="block rounded-xl border border-slate-200 bg-slate-50 hover:border-[#0f2747] p-3 transition no-underline"
+                >
+                  <div className="text-xs font-extrabold text-[#0f2747]">2. Check Filing ROI</div>
+                  <div className="text-[11px] text-slate-600 mt-1">
+                    Model court fees, service costs, and net recovery in {statute.name}.
+                  </div>
+                </a>
+                <a
+                  href="/research/2026-2027-50-state-security-deposit-index/"
+                  className="block rounded-xl border border-slate-200 bg-slate-50 hover:border-[#0f2747] p-3 transition no-underline"
+                >
+                  <div className="text-xs font-extrabold text-[#0f2747]">3. 50-State Index</div>
+                  <div className="text-[11px] text-slate-600 mt-1">
+                    Compare {statute.name} ({results.deadlineDays}d / {statute.penaltyMultiplier}x) against all 50 states.
+                  </div>
+                </a>
+              </div>
             </div>
           </div>
         </div>

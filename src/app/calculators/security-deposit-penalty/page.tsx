@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import DepositPenaltyCalc from '@/components/calculators/DepositPenaltyCalc';
+import { MoveOutToSmallClaimsTimelineSvg } from '@/components/visuals/DepositVisuals';
 import CalculatorAuthoritySection from '@/components/CalculatorAuthoritySection';
 import StatutoryAuditStamp from '@/components/StatutoryAuditStamp';
 import VideoWalkthroughFacade from '@/components/VideoWalkthroughFacade';
@@ -81,6 +82,9 @@ export default function SecurityDepositPenaltyPage() {
       </div>
       <StatutoryAuditStamp />
       <DepositPenaltyCalc />
+      <div className="mt-8">
+        <MoveOutToSmallClaimsTimelineSvg />
+      </div>
       <VideoWalkthroughFacade
         youtubeId="OcYC40S54Yw"
         title="Landlord Keeping Your Security Deposit? Deadlines, Illegal Deductions & 2x–3x Claims | TenantFig.com"
