@@ -93,7 +93,7 @@ export default function DepositPenaltyCalc() {
       ? Math.max(0, daysSinceMoveOut - forwardingSentDay)
       : daysSinceMoveOut;
     const deadlineDays = itemizedReceived === 'none' ? statute.undisputedReturnDays : statute.itemizedReturnDays;
-    const isOverdue = effectiveDaysElapsed > deadlineDays || itemizedReceived === 'late';
+    const isOverdue = effectiveDaysElapsed > deadlineDays || (mode !== 'quick' && itemizedReceived === 'late');
     const daysOverdue = Math.max(0, effectiveDaysElapsed - deadlineDays);
 
     const principalClaim = withheldAmount;
