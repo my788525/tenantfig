@@ -49,7 +49,7 @@ export default function PrivacyPage() {
         <section className="space-y-2">
           <h2 className="text-xl font-extrabold text-[#0f2747]">3. Analytics, Payments &amp; Third-Party Services</h2>
           <p>
-            TenantFig uses privacy-focused first-party analytics (<code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded">mail.lianu.com/matrix-analytics.js</code>) and <strong>Cloudflare Web Analytics</strong> (<code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded">static.cloudflareinsights.com</code>) to measure aggregate page performance and traffic without selling personal data. Optional digital Statutory Defense Kits and TenantFig All-Access Passes are processed securely by <strong>Dodo Payments</strong> (<code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded">checkout.dodopayments.com</code>), which collects payment and billing details under its own privacy policy.
+            TenantFig uses privacy-focused first-party analytics (<code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded">/_m/s.js</code>) and <strong>Cloudflare Web Analytics</strong> (<code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded">static.cloudflareinsights.com</code>) to measure aggregate page performance and traffic without selling personal data. Optional digital Statutory Defense Kits and TenantFig All-Access Passes are processed securely by <strong>Dodo Payments</strong> (<code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded">checkout.dodopayments.com</code>), which collects payment and billing details under its own privacy policy.
           </p>
         </section>
 
