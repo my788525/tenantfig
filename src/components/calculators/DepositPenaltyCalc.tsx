@@ -5,6 +5,7 @@ import { PrincipalVsPenaltyBarSvg } from '@/components/visuals/DepositVisuals';
 import { TENANT_STATUTES_2026 } from '@/data/tenant_statutes_2026';
 import StatutoryBriefBox from '@/components/StatutoryBriefBox';
 import ToolPaywallDossier from '@/components/ToolPaywallDossier';
+import VipConversionModule from '@/components/VipConversionModule';
 import { saveProPrefill } from '@/lib/proPrefill';
 
 export default function DepositPenaltyCalc() {
@@ -764,6 +765,40 @@ Sincerely,
           </div>
         </div>
       </div>
+
+      <VipConversionModule
+        stateCode={stateCode}
+        stateName={statute.name}
+        statuteCitation={statute.statuteCitation}
+        deadlineDays={results.deadlineDays}
+        depositPaid={depositPaid}
+        principalClaim={results.principalClaim}
+        wearAndTearDeduction={wearAndTearDeduction}
+        totalClaim={results.totalClaim}
+        daysOverdue={results.daysOverdue}
+        isOverdue={results.isOverdue}
+        filingFee={results.filingFee}
+        onBeforeCheckout={() => {
+          try {
+            localStorage.setItem('tenantfig_last_calc', JSON.stringify({
+              stateCode,
+              stateName: statute.name,
+              statuteCitation: statute.statuteCitation,
+              depositPaid,
+              withheldAmount,
+              wearAndTearDeduction,
+              principalClaim: results.principalClaim,
+              statutoryDamages: results.statutoryDamages,
+              totalClaim: results.totalClaim,
+              deadlineDays: results.deadlineDays,
+              daysOverdue: results.daysOverdue,
+              penaltyMultiplier: statute.penaltyMultiplier,
+              smallClaimsLimitUsd: statute.smallClaimsLimitUsd,
+              savedAt: new Date().toISOString(),
+            }));
+          } catch {}
+        }}
+      />
 
       <ToolPaywallDossier
         badge="2027 STARTER KIT · 7-FILE BUNDLE"
