@@ -103,7 +103,7 @@ export default function PitfallsPlaybookPage() {
         badge="TRAP-PROOF STATUTORY DEFENSE KIT"
         title="Protect Yourself From All 6 Procedural Traps Automatically"
         desc="Get the turnkey Certified Mail Demand Suite, UCC § 3-311 Partial-Check Rejection Letter, Key-Surrender Receipt, and 5-Tab HUD Depreciation Workstation."
-        pid="pdt_0Nsmkl1NJxiaPAsPE2UhB"
+        pid="prod_11T9tlT3v6WqVnOyHk9Tnb"
         price="$24.99"
         docType="Trap-Proof Statutory Defense & Certified Mail Kit"
         sampleLines={[

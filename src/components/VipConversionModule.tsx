@@ -5,11 +5,11 @@ import { useEffect, useRef, useState } from 'react';
 // Dodo Payments Checkout URLs
 // Tier 1 ($9): Single Demand Letter
 export const DODO_TIER1_URL =
-  'https://checkout.dodopayments.com/buy/pdt_0NszjPtYBALqTp2fjXLnN?src=tenantfig_tier1&redirect_url=https%3A%2F%2Ftenantfig.com%2Ftoolkits%2F%3Fstatus%3Dsuccess';
+  'https://mail.lianu.com/api/creem/checkout?pid=prod_11T9tlT3v6WqVnOyHk9Tnb?src=tenantfig_tier1&redirect_url=https%3A%2F%2Ftenantfig.com%2Ftoolkits%2F%3Fstatus%3Dsuccess';
 // Tier 2 ($19): Complete Small Claims Action Dossier (MOST POPULAR)
 // TODO: Replace with $19 Complete Small Claims Action Dossier Dodo link when created
 export const DODO_TIER2_URL =
-  'https://checkout.dodopayments.com/buy/pdt_0NszjPtYBALqTp2fjXLnN?src=tenantfig_tier2_dossier&redirect_url=https%3A%2F%2Ftenantfig.com%2Ftoolkits%2F%3Fstatus%3Dsuccess';
+  'https://mail.lianu.com/api/creem/checkout?pid=prod_11T9tlT3v6WqVnOyHk9Tnb?src=tenantfig_tier2_dossier&redirect_url=https%3A%2F%2Ftenantfig.com%2Ftoolkits%2F%3Fstatus%3Dsuccess';
 
 interface VipConversionModuleProps {
   stateCode: string;

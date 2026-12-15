@@ -495,7 +495,7 @@ export default function LeaseClauseScanner() {
         title="Download Full Lease Redline & Statutory Demand Kit"
         desc="Unlock the editable .DOCX Lease Addendum & Objection Letter, 51-State Anti-Waiver Citation Matrix, and Small Claims Evidence Ledger."
         price="$24.99"
-        pid="pdt_0Nsmkl1NJxiaPAsPE2UhB"
+        pid="prod_11T9tlT3v6WqVnOyHk9Tnb"
         dynamicAmount={`${analysis.findings.length} Violation${analysis.findings.length === 1 ? '' : 's'} Flagged`}
         docType={`${selectedState.code} Lease Clause Rebuttal Kit`}
         sampleLines={[

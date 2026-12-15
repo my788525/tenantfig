@@ -7,11 +7,11 @@ import ToolkitsHeroClient from './ToolkitsHeroClient';
 import ProFulfillmentSuite from '@/components/ProFulfillmentSuite';
 
 const STARTER_KIT_URL =
-  'https://checkout.dodopayments.com/buy/pdt_0NszjPtYBALqTp2fjXLnN?src=tenantfig_toolkits&redirect_url=https%3A%2F%2Ftenantfig.com%2Ftoolkits%2F%3Fstatus%3Dsuccess';
+  'https://mail.lianu.com/api/creem/checkout?pid=prod_11T9tlT3v6WqVnOyHk9Tnb?src=tenantfig_toolkits&redirect_url=https%3A%2F%2Ftenantfig.com%2Ftoolkits%2F%3Fstatus%3Dsuccess';
 const CHECKOUT_URL =
-  'https://checkout.dodopayments.com/buy/pdt_0Nsmkl1NJxiaPAsPE2UhB?src=toolkits_hub&redirect_url=https%3A%2F%2Ftenantfig.com%2Ftoolkits%2F%3Fstatus%3Dsuccess';
+  'https://mail.lianu.com/api/creem/checkout?pid=prod_11T9tlT3v6WqVnOyHk9Tnb?src=toolkits_hub&redirect_url=https%3A%2F%2Ftenantfig.com%2Ftoolkits%2F%3Fstatus%3Dsuccess';
 const ALL_ACCESS_URL =
-  'https://checkout.dodopayments.com/buy/pdt_0NryTUNyfdta6f959Z51a?src=toolkits_hub&redirect_url=https%3A%2F%2Ftenantfig.com%2Ftoolkits%2F%3Fstatus%3Dsuccess';
+  'https://mail.lianu.com/api/creem/checkout?pid=prod_11T9tlT3v6WqVnOyHk9Tnb?src=toolkits_hub&redirect_url=https%3A%2F%2Ftenantfig.com%2Ftoolkits%2F%3Fstatus%3Dsuccess';
 
 export const metadata: Metadata = {
   title: {
@@ -68,7 +68,7 @@ export default function ToolkitsStorePage() {
     name: '50-State Tenant Deposit Recovery & Rent-Cap Defense VIP Suite (2026)',
     description:
       'Turnkey 2026 tenant statutory defense bundle including TenantFig_Demand_Letter_Suite_2026.docx and TenantFig_Audit_Workstation_2026.xlsx across all 50 states + DC.',
-    sku: 'pdt_0Nsmkl1NJxiaPAsPE2UhB',
+    sku: 'prod_11T9tlT3v6WqVnOyHk9Tnb',
     brand: {
       '@type': 'Brand',
       name: 'TenantFig'
@@ -162,7 +162,7 @@ export default function ToolkitsStorePage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-offer-action="buy"
-                data-offer-id="pdt_0Nsmkl1NJxiaPAsPE2UhB"
+                data-offer-id="prod_11T9tlT3v6WqVnOyHk9Tnb"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#c8a24a] hover:bg-[#e2be68] text-[#09192e] font-extrabold text-sm shadow-lg transition"
               >
                 <span>Instant Buy VIP Suite — $24.99</span>
@@ -329,7 +329,7 @@ export default function ToolkitsStorePage() {
                   FULL 50-STATE SUITE
                 </span>
                 <span className="text-[11px] font-mono text-slate-500">
-                  SKU: pdt_0Nsmkl1NJxiaPAsPE2UhB
+                  SKU: prod_11T9tlT3v6WqVnOyHk9Tnb
                 </span>
               </div>
               <div className="flex items-baseline justify-between border-b border-slate-100 pb-3">
@@ -348,7 +348,7 @@ export default function ToolkitsStorePage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-offer-action="buy"
-                data-offer-id="pdt_0Nsmkl1NJxiaPAsPE2UhB"
+                data-offer-id="prod_11T9tlT3v6WqVnOyHk9Tnb"
                 className="w-full text-center py-3 px-4 rounded-xl bg-[#c8a24a] hover:bg-[#e2be68] text-[#09192e] font-extrabold text-xs transition"
               >
                 Buy Full VIP Suite ($24.99) →
@@ -380,7 +380,7 @@ export default function ToolkitsStorePage() {
             </h2>
           </div>
           <span className="text-xs font-mono text-slate-600">
-            SKU: pdt_0Nsmkl1NJxiaPAsPE2UhB · Instant Download
+            SKU: prod_11T9tlT3v6WqVnOyHk9Tnb · Instant Download
           </span>
         </div>
 

@@ -93,7 +93,7 @@ interface DodoTier {
 const DODO_TIERS: DodoTier[] = [
   {
     key: 'deposit',
-    pid: 'pdt_0Nsmkl1NJxiaPAsPE2UhB',
+    pid: 'prod_11T9tlT3v6WqVnOyHk9Tnb',
     price: '$24.99',
     badge: 'TIER 1 · DEPOSIT RECOVERY',
     name: '50-State Tenant Deposit Recovery & Rent-Cap Defense VIP Suite',
@@ -108,7 +108,7 @@ const DODO_TIERS: DodoTier[] = [
   },
   {
     key: 'rent_lease',
-    pid: 'pdt_0NsmwuECBFT4yq34SQYYl',
+    pid: 'prod_733AaVX6ZFG2n8MVAnbwrL',
     price: '$29.99',
     badge: 'TIER 2 · RENT & LEASE DEFENSE',
     name: 'Rent-Hike & Lease-Break Rebuttal VIP Kit',
@@ -123,7 +123,7 @@ const DODO_TIERS: DodoTier[] = [
   },
   {
     key: 'small_claims',
-    pid: 'pdt_0Nsmwv0GXACO4vbpzi1FN',
+    pid: 'prod_3LaxYlKZX5hHNRIwJ7tg3Z',
     price: '$39.99',
     badge: 'TIER 3 · TRIAL ESCALATION',
     name: 'Small Claims Court Trial-Ready Exhibit Binder',

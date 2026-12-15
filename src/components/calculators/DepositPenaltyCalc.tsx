@@ -445,7 +445,7 @@ Sincerely,
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
               <div className="flex flex-wrap items-center gap-2">
                 <a
-                  href="https://checkout.dodopayments.com/buy/pdt_0NszjPtYBALqTp2fjXLnN?src=tenantfig_calculators_DepositPenaltyCalc&redirect_url=https%3A%2F%2Ftenantfig.com%2Ftoolkits%2F%3Fstatus%3Dsuccess"
+                  href="https://mail.lianu.com/api/creem/checkout?pid=prod_11T9tlT3v6WqVnOyHk9Tnb?src=tenantfig_calculators_DepositPenaltyCalc&redirect_url=https%3A%2F%2Ftenantfig.com%2Ftoolkits%2F%3Fstatus%3Dsuccess"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-offer-action="buy"
@@ -728,7 +728,7 @@ Sincerely,
 
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-white via-white/85 to-transparent p-4 text-center">
               <a
-                href={`https://checkout.dodopayments.com/buy/pdt_0NszjPtYBALqTp2fjXLnN`}
+                href={`https://mail.lianu.com/api/creem/checkout?pid=prod_11T9tlT3v6WqVnOyHk9Tnb`}
                 data-offer-id="pdt_0NszjPtYBALqTp2fjXLnN"
                 onClick={() => {
                   try {

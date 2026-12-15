@@ -595,7 +595,7 @@ export default function DeductionInvoiceAuditor() {
         title="Download Certified Deduction Rebuttal & Evidence Ledger"
         desc="Unlock the editable .DOCX Itemized Deduction Demand Letter, .XLSX Depreciation & Receipt Audit Workbook, and 51-State Statutory Citation Matrix."
         price="$24.99"
-        pid="pdt_0Nsmkl1NJxiaPAsPE2UhB"
+        pid="prod_11T9tlT3v6WqVnOyHk9Tnb"
         dynamicAmount={`$${totals.totalDisputed.toLocaleString()} Disputed`}
         docType={`${selectedState.code} Deduction Audit Dossier`}
         sampleLines={[

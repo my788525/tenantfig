@@ -114,7 +114,7 @@ export default function ToolkitsHeroClient({
                   target="_blank"
                   rel="noopener noreferrer"
                   data-offer-action="buy"
-                  data-offer-id="pdt_0Nsmkl1NJxiaPAsPE2UhB"
+                  data-offer-id="prod_11T9tlT3v6WqVnOyHk9Tnb"
                   className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-[#c8a24a] hover:bg-[#e2be68] text-[#09192e] font-extrabold text-base shadow-lg transition"
                 >
                   <span>Instant Buy VIP Suite — $24.99</span>
@@ -187,7 +187,7 @@ export default function ToolkitsHeroClient({
                 target="_blank"
                 rel="noopener noreferrer"
                 data-offer-action="buy"
-                data-offer-id="pdt_0Nsmkl1NJxiaPAsPE2UhB"
+                data-offer-id="prod_11T9tlT3v6WqVnOyHk9Tnb"
                 className="block w-full text-center py-3 rounded-xl bg-[#059669] hover:bg-emerald-500 text-white font-extrabold text-sm transition shadow"
               >
                 Download Both Files Now ($24.99)
@@ -372,7 +372,7 @@ export default function ToolkitsHeroClient({
                 target="_blank"
                 rel="noopener noreferrer"
                 data-offer-action="buy"
-                data-offer-id="pdt_0Nsmkl1NJxiaPAsPE2UhB"
+                data-offer-id="prod_11T9tlT3v6WqVnOyHk9Tnb"
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#c8a24a] hover:bg-[#e2be68] text-[#09192e] font-extrabold text-xs shadow transition"
               >
                 <span>Instant Buy VIP Suite — $24.99</span>
