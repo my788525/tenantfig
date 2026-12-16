@@ -29,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/guides/',
     '/guides/landlord-ignored-demand-letter/',
     '/guides/normal-wear-and-tear-vs-damage-hud-4350-3/',
+    '/guides/lease-repair-fee-deductible-legality-checklist/',
     '/methodology/',
     '/statutes/',
     '/changelog/',
