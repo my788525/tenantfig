@@ -32,9 +32,23 @@ export function organizationJsonLd() {
     name: 'TenantFig',
     url: 'https://tenantfig.com',
     logo: 'https://tenantfig.com/favicon.svg',
-    sameAs: ['https://tenantfig.com/about/']
+    sameAs: ['https://tenantfig.com/about/', 'https://tenantfig.com/editorial-policy/']
   };
 }
+
+export const TENANTFIG_DEFAULT_AUTHOR = {
+  '@type': 'Person',
+  name: 'Daniel Brooks',
+  jobTitle: 'Lead Housing Policy & Statutory Research Analyst',
+  url: 'https://tenantfig.com/about/#daniel-brooks'
+};
+
+export const TENANTFIG_DEFAULT_REVIEWER = {
+  '@type': 'Person',
+  name: 'Elena Alvarez',
+  jobTitle: 'Senior Statutory Data & Compliance Reviewer',
+  url: 'https://tenantfig.com/about/#elena-alvarez'
+};
 
 export function breadcrumbJsonLd(items: { name: string; url: string }[]) {
   return {
@@ -69,6 +83,8 @@ export function webApplicationJsonLd(opts: {
   description: string;
   url: string;
   citation?: string[];
+  datePublished?: string;
+  dateModified?: string;
 }) {
   return {
     '@context': 'https://schema.org',
@@ -78,15 +94,14 @@ export function webApplicationJsonLd(opts: {
     url: opts.url,
     applicationCategory: 'FinanceApplication',
     operatingSystem: 'Any',
+    ...(opts.datePublished ? { datePublished: opts.datePublished } : {}),
+    ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
     citation: opts.citation ?? [
       'https://leginfo.legislature.ca.gov/',
       'https://www.hud.gov/'
     ],
-    reviewedBy: {
-      '@type': 'Organization',
-      name: 'TenantFig Housing & Statutory Research Board',
-      url: 'https://tenantfig.com/methodology/'
-    },
+    author: TENANTFIG_DEFAULT_AUTHOR,
+    reviewedBy: TENANTFIG_DEFAULT_REVIEWER,
     offers: {
       '@type': 'Offer',
       price: '0',

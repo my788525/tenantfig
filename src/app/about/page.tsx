@@ -87,12 +87,66 @@ export default function AboutPage() {
         </p>
       </div>
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: `{"@context": "https://schema.org", "@type": "AboutPage", "url": "https://tenantfig.com/about/", "author": {"@type": "Organization", "name": "The TenantFig Housing Research Team", "url": "https://tenantfig.com/about/#research-team"}, "reviewedBy": {"@type": "Organization", "name": "The TenantFig Housing Research Team", "url": "https://tenantfig.com/about/#research-team"}}` }} />
-      <section id="research-team" className="mt-8 p-4 border border-slate-200 rounded-xl">
-        <h2 className="text-lg font-bold">The TenantFig Housing Research Team</h2>
-        <p className="mt-2 text-sm text-slate-600">
-          The TenantFig Housing Research Team maintains our 51-jurisdiction residential landlord-tenant statutory database, security deposit return deadlines, HUD useful-life depreciation tables, and small-claims filing thresholds. For editorial corrections or statutory updates, contact{' '}
-          <a href="mailto:editorial@tenantfig.com" className="text-[#059669] font-semibold underline">editorial@tenantfig.com</a>.
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'AboutPage',
+          url: 'https://tenantfig.com/about/',
+          dateModified: '2026-12-17',
+          author: {
+            '@type': 'Person',
+            name: 'Daniel Brooks',
+            jobTitle: 'Lead Housing Policy & Statutory Research Analyst',
+            url: 'https://tenantfig.com/about/#daniel-brooks'
+          },
+          reviewedBy: {
+            '@type': 'Person',
+            name: 'Elena Alvarez',
+            jobTitle: 'Senior Statutory Data & Compliance Reviewer',
+            url: 'https://tenantfig.com/about/#elena-alvarez'
+          }
+        }}
+      />
+      <section id="editorial-leadership" className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5">
+        <div className="space-y-1">
+          <div className="text-xs font-mono uppercase tracking-widest text-[#c8a24a] font-bold">
+            EDITORIAL &amp; STATUTORY REVIEW BOARD
+          </div>
+          <h2 className="text-xl font-extrabold text-[#0f2747]">Named Analysts &amp; Compliance Reviewers</h2>
+          <p className="text-xs sm:text-sm text-slate-600">
+            Every calculator, statutory clock, and depreciation model is researched and cross-checked against enacted state codes and federal agency publications by named contributors.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700">
+          <div id="daniel-brooks" className="p-4 border border-slate-200 rounded-xl bg-slate-50/70 space-y-1.5">
+            <div className="text-xs font-mono uppercase text-[#059669] font-bold">Lead Author &amp; Quantitative Analyst</div>
+            <h3 className="text-base font-extrabold text-[#0f2747]">Daniel Brooks</h3>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Leads TenantFig&apos;s 51-jurisdiction residential landlord-tenant dataset, HUD Handbook 4350.3 depreciation modeling, and 2026–2027 municipal rent-cap tracking. Specializes in statutory deadline math, forwarding-address triggers, and Small Claims venue thresholds.
+            </p>
+          </div>
+
+          <div id="elena-alvarez" className="p-4 border border-slate-200 rounded-xl bg-slate-50/70 space-y-1.5">
+            <div className="text-xs font-mono uppercase text-[#059669] font-bold">Senior Statutory Data &amp; Compliance Reviewer</div>
+            <h3 className="text-base font-extrabold text-[#0f2747]">Elena Alvarez</h3>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Oversees quarterly primary-source audits across state legislative repositories (<code className="text-[11px] bg-white px-1 rounded">.gov</code>), Attorney General tenant handbooks, and CFPB/HUD housing advisories under TenantFig&apos;s{' '}
+              <Link href="/editorial-policy/" className="text-[#059669] font-semibold underline">
+                Editorial Policy
+              </Link>
+              .
+            </p>
+          </div>
+        </div>
+
+        <p className="text-xs text-slate-600">
+          Note: TenantFig contributors publish educational statutory research and do not provide legal advice or legal representation. For statutory corrections or broken <code className="text-[11px] bg-slate-100 px-1 rounded">.gov</code> citations, contact{' '}
+          <a href="mailto:editorial@tenantfig.com" className="text-[#059669] font-semibold underline">editorial@tenantfig.com</a>{' '}
+          or submit via our{' '}
+          <Link href="/contact/" className="text-[#059669] font-semibold underline">
+            Contact &amp; Corrections Desk
+          </Link>.
         </p>
       </section>
     </div>

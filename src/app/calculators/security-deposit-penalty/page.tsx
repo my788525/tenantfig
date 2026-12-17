@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import DepositPenaltyCalc from '@/components/calculators/DepositPenaltyCalc';
 import { MoveOutToSmallClaimsTimelineSvg } from '@/components/visuals/DepositVisuals';
 import CalculatorAuthoritySection from '@/components/CalculatorAuthoritySection';
@@ -61,26 +62,72 @@ export default function SecurityDepositPenaltyPage() {
             }
           ]),
           webApplicationJsonLd({
-            name: 'Security Deposit Penalty Calculator 2026',
+            name: 'Security Deposit Penalty Calculator 2026–2027',
             description:
               '51-jurisdiction statutory deposit return deadline and 2x/3x bad-faith multiplier calculator.',
-            url: 'https://tenantfig.com/calculators/security-deposit-penalty/'
+            url: 'https://tenantfig.com/calculators/security-deposit-penalty/',
+            datePublished: '2026-10-25',
+            dateModified: '2026-12-17',
+            citation: [
+              'https://www.hud.gov/',
+              'https://www.consumerfinance.gov/housing/',
+              'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5',
+              'https://ag.ny.gov/publications/residential-tenants-rights-guide',
+              'https://statutes.capitol.texas.gov/Docs/PR/htm/PR.92.htm'
+            ]
           }),
           faqJsonLd(DEPOSIT_PENALTY_FAQS)
         ]}
       />
-      <div className="space-y-2 border-b border-slate-200 pb-6">
-        <div className="text-xs font-mono uppercase tracking-widest text-[#c8a24a] font-bold">
-          CALCULATOR 01 · 51 JURISDICTIONS VERIFIED
+      <div className="space-y-3 border-b border-slate-200 pb-6">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-widest">
+          <span className="text-[#c8a24a] font-bold">CALCULATOR 01 · 51 JURISDICTIONS VERIFIED</span>
+          <span className="text-slate-300">·</span>
+          <span className="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold normal-case tracking-normal">
+            Updated: Dec 17, 2026
+          </span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0f2747] tracking-tight">
           Security Deposit Penalty &amp; Deadline Calculator
         </h1>
-        <p className="text-slate-600 max-w-3xl text-sm sm:text-base">
-          Verify whether your landlord missed the statutory return clock, check forwarding-address triggers, and compute exact 2x/3x bad-faith damages plus fixed penalties.
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600">
+          <span>
+            By{' '}
+            <Link href="/about/#daniel-brooks" className="font-semibold text-[#0f2747] underline decoration-[#c8a24a] underline-offset-2">
+              Daniel Brooks
+            </Link>
+          </span>
+          <span aria-hidden="true">·</span>
+          <span>
+            Reviewed by{' '}
+            <Link href="/about/#elena-alvarez" className="font-semibold text-[#0f2747] underline decoration-[#c8a24a] underline-offset-2">
+              Elena Alvarez
+            </Link>
+          </span>
+          <span aria-hidden="true">·</span>
+          <Link href="/editorial-policy/" className="text-[#059669] font-semibold underline">
+            Editorial Standards
+          </Link>
+        </div>
+        <p className="text-slate-600 max-w-3xl text-sm sm:text-base leading-relaxed">
+          Verify whether your landlord missed the 14-to-60-day statutory return clock, check written forwarding-address triggers, and compute exact 2x/3x bad-faith damages plus fixed penalties. If your move-out statement also includes inflated cleaning, paint, or carpet charges, cross-check vendor receipts with our{' '}
+          <Link
+            href="/calculators/deduction-invoice-auditor/"
+            className="text-[#059669] font-semibold underline underline-offset-2"
+          >
+            Itemized Move-Out Deduction &amp; Receipt Auditor
+          </Link>
+          , or flag undisclosed mandatory lease fees under Jan 1, 2027 rules in our{' '}
+          <Link
+            href="/calculators/2027-rental-junk-fee-audit/"
+            className="text-[#059669] font-semibold underline underline-offset-2"
+          >
+            2027 Rental Junk-Fee Page-1 Audit
+          </Link>
+          .
         </p>
       </div>
-      <StatutoryAuditStamp />
+      <StatutoryAuditStamp auditedDate="Updated: Dec 17, 2026" />
       <DepositPenaltyCalc />
       <div className="mt-8">
         <MoveOutToSmallClaimsTimelineSvg />
@@ -138,13 +185,13 @@ export default function SecurityDepositPenaltyPage() {
         formulaTitle="Statutory Bad-Faith Multiplier & Forfeiture Formula"
         formulaExplanation="Once a landlord misses the statutory return deadline or withholds funds without itemized receipts, courts apply the state’s bad-faith multiplier on top of the wrongfully withheld principal:"
         formulaBox="Total Statutory Exposure = Wrongfully Withheld Principal + (Withheld Principal × Bad-Faith Multiplier) + Fixed Statutory Penalty"
-        tableTitle="2026 High-Volume State Deposit Deadlines & Multipliers"
+        tableTitle="2026–2027 High-Volume State Deposit Deadlines, Caps & Multipliers"
         tableHeaders={['State', 'Return Deadline', 'Bad-Faith Damages', 'Governing Statute']}
         tableRows={[
           {
             item: 'California (CA)',
-            standard: '21 Calendar Days',
-            citation: 'Cal. Civ. Code § 1950.5(g),(l)',
+            standard: '21 Calendar Days (1-Mo Cap)',
+            citation: 'Cal. Civ. Code § 1950.5(g),(l) / AB 12',
             impact: 'Principal + up to 2x penalty (3x total)'
           },
           {
@@ -230,12 +277,12 @@ export default function SecurityDepositPenaltyPage() {
           <h2 className="text-xl font-extrabold text-[#0f2747]">
             Texas Pet Deposit Laws vs. Nonrefundable Pet Fees &amp; 2027.1.1 Junk-Fee Rules
           </h2>
-          <a
+          <Link
             href="/calculators/2027-rental-junk-fee-audit/"
             className="text-xs font-bold text-teal-800 underline underline-offset-2"
           >
             Audit 2027.1.1 Rental Junk Fees &rarr;
-          </a>
+          </Link>
         </div>
         <p>
           In high-volume states like <strong>Texas (Tex. Prop. Code §§ 92.102–92.109)</strong>, landlords often blur the line between a <strong>refundable pet deposit</strong> and a <strong>nonrefundable pet fee</strong>. Under Texas law, any payment labeled a &ldquo;pet deposit&rdquo; is legally treated as part of the security deposit—meaning the landlord must return it or provide an itemized deduction list within <strong>30 days</strong> after you surrender the unit and provide a written forwarding address, or face <strong>3x damages + $100 + attorney fees</strong>.
@@ -268,6 +315,77 @@ export default function SecurityDepositPenaltyPage() {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 space-y-3 text-xs sm:text-sm text-slate-700 no-print">
+        <div className="text-xs font-mono uppercase tracking-widest text-[#c8a24a] font-bold">
+          PRIMARY REGULATORY &amp; STATUTORY CITATIONS (.GOV)
+        </div>
+        <h2 className="text-lg font-extrabold text-[#0f2747]">
+          Official Federal &amp; State Landlord-Tenant Sources (Verified Dec 2026)
+        </h2>
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+          <li>
+            <a
+              href="https://www.hud.gov/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#059669] font-semibold underline"
+            >
+              U.S. Dept. of Housing and Urban Development (HUD) — Tenant Rights &amp; Handbook 4350.3 ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.consumerfinance.gov/housing/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#059669] font-semibold underline"
+            >
+              Consumer Financial Protection Bureau (CFPB) — Housing &amp; Renter Protections ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#059669] font-semibold underline"
+            >
+              California Legislature — Cal. Civ. Code § 1950.5 (21-Day Return &amp; 2x Penalty) ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://ag.ny.gov/publications/residential-tenants-rights-guide"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#059669] font-semibold underline"
+            >
+              New York State Attorney General — Residential Tenants&apos; Rights Guide (GOL § 7-108) ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://statutes.capitol.texas.gov/Docs/PR/htm/PR.92.htm"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#059669] font-semibold underline"
+            >
+              Texas Legislature — Tex. Prop. Code Ch. 92 (30-Day Clock &amp; 3x + $100 Damages) ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.mass.gov/info-details/massachusetts-law-about-tenants-security-deposits"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#059669] font-semibold underline"
+            >
+              Massachusetts Mass.gov — Security Deposit Law (M.G.L. ch. 186 § 15B) ↗
+            </a>
+          </li>
+        </ul>
       </section>
     </div>
   );

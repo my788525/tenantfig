@@ -3,9 +3,13 @@ import Link from 'next/link';
 
 interface StatutoryAuditStampProps {
   className?: string;
+  auditedDate?: string;
 }
 
-export default function StatutoryAuditStamp({ className = '' }: StatutoryAuditStampProps) {
+export default function StatutoryAuditStamp({
+  className = '',
+  auditedDate = 'Audited Dec 2026'
+}: StatutoryAuditStampProps) {
   return (
     <div
       className={`bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs no-print ${className}`}
@@ -37,7 +41,7 @@ export default function StatutoryAuditStamp({ className = '' }: StatutoryAuditSt
           >
             HUD Useful-Life Schedules
           </a>{' '}
-          · <span className="font-mono font-semibold text-[#0f2747]">Audited Nov 2026</span>
+          · <span className="font-mono font-semibold text-[#0f2747]">{auditedDate}</span>
         </p>
       </div>
 

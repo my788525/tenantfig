@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import RentIncreaseCapCalc from '@/components/calculators/RentIncreaseCapCalc';
 import CalculatorAuthoritySection from '@/components/CalculatorAuthoritySection';
 import StatutoryAuditStamp from '@/components/StatutoryAuditStamp';
@@ -64,26 +65,72 @@ export default function RentIncreaseCapPage() {
             }
           ]),
           webApplicationJsonLd({
-            name: 'Rent Increase Cap Auditor 2026',
+            name: 'Rent Increase Cap Auditor 2026–2027',
             description:
               '25-city municipal rent cap and statutory notice-period compliance calculator.',
-            url: 'https://tenantfig.com/calculators/rent-increase-cap/'
+            url: 'https://tenantfig.com/calculators/rent-increase-cap/',
+            datePublished: '2026-10-25',
+            dateModified: '2026-12-17',
+            citation: [
+              'https://www.consumerfinance.gov/housing/',
+              'https://www.huduser.gov/portal/datasets/fmr.html',
+              'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12',
+              'https://hcr.ny.gov/rent-stabilization-and-emergency-tenant-protection-act',
+              'https://www.seattle.gov/rentinginseattle'
+            ]
           }),
           faqJsonLd(RENT_CAP_FAQS)
         ]}
       />
-      <div className="space-y-2 border-b border-slate-200 pb-6">
-        <div className="text-xs font-mono uppercase tracking-widest text-[#c8a24a] font-bold">
-          CALCULATOR 03 · 25 METRO ORDINANCES
+      <div className="space-y-3 border-b border-slate-200 pb-6">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-widest">
+          <span className="text-[#c8a24a] font-bold">CALCULATOR 03 · 25 METRO ORDINANCES</span>
+          <span className="text-slate-300">·</span>
+          <span className="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold normal-case tracking-normal">
+            Updated: Dec 17, 2026
+          </span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0f2747] tracking-tight">
           Rent Increase Cap &amp; Notice Period Auditor
         </h1>
-        <p className="text-slate-600 max-w-3xl text-sm sm:text-base">
-          Test renewal rent hikes against CA AB 1482, NYC Good Cause Eviction, local RSO limits, and mandatory 30/60/90/180-day notice rules.
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600">
+          <span>
+            By{' '}
+            <Link href="/about/#daniel-brooks" className="font-semibold text-[#0f2747] underline decoration-[#c8a24a] underline-offset-2">
+              Daniel Brooks
+            </Link>
+          </span>
+          <span aria-hidden="true">·</span>
+          <span>
+            Reviewed by{' '}
+            <Link href="/about/#elena-alvarez" className="font-semibold text-[#0f2747] underline decoration-[#c8a24a] underline-offset-2">
+              Elena Alvarez
+            </Link>
+          </span>
+          <span aria-hidden="true">·</span>
+          <Link href="/editorial-policy/" className="text-[#059669] font-semibold underline">
+            Editorial Standards
+          </Link>
+        </div>
+        <p className="text-slate-600 max-w-3xl text-sm sm:text-base leading-relaxed">
+          Test renewal rent hikes against CA AB 1482, NYC Good Cause Eviction, Washington HB 1217, local RSO limits, and mandatory 30/60/90/180-day notice rules. Before signing a renewal addendum, test suspicious exemption or fee-shifting clauses in our{' '}
+          <Link
+            href="/calculators/lease-clause-scanner/"
+            className="text-[#059669] font-semibold underline underline-offset-2"
+          >
+            Lease Red-Flag &amp; Illegal Clause Scanner
+          </Link>
+          , or check whether new pet, trash, and portal surcharges violate Jan 1, 2027 disclosure laws via our{' '}
+          <Link
+            href="/calculators/2027-rental-junk-fee-audit/"
+            className="text-[#059669] font-semibold underline underline-offset-2"
+          >
+            2027 Rental Junk-Fee Page-1 Audit
+          </Link>
+          .
         </p>
       </div>
-      <StatutoryAuditStamp />
+      <StatutoryAuditStamp auditedDate="Updated: Dec 17, 2026" />
       <RentIncreaseCapCalc />
 
       {/* Worked Verification Math Example */}
@@ -129,8 +176,8 @@ export default function RentIncreaseCapPage() {
         formulaTitle="Statutory Rent Cap & Annualized Overcharge Formula"
         formulaExplanation="Every rent-stabilized or just-cause jurisdiction enforces both a percentage ceiling (often tied to 5% + regional CPI, capped at 10%) and a strict written notice clock. An increase fails if it breaches either the dollar cap or the notice-day floor:"
         formulaBox="Illegal Annual Overcharge = MAX(0, Proposed Monthly Rent − (Current Rent × (1 + Statutory Cap %))) × 12 Months"
-        tableTitle="2026 Major State & Metro Rent Cap & Notice Matrix"
-        tableHeaders={['Jurisdiction', '2026 Cap Rule', 'Notice Period', 'Governing Statute']}
+        tableTitle="2026–2027 State & Metro Rent Cap & Notice Matrix"
+        tableHeaders={['Jurisdiction', '2026–2027 Cap Rule', 'Notice Period', 'Governing Statute']}
         tableRows={[
           {
             item: 'California Statewide',
@@ -151,10 +198,10 @@ export default function RentIncreaseCapPage() {
             impact: 'Written RSO notice required'
           },
           {
-            item: 'Seattle, WA',
-            standard: 'No Cap (Notice / EDRA)',
-            citation: 'Seattle Mun. Code § 7.24.030',
-            impact: '180-day mandatory advance notice'
+            item: 'Washington / Seattle',
+            standard: 'MIN(7% + CPI, 10%)',
+            citation: 'WA HB 1217 / SMC § 7.24.030',
+            impact: '90 days state / 180 days Seattle'
           },
           {
             item: 'Oregon Statewide',
@@ -221,6 +268,67 @@ export default function RentIncreaseCapPage() {
         ]}
         faqs={RENT_CAP_FAQS}
       />
+
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 space-y-3 text-xs sm:text-sm text-slate-700 no-print">
+        <div className="text-xs font-mono uppercase tracking-widest text-[#c8a24a] font-bold">
+          PRIMARY REGULATORY &amp; STATUTORY CITATIONS (.GOV)
+        </div>
+        <h2 className="text-lg font-extrabold text-[#0f2747]">
+          Official Federal, State &amp; Municipal Rent-Cap Sources (Verified Dec 2026)
+        </h2>
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+          <li>
+            <a
+              href="https://www.consumerfinance.gov/housing/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#059669] font-semibold underline"
+            >
+              Consumer Financial Protection Bureau (CFPB) — Housing &amp; Renter Resources ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.huduser.gov/portal/datasets/fmr.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#059669] font-semibold underline"
+            >
+              HUD USER — Fair Market Rents (FMR) &amp; Housing Benchmarks ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#059669] font-semibold underline"
+            >
+              California Legislature — Cal. Civ. Code § 1947.12 (AB 1482 Rent Cap) ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://hcr.ny.gov/rent-stabilization-and-emergency-tenant-protection-act"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#059669] font-semibold underline"
+            >
+              New York State HCR — Rent Stabilization &amp; Tenant Protection ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.seattle.gov/rentinginseattle"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#059669] font-semibold underline"
+            >
+              City of Seattle — Renting in Seattle (180-Day Notice &amp; EDRA) ↗
+            </a>
+          </li>
+        </ul>
+      </section>
     </div>
   );
 }
