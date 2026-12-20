@@ -9,6 +9,7 @@ const BASE = 'https://tenantfig.com';
 
 const LAST_MODIFIED_MAP: Record<string, string> = {
   '': '2026-12-17',
+  '/reports/2026-us-50-state-tenant-rights-and-notice-index/': '2026-12-20',
   '/calculators/security-deposit-penalty/': '2026-12-17',
   '/calculators/rent-increase-cap/': '2026-12-17',
   '/calculators/2027-rental-junk-fee-audit/': '2026-12-17',

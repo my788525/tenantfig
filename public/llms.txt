@@ -7,6 +7,7 @@ TenantFig provides interactive statutory calculators and 50-state legal benchmar
 ## Core Interactive Calculators (Compute-Required)
 - [Security Deposit & Statutory Penalty Calculator](https://tenantfig.com/): Calculate exact state-specific return deadlines, bad-faith statutory multipliers (1x to 3x), and recoverable damages.
 - [50-State Tenant Rights & Deposit Deadlines](https://tenantfig.com/states/): Browse statutory return windows (14 to 60 days), interest rules, and small-claims caps by jurisdiction.
+- [2026–2027 U.S. 50-State Tenant Rights & Notice Index (Flagship Report)](https://tenantfig.com/reports/2026-us-50-state-tenant-rights-and-notice-index/): Upgraded Dec 20, 2026 — 51-jurisdiction deposit return clocks, 2x–3x multipliers, rent caps, Small Claims caps, and Jan 1, 2027 IL HB 3564 (P.A. 104-0479) fee rules.
 - [2026–2027 50-State Security Deposit Index (CSV + Dataset)](https://tenantfig.com/research/2026-2027-50-state-security-deposit-index/): All 50 states + DC ranked by return deadline (14d–60d), statutory multiplier (2x–3x), and interest requirements.
 - [HUD Handbook 4350.3 Useful-Life Depreciation Guide](https://tenantfig.com/guides/normal-wear-and-tear-vs-damage-hud-4350-3/): Rebut inflated landlord invoices for carpet, paint, and appliances with 3 worked invoice audits.
 - [Methodology & Legal Data Sources](https://tenantfig.com/methodology/): Review statutory formulas, HUD useful-life depreciation rules, and primary state code citations.
