@@ -8,6 +8,7 @@ import { JsonLd, faqJsonLd } from '@/components/JsonLd';
 import ToolPaywallDossier from '@/components/ToolPaywallDossier';
 import HiddenTrapsCallout from '@/components/HiddenTrapsCallout';
 import TenantStatutoryMatrix from '@/components/TenantStatutoryMatrix';
+import AffiliateResources from '@/components/AffiliateResources';
 import {
   DepositDeadlineMapSvg,
   MoveOutToSmallClaimsTimelineSvg
@@ -441,6 +442,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <AffiliateResources />
     </div>
   );
 }
