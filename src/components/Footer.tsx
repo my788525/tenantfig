@@ -13,7 +13,7 @@ export default function Footer() {
             </span>
           </div>
           <p className="text-slate-400 leading-relaxed">
-            Executive U.S. tenant statutory defense &amp; deposit recovery workbench. Verified 2026 statutory clocks, 2x/3x multipliers, HUD depreciation schedules, and municipal rent caps.
+            Executive U.S. tenant statutory defense &amp; deposit recovery workbench. 2026 statutory clocks, damage formulas, municipal rent caps, and HUD 4350.3 useful-life references (direct rule only for HUD-subsidized housing).
           </p>
           <p className="text-[11px] text-slate-400 leading-relaxed">
             <strong className="text-slate-300">Non-Attorney / Educational Disclaimer:</strong> Educational &amp; quantitative statutory modeling only. TenantFig is not a law firm and does not provide legal advice or representation.{' '}
@@ -39,8 +39,8 @@ export default function Footer() {
           <h3 className="font-bold text-white uppercase tracking-wider text-[11px] mb-3">Statutory Index</h3>
           <ul className="space-y-2">
             <li><Link href="/states/" className="hover:text-white">All 50 States + DC Statutes</Link></li>
-            <li><Link href="/cities/" className="hover:text-white">Top 25 Metro Rent Caps</Link></li>
-            <li><Link href="/cases/" className="hover:text-white">Real-Ledger Case Studies</Link></li>
+            <li><Link href="/cities/" className="hover:text-white">Top 38 Metro Rent Caps</Link></li>
+            <li><Link href="/cases/" className="hover:text-white">Illustrative Examples</Link></li>
             <li><Link href="/pitfalls/" className="hover:text-white">Pitfalls &amp; Traps Playbook</Link></li>
             <li><Link href="/guides/" className="hover:text-white">Statutory Defense Guides</Link></li>
             <li><Link href="/statutes/" className="hover:text-white">Master Citation Ledger</Link></li>
@@ -64,7 +64,7 @@ export default function Footer() {
 
       <div className="border-t border-white/10 py-5">
         <div className="container-page flex flex-col sm:flex-row justify-between items-center gap-2 text-[11px] text-slate-500">
-          <span>© 2026 TenantFig.com · Verified U.S. Statutory Defense Platform</span>
+          <span>© 2026 TenantFig.com · TenantFig Editorial &amp; Data Team · Educational Reference Only</span>
           <div className="flex items-center space-x-4">
             <a href="/llms.txt" className="hover:text-slate-300">llms.txt</a>
             <a href="/sitemap.xml" className="hover:text-slate-300">sitemap.xml</a>

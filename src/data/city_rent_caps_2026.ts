@@ -391,21 +391,6 @@ export const CITY_RENT_CAPS_2026: CityRentCap[] = [
     officialPortalUrl: 'https://www.phoenix.gov/nsd/programs/landlord-tenant'
   },
   {
-    slug: 'dallas',
-    city: 'Dallas',
-    stateCode: 'TX',
-    stateName: 'Texas',
-    ordinanceName: 'Tex. Prop. Code § 92.103 & Dallas Tenant Protections',
-    hasLocalRentCap: false,
-    annualCapFormula: 'No rent cap (Texas Local Gov. Code § 214.902 preemption)',
-    effectiveMaxCapPct: null,
-    noticeDaysRequired: 30,
-    justCauseEviction: false,
-    exemptionsSummary: 'Month-to-month changes follow 30-day notice; fixed-term leases lock rent until expiration.',
-    relocationAssistanceNote: 'Tex. Prop. Code § 92.109 awards 3x wrongfully withheld deposit + $100 + fees past 30 days.',
-    officialPortalUrl: 'https://dallascityhall.com/departments/housing-neighborhood-revitalization/'
-  },
-  {
     slug: 'houston',
     city: 'Houston',
     stateCode: 'TX',
@@ -419,21 +404,6 @@ export const CITY_RENT_CAPS_2026: CityRentCap[] = [
     exemptionsSummary: 'Fixed-term leases cannot be raised mid-term; renewal notices per lease terms.',
     relocationAssistanceNote: '3x + $100 statutory bad-faith damages in Harris County Justice Court (up to $20,000 cap).',
     officialPortalUrl: 'https://www.houstontx.gov/housing/'
-  },
-  {
-    slug: 'atlanta',
-    city: 'Atlanta',
-    stateCode: 'GA',
-    stateName: 'Georgia',
-    ordinanceName: 'O.C.G.A. § 44-7-30 et seq. (Safe at Home Act 2024)',
-    hasLocalRentCap: false,
-    annualCapFormula: 'No rent cap (O.C.G.A. § 44-7-19 state preemption)',
-    effectiveMaxCapPct: null,
-    noticeDaysRequired: 60,
-    justCauseEviction: false,
-    exemptionsSummary: '60 days written notice required from landlord to terminate or raise tenancy-at-will rent.',
-    relocationAssistanceNote: 'O.C.G.A. § 44-7-35 awards 3x improperly withheld deposit + attorney fees.',
-    officialPortalUrl: 'https://www.atlantaga.gov/government/departments/city-planning/office-of-housing-and-community-development'
   },
   {
     slug: 'orlando',

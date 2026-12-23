@@ -252,18 +252,18 @@ export default function HomePage() {
         <MoveOutToSmallClaimsTimelineSvg />
       </section>
 
-      {/* Real-Ledger Case Studies */}
+      {/* Illustrative Hypothetical Examples */}
       <section className="bg-white border-y border-slate-200 py-12">
         <div className="container-page space-y-6">
           <div className="flex justify-between items-end">
             <div>
               <div className="text-xs font-mono uppercase tracking-widest text-[#92400e] font-bold">
-                REAL-LEDGER CASE STUDIES
+                ILLUSTRATIVE HYPOTHETICAL EXAMPLES (NOT REAL CASES)
               </div>
-              <h2 className="text-2xl font-extrabold text-[#0f2747]">Verified Recovery Outcomes</h2>
+              <h2 className="text-2xl font-extrabold text-[#0f2747]">Illustrative Deposit Scenarios</h2>
             </div>
             <Link href="/cases/" className="text-xs font-bold text-[#0f2747] hover:underline">
-              All Cases →
+              All Examples →
             </Link>
           </div>
 
@@ -312,9 +312,9 @@ export default function HomePage() {
 
         <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
           <div className="flex justify-between items-center">
-            <h2 className="text-lg font-extrabold text-[#0f2747]">Top 25 Metro Rent Caps</h2>
+            <h2 className="text-lg font-extrabold text-[#0f2747]">Top {CITY_RENT_CAPS_2026.length} Metro Rent Caps</h2>
             <Link href="/cities/" className="text-xs font-bold text-[#059669] hover:underline">
-              View All 25 →
+              View All {CITY_RENT_CAPS_2026.length} →
             </Link>
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -395,20 +395,20 @@ export default function HomePage() {
                 <tr>
                   <td className="py-2.5 pr-4 font-semibold text-[#0f2747]">Fast-Track (14 Days)</td>
                   <td className="py-2.5 pr-4">14 days</td>
-                  <td className="py-2.5 pr-4">2x deposit + fees</td>
-                  <td className="py-2.5">AK (AS 34.03.070), AZ (A.R.S. § 33-1321), HI (HRS § 521-44), NE, SD, VT</td>
+                  <td className="py-2.5 pr-4">Up to 2x total (varies by state)</td>
+                  <td className="py-2.5">AK (AS 34.03.070: 14d w/ notice; 30d otherwise), SD (§ 43-32-24: 14d return/reason; 45d final accounting on request), AZ, HI, NE, VT</td>
                 </tr>
                 <tr>
                   <td className="py-2.5 pr-4 font-semibold text-[#0f2747]">Standard (21 Days)</td>
                   <td className="py-2.5 pr-4">21 days</td>
-                  <td className="py-2.5 pr-4">Up to 2x–3x total</td>
-                  <td className="py-2.5">CA (Civ. Code § 1950.5), MN (Stat. § 504B.178), WI (Wis. Stat. § 704.28)</td>
+                  <td className="py-2.5 pr-4">2x total (state-specific caps)</td>
+                  <td className="py-2.5">CA (Civ. Code § 1950.5), MN (Stat. § 504B.178: 2x total + 1% interest + up to $500 bad-faith penalty), WI (Wis. Stat. § 100.20(5): 2x pecuniary loss + fees)</td>
                 </tr>
                 <tr>
                   <td className="py-2.5 pr-4 font-semibold text-[#0f2747]">Majority (30 Days)</td>
                   <td className="py-2.5 pr-4">30 days</td>
-                  <td className="py-2.5 pr-4">2x–3x + attorney fees</td>
-                  <td className="py-2.5">TX (Prop. Code § 92.103), FL (Fla. Stat. § 83.49), NY (GOL § 7-108), IL, MA</td>
+                  <td className="py-2.5 pr-4">2x–3x total + fees</td>
+                  <td className="py-2.5">IL (765 ILCS 710/1: 30d itemized list; 45d full refund), CO (C.R.S. § 38-12-103: 30d default; 60d max if in lease), MI (MCL § 554.613: 2x if no suit in 45d after dispute), TX, FL, NY, MA</td>
                 </tr>
                 <tr>
                   <td className="py-2.5 pr-4 font-semibold text-[#0f2747]">Extended (45–60 Days)</td>
@@ -422,21 +422,32 @@ export default function HomePage() {
 
           <div className="pt-2 border-t border-slate-100 text-xs text-slate-600 space-y-1.5">
             <p>
-              <strong>Statutory Recovery Formula:</strong>{' '}
-              <code>Recoverable Damages = Withheld Principal + (Bad-Faith Multiplier × Wrongful Deduction) + Filing &amp; Attorney Fees</code>
+              <strong>Statutory Damages Note (No Double-Counting):</strong>{' '}
+              Most &ldquo;double damages&rdquo; statutes award <strong>2x total</strong> (withheld principal + an equal penalty), <em>not</em> principal + 2x (which would equal 3x). Always verify your state&apos;s exact statutory structure (e.g., MN § 504B.178 subd. 4 &amp; 7, WI § 100.20(5), MI § 554.613).
             </p>
             <p>
-              <strong>Primary Data Sources:</strong>{' '}
+              <strong>HUD Handbook 4350.3 Scope:</strong> Directly governs only HUD-subsidized multifamily housing (e.g., project-based Section 8). For private market-rate rentals, its useful-life schedule is an industry reference only; state law and your lease control.
+            </p>
+            <p>
+              <strong>Official &amp; Free Authoritative Sources:</strong>{' '}
               <a href="https://www.hud.gov/program_offices/housing/mfh/presrv/mfh_useful_life" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#0f2747]">
-                HUD Handbook 4350.3 Useful-Life Standards (.gov)
+                HUD Handbook 4350.3 (.gov)
+              </a>
+              {' · '}
+              <a href="https://www.lawhelp.org/" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#0f2747]">
+                LawHelp.org
+              </a>
+              {' · '}
+              <a href="https://www.nolo.com/legal-encyclopedia/chart-deadline-returning-security-deposits-29018.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#0f2747]">
+                Nolo Deposit Deadlines
               </a>
               {' · '}
               <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#0f2747]">
-                California Civil Code § 1950.5 (.gov)
+                CA Civ. Code § 1950.5 (.gov)
               </a>
               {' · '}
               <a href="https://statutes.capitol.texas.gov/Docs/PR/htm/PR.92.htm" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#0f2747]">
-                Texas Property Code Ch. 92 (.gov)
+                TX Prop. Code Ch. 92 (.gov)
               </a>
             </p>
           </div>

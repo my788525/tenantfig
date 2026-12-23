@@ -271,7 +271,7 @@ export default function ToolPaywallDossier({
                 <div className="text-xs font-bold text-slate-900">{docType}</div>
               </div>
               <span className="text-[10px] font-mono text-slate-700 bg-slate-100 border border-slate-300 px-2 py-0.5 rounded font-semibold">
-                VERIFIED
+                TEMPLATE
               </span>
             </div>
 
@@ -418,16 +418,6 @@ export default function ToolPaywallDossier({
                 Get Statutory Defense Kit ({price})
               </button>
             )}
-
-            <button
-              type="button"
-              onClick={() => handleCheckout(MATRIX_ALL_ACCESS_PID, allAccessUrl)}
-              data-offer-action="buy"
-              data-offer-id={MATRIX_ALL_ACCESS_PID}
-              className="px-4 py-3 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-semibold cursor-pointer transition"
-            >
-              TenantFig All-Access Pass
-            </button>
 
             <button
               type="button"
