@@ -328,6 +328,29 @@ Please remove the ${fmt(results.illegalOvercharge)} overcharge and refund the ba
             </div>
           </div>
 
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 no-print">
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="w-full inline-flex items-center justify-center rounded-xl border border-white/25 bg-white/10 hover:bg-white/20 px-4 py-2.5 text-xs font-bold text-white transition cursor-pointer"
+            >
+              Print Free 1-Page Summary (PDF)
+            </button>
+            <a
+              href="https://mail.lianu.com/api/creem/checkout?pid=prod_11T9tlT3v6WqVnOyHk9Tnb&src=tenantfig_wear_and_tear_bar&redirect_url=https%3A%2F%2Ftenantfig.com%2Ftoolkits%2F%3Fstatus%3Dsuccess"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-matrix-offer="1"
+              data-offer-action="buy"
+              className="w-full inline-flex items-center justify-center rounded-xl bg-[#059669] hover:bg-emerald-500 px-4 py-2.5 text-xs font-black text-white transition no-underline shadow text-center"
+            >
+              Get Editable Demand Letter &amp; Evidence Pack ($19)
+            </a>
+          </div>
+          <div className="hidden print-only text-[10px] text-slate-600 border-t border-slate-300 pt-2">
+            TenantFig.com &middot; Free 1-Page Depreciation Summary &middot; For educational evaluation only, not legal advice.
+          </div>
+
           <div className="bg-[#09192e]/70 rounded-xl p-4 border border-white/10 text-xs flex justify-between">
             <span className="text-slate-400">Remaining Useful Life:</span>
             <strong className="text-white tabular-nums">
