@@ -165,6 +165,12 @@ export default function JunkFeeAuditCalc() {
               <div><strong className="text-white">Statutory Rule:</strong> {preLease.capStatute}</div>
               <div><strong className="text-white">Excess Above Cap:</strong> ${preLease.excessAmount.toLocaleString()}</div>
             </div>
+            <div className="rounded-xl bg-[#0f2747]/80 border border-white/10 p-4 text-xs text-slate-200 space-y-1">
+              <div className="font-bold text-[#e2be68]">Holding Deposit Conversion Rules</div>
+              <p>
+                A holding deposit taken before lease signing should be credited in full toward your move-in security deposit or first month&apos;s rent upon signing. If the landlord declines your application, most state consumer statutes require a full refund unless written terms explicitly cover verified screening costs.
+              </p>
+            </div>
             <div className="rounded-xl bg-amber-950/50 border border-amber-500/40 p-4 text-xs text-amber-100 space-y-1">
               <div className="font-bold text-amber-300">Anti-Scam Verification Checklist Before Sending Money</div>
               <ul className="list-disc pl-4 space-y-1">
@@ -173,6 +179,9 @@ export default function JunkFeeAuditCalc() {
                 <li>Verify property ownership through county assessor records and inspect the unit in person before releasing funds.</li>
               </ul>
             </div>
+            <p className="text-[11px] text-slate-400">
+              Scope note: This audit covers pre-lease upfront deposits and holding fees only. It does not cover post-lease move-out deduction disputes.
+            </p>
           </div>
         </div>
       ) : (
