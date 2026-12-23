@@ -6,12 +6,34 @@ import EmailNumbersButton from '@/components/EmailNumbersButton';
 import { saveProPrefill } from '@/lib/proPrefill';
 
 export default function JunkFeeAuditCalc() {
-  const [state, setState] = useState<'IL' | 'CA' | 'NY' | 'CO' | 'OTHER'>('IL');
+  const [preset, setPreset] = useState<'junk_fee' | 'pre_lease_deposit'>('junk_fee');
+  const [state, setState] = useState<'IL' | 'CA' | 'NY' | 'CO' | 'MI' | 'OTHER'>('IL');
   const [monthlyUndisclosed, setMonthlyUndisclosed] = useState(85);
   const [oneTimeUndisclosed, setOneTimeUndisclosed] = useState(250);
   const [leaseMonths, setLeaseMonths] = useState(12);
   const [onPageOne, setOnPageOne] = useState<'no' | 'yes'>('no');
+  const [monthlyRent, setMonthlyRent] = useState(1600);
+  const [preLeaseAmount, setPreLeaseAmount] = useState(2400);
   const [copied, setCopied] = useState(false);
+
+  const preLease = useMemo(() => {
+    const capMultiplier = state === 'MI' ? 1.5 : state === 'CA' || state === 'NY' ? 1.0 : 2.0;
+    const capAmount = Math.round(monthlyRent * capMultiplier);
+    const excessAmount = Math.max(0, preLeaseAmount - capAmount);
+    const capStatute =
+      state === 'MI'
+        ? 'Mich. Comp. Laws § 554.602 — Security deposit capped at 1.5× monthly rent; itemized inventory required.'
+        : state === 'CA'
+          ? 'Cal. Civ. Code § 1950.5 (AB 12) — Security deposit capped at 1× monthly rent.'
+          : state === 'NY'
+            ? 'N.Y. Gen. Oblig. Law § 7-108 — Security deposit capped at 1× monthly rent.'
+            : state === 'CO'
+              ? 'Colo. Rev. Stat. § 38-12-103 — Written deposit & holding-fee receipt required.'
+              : state === 'IL'
+                ? 'Illinois Landlord-Tenant / Chicago RLTO — Written receipt & escrow rules apply.'
+                : 'State Security Deposit Cap & Anti-Fraud Statutes (verify local cap).';
+    return { capMultiplier, capAmount, excessAmount, capStatute };
+  }, [state, monthlyRent, preLeaseAmount]);
 
   const result = useMemo(() => {
     const annualRecurring = monthlyUndisclosed * leaseMonths;
@@ -53,7 +75,108 @@ export default function JunkFeeAuditCalc() {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-2 no-print">
+        <span className="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">Audit Preset:</span>
+        <button
+          type="button"
+          onClick={() => setPreset('junk_fee')}
+          className={`px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+            preset === 'junk_fee'
+              ? 'bg-[#0f2747] text-white border-[#0f2747]'
+              : 'bg-white text-[#0f2747] border-slate-300 hover:border-[#0f2747]'
+          }`}
+        >
+          Page-1 Junk Fees
+        </button>
+        <button
+          type="button"
+          onClick={() => setPreset('pre_lease_deposit')}
+          className={`px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+            preset === 'pre_lease_deposit'
+              ? 'bg-[#0f2747] text-white border-[#0f2747]'
+              : 'bg-white text-[#0f2747] border-slate-300 hover:border-[#0f2747]'
+          }`}
+        >
+          Pre-Lease Deposit / Holding Fee Audit
+        </button>
+      </div>
+
+      {preset === 'pre_lease_deposit' ? (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-sm no-print">
+            <div className="text-xs font-mono uppercase tracking-wider text-[#059669] font-bold">
+              PRE-LEASE DEPOSIT / HOLDING FEE INPUTS
+            </div>
+            <label className="block text-xs font-bold text-[#0f2747]">
+              Jurisdiction
+              <select
+                value={state}
+                onChange={(e) => setState(e.target.value as 'IL' | 'CA' | 'NY' | 'CO' | 'MI' | 'OTHER')}
+                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white"
+              >
+                <option value="MI">Michigan (MCL § 554.602 · 1.5× Cap)</option>
+                <option value="CA">California (AB 12 · 1× Cap)</option>
+                <option value="NY">New York (GOL § 7-108 · 1× Cap)</option>
+                <option value="IL">Illinois (HB 3564 · Escrow/Receipt)</option>
+                <option value="CO">Colorado (CRS § 38-12-103)</option>
+                <option value="OTHER">Other U.S. State (2× Benchmark)</option>
+              </select>
+            </label>
+            <label className="block text-xs font-bold text-[#0f2747]">
+              Monthly Rent ($)
+              <input
+                type="number"
+                min={0}
+                value={monthlyRent}
+                onChange={(e) => setMonthlyRent(Math.max(0, Number(e.target.value) || 0))}
+                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
+              />
+            </label>
+            <label className="block text-xs font-bold text-[#0f2747]">
+              Pre-Lease Deposit / Holding Fee Requested ($)
+              <input
+                type="number"
+                min={0}
+                value={preLeaseAmount}
+                onChange={(e) => setPreLeaseAmount(Math.max(0, Number(e.target.value) || 0))}
+                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
+              />
+            </label>
+          </div>
+          <div className="lg:col-span-7 bg-[#09192e] text-white border border-[#c8a24a]/40 rounded-2xl p-6 space-y-4 shadow-xl">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+              <div>
+                <div className="text-[11px] font-mono uppercase tracking-wider text-[#e2be68] font-bold">
+                  PRE-LEASE COMPLIANCE VERDICT
+                </div>
+                <h2 className="text-xl font-extrabold">
+                  {preLease.excessAmount > 0 ? 'Requested Amount Exceeds Statutory Cap' : 'Within Statutory Cap — Verify Before Paying'}
+                </h2>
+              </div>
+              <div className="bg-[#059669]/20 border border-[#059669]/50 rounded-xl px-4 py-2 text-right">
+                <div className="text-[10px] font-mono text-emerald-300">MAX DEPOSIT CAP ({preLease.capMultiplier}×)</div>
+                <div className="text-2xl font-black text-emerald-400 tabular-nums">
+                  ${preLease.capAmount.toLocaleString()}
+                </div>
+              </div>
+            </div>
+            <div className="text-xs text-slate-300 space-y-1.5">
+              <div><strong className="text-white">Statutory Rule:</strong> {preLease.capStatute}</div>
+              <div><strong className="text-white">Excess Above Cap:</strong> ${preLease.excessAmount.toLocaleString()}</div>
+            </div>
+            <div className="rounded-xl bg-amber-950/50 border border-amber-500/40 p-4 text-xs text-amber-100 space-y-1">
+              <div className="font-bold text-amber-300">Anti-Scam Verification Checklist Before Sending Money</div>
+              <ul className="list-disc pl-4 space-y-1">
+                <li>Never pay a security deposit via Zelle, wire transfer, crypto, or gift card before both parties sign the written lease.</li>
+                <li>If asked for a holding fee, get a signed receipt stating it converts to your security deposit or is refunded in full if the lease falls through.</li>
+                <li>Verify property ownership through county assessor records and inspect the unit in person before releasing funds.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      ) : (
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-sm no-print">
         <div className="text-xs font-mono uppercase tracking-wider text-[#059669] font-bold">
           2027 JUNK-FEE AUDIT INPUTS
@@ -207,6 +330,8 @@ export default function JunkFeeAuditCalc() {
           </div>
         </div>
       </div>
+      </div>
+      )}
     </div>
   );
 }

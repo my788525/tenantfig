@@ -5,7 +5,7 @@ import StatutoryBriefBox from '@/components/StatutoryBriefBox';
 import ToolPaywallDossier from '@/components/ToolPaywallDossier';
 import { saveProPrefill } from '@/lib/proPrefill';
 
-type AssetKey = 'carpet_5' | 'carpet_7' | 'paint_2' | 'paint_3' | 'blinds' | 'appliances';
+type AssetKey = 'carpet_5' | 'carpet_7' | 'paint_2' | 'paint_3' | 'blinds' | 'appliances' | 'doors_windows';
 
 const ASSET_SCHEDULES: Record<AssetKey, { label: string; usefulLifeMonths: number; basis: string }> = {
   carpet_5: { label: 'Standard Apartment Carpet (5-Yr HUD)', usefulLifeMonths: 60, basis: 'HUD Handbook 4350.3 / 5-Year Useful Life' },
@@ -13,7 +13,8 @@ const ASSET_SCHEDULES: Record<AssetKey, { label: string; usefulLifeMonths: numbe
   paint_2: { label: 'Interior Wall Paint (2-Yr Turnover)', usefulLifeMonths: 24, basis: 'Standard 24-Month Paint Useful Life' },
   paint_3: { label: 'Interior Wall Paint (3-Yr Benchmark)', usefulLifeMonths: 36, basis: '36-Month Residential Paint Schedule' },
   blinds: { label: 'Window Blinds & Shades (4-Yr)', usefulLifeMonths: 48, basis: '48-Month Fixture Useful Life' },
-  appliances: { label: 'Major Appliances (8-Yr)', usefulLifeMonths: 96, basis: '96-Month Appliance Useful Life' }
+  appliances: { label: 'Major Appliances (8-Yr)', usefulLifeMonths: 96, basis: '96-Month Appliance Useful Life' },
+  doors_windows: { label: 'Patio / Exterior Door & Glass (15-Yr NAHB/HUD)', usefulLifeMonths: 180, basis: 'HUD 4350.3 / NAHB Exterior Door Useful Life (15–20 Yrs)' }
 };
 
 export default function WearAndTearCalc() {
@@ -23,10 +24,11 @@ export default function WearAndTearCalc() {
   const [itemAgeMonths, setItemAgeMonths] = useState(72);
   const [occupancyMonths, setOccupancyMonths] = useState(38);
   const [isNormalWear, setIsNormalWear] = useState(true);
+  const [hasMoveInPhotos, setHasMoveInPhotos] = useState(true);
 
   const schedule = ASSET_SCHEDULES[assetKey];
 
-  const applyPreset = (p: 'carpet' | 'paint' | 'pet') => {
+  const applyPreset = (p: 'carpet' | 'paint' | 'pet' | 'door') => {
     if (p === 'carpet') {
       setAssetKey('carpet_5');
       setBilledCost(1650);
@@ -39,6 +41,14 @@ export default function WearAndTearCalc() {
       setItemAgeMonths(38);
       setOccupancyMonths(38);
       setIsNormalWear(true);
+    } else if (p === 'door') {
+      setAssetKey('doors_windows');
+      setBilledCost(1000);
+      setItemAgeMonths(120);
+      setOccupancyMonths(24);
+      setIsNormalWear(false);
+      setHasMoveInPhotos(true);
+      setMode('pro');
     } else {
       setAssetKey('carpet_5');
       setBilledCost(2200);
@@ -140,6 +150,13 @@ Please remove the ${fmt(results.illegalOvercharge)} overcharge and refund the ba
         >
           2-Yr Carpet Damage ($2,200)
         </button>
+        <button
+          type="button"
+          onClick={() => applyPreset('door')}
+          className="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-[#0f2747] text-xs font-semibold text-[#0f2747] cursor-pointer"
+        >
+          Patio Door / Fixture ($1,000)
+        </button>
         </div>
       </div>
 
@@ -211,15 +228,26 @@ Please remove the ${fmt(results.illegalOvercharge)} overcharge and refund the ba
               + Unlock Forensic Pro Audit (occupancy proration &amp; normal wear vs. damage toggle) →
             </button>
           ) : (
-            <label className="flex items-center space-x-2 text-xs font-semibold text-slate-700 cursor-pointer pt-1">
-              <input
-                type="checkbox"
-                checked={isNormalWear}
-                onChange={(e) => setIsNormalWear(e.target.checked)}
-                className="rounded border-slate-300"
-              />
-              <span>Condition reflects Normal Wear &amp; Tear ($0 legal liability)</span>
-            </label>
+            <div className="space-y-2 pt-1">
+              <label className="flex items-center space-x-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={isNormalWear}
+                  onChange={(e) => setIsNormalWear(e.target.checked)}
+                  className="rounded border-slate-300"
+                />
+                <span>Condition reflects Normal Wear &amp; Tear ($0 legal liability)</span>
+              </label>
+              <label className="flex items-center space-x-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={hasMoveInPhotos}
+                  onChange={(e) => setHasMoveInPhotos(e.target.checked)}
+                  className="rounded border-slate-300"
+                />
+                <span>Have timestamped move-in / move-out photos</span>
+              </label>
+            </div>
           )}
         </div>
 
@@ -250,6 +278,15 @@ Please remove the ${fmt(results.illegalOvercharge)} overcharge and refund the ba
             <span className="text-slate-400">Remaining Useful Life:</span>
             <strong className="text-white tabular-nums">
               {results.remainingMonths} / {schedule.usefulLifeMonths} months ({results.remainingPct}%)
+            </strong>
+          </div>
+
+          <div className="bg-[#09192e]/70 rounded-xl p-4 border border-white/10 text-xs flex flex-wrap justify-between gap-2">
+            <span className="text-slate-400">Small Claims Evidence Strength:</span>
+            <strong className={hasMoveInPhotos ? 'text-emerald-400' : 'text-amber-300'}>
+              {hasMoveInPhotos
+                ? 'Strong — Timestamped photos shift burden to landlord'
+                : 'Moderate — Request original invoice & prior inspection'}
             </strong>
           </div>
         </div>
