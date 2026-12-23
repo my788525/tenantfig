@@ -67,13 +67,14 @@ export default function SecurityDepositPenaltyPage() {
               '51-jurisdiction statutory deposit return deadline and 2x/3x bad-faith multiplier calculator.',
             url: 'https://tenantfig.com/calculators/security-deposit-penalty/',
             datePublished: '2026-10-25',
-            dateModified: '2026-12-17',
+            dateModified: '2026-12-23',
             citation: [
               'https://www.hud.gov/',
               'https://www.consumerfinance.gov/housing/',
               'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5',
               'https://ag.ny.gov/publications/residential-tenants-rights-guide',
-              'https://statutes.capitol.texas.gov/Docs/PR/htm/PR.92.htm'
+              'https://statutes.capitol.texas.gov/Docs/PR/htm/PR.92.htm',
+              'https://www.revisor.mn.gov/statutes/cite/504B.178'
             ]
           }),
           faqJsonLd(DEPOSIT_PENALTY_FAQS)
@@ -84,7 +85,7 @@ export default function SecurityDepositPenaltyPage() {
           <span className="text-[#c8a24a] font-bold">CALCULATOR 01 · 51 JURISDICTIONS VERIFIED</span>
           <span className="text-slate-300">·</span>
           <span className="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold normal-case tracking-normal">
-            Updated: Dec 17, 2026
+            Updated: Dec 23, 2026
           </span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0f2747] tracking-tight">
@@ -127,7 +128,7 @@ export default function SecurityDepositPenaltyPage() {
           .
         </p>
       </div>
-      <StatutoryAuditStamp auditedDate="Updated: Dec 17, 2026" />
+      <StatutoryAuditStamp auditedDate="Updated: Dec 23, 2026" />
       <DepositPenaltyCalc />
       <div className="mt-8">
         <MoveOutToSmallClaimsTimelineSvg />
@@ -178,6 +179,60 @@ export default function SecurityDepositPenaltyPage() {
             </p>
           </div>
         </div>
+      </section>
+
+      {/* Minnesota 5-Week Case Study: Late Return + Painting & Cleaning Labor Audit */}
+      <section className="bg-amber-50/60 border border-amber-200 rounded-2xl p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="text-xs font-mono uppercase tracking-widest text-amber-800 font-bold">
+            STATE CASE COMPARISON · MINNESOTA (MINN. STAT. § 504B.178)
+          </div>
+          <span className="text-[11px] font-mono text-slate-600">
+            Researched by TenantFig Editorial &amp; Data Team
+          </span>
+        </div>
+        <h2 className="text-lg font-extrabold text-[#0f2747]">
+          5 Weeks Late (35 Days) + $650 Painting &amp; Cleaning Labor After a 3-Year Lease
+        </h2>
+        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          Under <strong>Minn. Stat. § 504B.178</strong>, a landlord must return the deposit or mail a written itemized statement within <strong>21 days</strong> after lease termination and receipt of your delivery instructions. Penalty rules vary by state—there is no uniform nationwide double-damages rule. In Minnesota, failing to comply exposes the landlord to repayment of the wrongfully withheld amount (doubled where the statutory remedy applies), <strong>1% simple annual interest</strong> on the deposit, and up to a <strong>$500 bad-faith statutory penalty</strong>.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs sm:text-sm border border-amber-200 bg-white rounded-lg">
+            <thead className="bg-amber-100/70 text-[#0f2747] text-left">
+              <tr>
+                <th className="py-2 px-3 font-bold">Audit Metric</th>
+                <th className="py-2 px-3 font-bold">Landlord Claim (Example)</th>
+                <th className="py-2 px-3 font-bold">Minnesota Statutory / Reference Check</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200">
+              <tr>
+                <td className="py-2 px-3 font-semibold">Return Timeline</td>
+                <td className="py-2 px-3">35 days (5 weeks) post move-out</td>
+                <td className="py-2 px-3 text-rose-800 font-semibold">14 days past Minn. Stat. § 504B.178 21-day limit</td>
+              </tr>
+              <tr>
+                <td className="py-2 px-3 font-semibold">Deposit Interest (3 yrs)</td>
+                <td className="py-2 px-3">$0.00 credited</td>
+                <td className="py-2 px-3">$1,800 × 1% × 3 yrs = <strong>$54.00</strong> simple interest required</td>
+              </tr>
+              <tr>
+                <td className="py-2 px-3 font-semibold">Painting &amp; Cleaning Labor</td>
+                <td className="py-2 px-3">$650 withheld (full repaint/turn)</td>
+                <td className="py-2 px-3">After 3 yrs, routine interior paint is 100% depreciated under the 3-yr HUD 4350.3 industry reference ($0 ref. deductible)</td>
+              </tr>
+              <tr>
+                <td className="py-2 px-3 font-semibold">Bad-Faith Exposure</td>
+                <td className="py-2 px-3">Retained past deadline</td>
+                <td className="py-2 px-3">Withheld principal + applicable statutory damages + up to <strong>$500</strong> bad-faith penalty</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-[11px] text-slate-600 leading-relaxed">
+          <strong>Scope &amp; Disclaimer:</strong> HUD Handbook 4350.3 directly governs only HUD-subsidized housing. For private market-rate rentals, its useful-life schedule is cited solely as an industry reference; actual permitted deductions depend on your state&apos;s security deposit statute and lease terms. This page provides educational calculations by the TenantFig Editorial &amp; Data Team, not legal advice or individual representation.
+        </p>
       </section>
 
       <CalculatorAuthoritySection
@@ -383,6 +438,16 @@ export default function SecurityDepositPenaltyPage() {
               className="text-[#059669] font-semibold underline"
             >
               Massachusetts Mass.gov — Security Deposit Law (M.G.L. ch. 186 § 15B) ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.revisor.mn.gov/statutes/cite/504B.178"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#059669] font-semibold underline"
+            >
+              Minnesota Office of the Revisor — Minn. Stat. § 504B.178 (21-Day Return, 1% Interest &amp; $500 Penalty) ↗
             </a>
           </li>
         </ul>

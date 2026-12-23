@@ -17,6 +17,10 @@ export default function DepositPenaltyCalc() {
   const [forwardingSentDay, setForwardingSentDay] = useState(0);
   const [itemizedReceived, setItemizedReceived] = useState<'none' | 'late' | 'timely'>('late');
   const [wearAndTearDeduction, setWearAndTearDeduction] = useState(850);
+  const [moveOutDate, setMoveOutDate] = useState('2026-11-01');
+  const [statementDate, setStatementDate] = useState('2026-12-06');
+  const [paintingCleaningLabor, setPaintingCleaningLabor] = useState(650);
+  const [tenancyLengthYears, setTenancyLengthYears] = useState(3);
   const [badFaith, setBadFaith] = useState(true);
   const [showSampleModal, setShowSampleModal] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
@@ -60,7 +64,7 @@ export default function DepositPenaltyCalc() {
     [stateCode]
   );
 
-  const applyPreset = (preset: 'oakland' | 'austin' | 'brooklyn') => {
+  const applyPreset = (preset: 'oakland' | 'austin' | 'brooklyn' | 'mn_late_labor') => {
     if (preset === 'oakland') {
       setStateCode('CA');
       setDepositPaid(3600);
@@ -77,6 +81,20 @@ export default function DepositPenaltyCalc() {
       setForwardingSentDay(0);
       setItemizedReceived('none');
       setBadFaith(true);
+    } else if (preset === 'mn_late_labor') {
+      setMode('pro');
+      setStateCode('MN');
+      setDepositPaid(1800);
+      setWithheldAmount(650);
+      setMoveOutDate('2026-11-01');
+      setStatementDate('2026-12-06');
+      setDaysSinceMoveOut(35);
+      setForwardingSentDay(0);
+      setItemizedReceived('late');
+      setPaintingCleaningLabor(650);
+      setWearAndTearDeduction(650);
+      setTenancyLengthYears(3);
+      setBadFaith(true);
     } else {
       setStateCode('NY');
       setDepositPaid(3400);
@@ -87,6 +105,35 @@ export default function DepositPenaltyCalc() {
       setBadFaith(true);
     }
   };
+
+  const laborAudit = useMemo(() => {
+    const parseUtc = (iso: string) => {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+      if (!m) return null;
+      return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    };
+    const startMs = parseUtc(moveOutDate);
+    const endMs = parseUtc(statementDate);
+    const dateDiffDays =
+      startMs !== null && endMs !== null && endMs >= startMs
+        ? Math.round((endMs - startMs) / 86400000)
+        : daysSinceMoveOut;
+    const clampedYears = Math.max(0, Math.min(20, Number.isFinite(tenancyLengthYears) ? tenancyLengthYears : 0));
+    const paintUsefulLifeYrs = 3; // HUD 4350.3 industry reference only (not binding on private leases)
+    const depreciationRatio = Math.min(1, clampedYears / paintUsefulLifeYrs);
+    const remainingValueRatio = Math.max(0, 1 - depreciationRatio);
+    const safeLabor = Math.max(0, Number.isFinite(paintingCleaningLabor) ? paintingCleaningLabor : 0);
+    const referenceDeductibleBalance = Math.round(safeLabor * remainingValueRatio);
+    const disallowedWearShare = Math.max(0, safeLabor - referenceDeductibleBalance);
+    const mnSimpleInterest = Math.round(depositPaid * 0.01 * Math.max(1, clampedYears) * 100) / 100;
+    return {
+      dateDiffDays,
+      depreciationPct: Math.round(depreciationRatio * 100),
+      referenceDeductibleBalance,
+      disallowedWearShare,
+      mnSimpleInterest
+    };
+  }, [moveOutDate, statementDate, daysSinceMoveOut, paintingCleaningLabor, tenancyLengthYears, depositPaid]);
 
   const results = useMemo(() => {
     const effectiveDaysElapsed = statute.forwardingAddressTrigger
@@ -220,6 +267,13 @@ Sincerely,
         >
           Brooklyn, NY ($3,400 · 14d)
         </button>
+        <button
+          type="button"
+          onClick={() => applyPreset('mn_late_labor')}
+          className="px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-400 hover:border-amber-600 text-xs font-bold text-amber-950 cursor-pointer"
+        >
+          MN Late + Paint/Clean Audit (35d vs 21d)
+        </button>
         </div>
       </div>
 
@@ -350,6 +404,93 @@ Sincerely,
                     className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm tabular-nums"
                   />
                 </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Move-out Date</label>
+                  <input
+                    type="date"
+                    value={moveOutDate}
+                    onChange={(e) => {
+                      const next = e.target.value;
+                      setMoveOutDate(next);
+                      const s = Date.parse(`${next}T00:00:00Z`);
+                      const t = Date.parse(`${statementDate}T00:00:00Z`);
+                      if (!Number.isNaN(s) && !Number.isNaN(t) && t >= s) {
+                        setDaysSinceMoveOut(Math.round((t - s) / 86400000));
+                      }
+                    }}
+                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs tabular-nums bg-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Itemized Statement Date</label>
+                  <input
+                    type="date"
+                    value={statementDate}
+                    onChange={(e) => {
+                      const next = e.target.value;
+                      setStatementDate(next);
+                      const s = Date.parse(`${moveOutDate}T00:00:00Z`);
+                      const t = Date.parse(`${next}T00:00:00Z`);
+                      if (!Number.isNaN(s) && !Number.isNaN(t) && t >= s) {
+                        setDaysSinceMoveOut(Math.round((t - s) / 86400000));
+                      }
+                    }}
+                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs tabular-nums bg-white"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Painting &amp; Cleaning Labor ($)</label>
+                  <input
+                    type="number"
+                    value={paintingCleaningLabor}
+                    onChange={(e) => {
+                      const val = Math.max(0, Number(e.target.value));
+                      setPaintingCleaningLabor(val);
+                      setWearAndTearDeduction(val);
+                    }}
+                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm tabular-nums"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Tenancy Length (yrs)</label>
+                  <input
+                    type="number"
+                    step="0.5"
+                    min="0"
+                    value={tenancyLengthYears}
+                    onChange={(e) => setTenancyLengthYears(Math.max(0, Number(e.target.value)))}
+                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm tabular-nums"
+                  />
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-[11px] text-slate-700 space-y-1">
+                <div className="font-bold text-[#0f2747]">
+                  Labor &amp; Deadline Snapshot ({laborAudit.dateDiffDays}d elapsed vs. {results.deadlineDays}d {statute.code} limit)
+                </div>
+                <div className="flex flex-wrap justify-between gap-2 tabular-nums">
+                  <span>Ref. deductible after 3-yr paint wear ({laborAudit.depreciationPct}%):</span>
+                  <strong className="text-emerald-800">{fmt(laborAudit.referenceDeductibleBalance)}</strong>
+                </div>
+                <div className="flex flex-wrap justify-between gap-2 tabular-nums">
+                  <span>Disallowed normal wear share:</span>
+                  <strong className="text-rose-800">{fmt(laborAudit.disallowedWearShare)}</strong>
+                </div>
+                {statute.code === 'MN' && (
+                  <div className="flex flex-wrap justify-between gap-2 tabular-nums border-t border-amber-200/80 pt-1">
+                    <span>MN 1% simple annual interest est. ({tenancyLengthYears || 1}y):</span>
+                    <strong className="text-[#0f2747]">${laborAudit.mnSimpleInterest.toFixed(2)}</strong>
+                  </div>
+                )}
+                <p className="text-[10px] text-slate-600 pt-1 leading-snug">
+                  HUD Handbook 4350.3 useful-life schedules directly govern only HUD-subsidized housing. For private market-rate rentals, this proration is an industry reference only—final deductions depend on state deposit statutes and lease terms.
+                </p>
               </div>
 
               <label className="flex items-center space-x-2 text-xs font-semibold text-slate-700 cursor-pointer pt-1">
