@@ -79,6 +79,21 @@ export default function DeductionInvoiceAuditorPage() {
           ))}
         </div>
       </section>
+
+      <figure className="my-6 overflow-hidden rounded-xl border border-slate-200 bg-white p-3 sm:p-4 shadow-sm no-print">
+        <img
+          src="/images/charts/chart_tenantfig_deposit_return_days.webp"
+          alt="State Security Deposit Return Deadlines in Days After Move-Out"
+          width={1548}
+          height={810}
+          loading="lazy"
+          decoding="async"
+          className="h-auto w-full max-w-full rounded-lg"
+        />
+        <figcaption className="mt-2.5 text-center text-xs text-slate-600">
+          Statutory security deposit return deadlines by state after lease termination. Source: State landlord-tenant statutes.
+        </figcaption>
+      </figure>
     </div>
   );
 }
