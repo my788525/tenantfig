@@ -73,7 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 'Verified 2026 dataset of residential security deposit return deadlines, forwarding-address triggers, statutory bad-faith multipliers, small claims limits, and municipal rent caps across all 50 US states + DC and top 25 metro cities.',
               url: 'https://tenantfig.com/statutes/',
               datePublished: '2026-01-01',
-              dateModified: '2026-10-25',
+              dateModified: '2026-12-24',
               creator: { '@type': 'Organization', name: 'TenantFig' },
               spatialCoverage: { '@type': 'Place', name: 'United States' },
               temporalCoverage: '2026'
