@@ -77,7 +77,19 @@ export default function SecurityDepositPenaltyPage() {
               'https://www.revisor.mn.gov/statutes/cite/504B.178'
             ]
           }),
-          faqJsonLd(DEPOSIT_PENALTY_FAQS)
+          faqJsonLd(DEPOSIT_PENALTY_FAQS),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'VideoObject',
+            name: 'Late Security Deposit? How Missing the Deadline Costs 2x #Shorts',
+            description:
+              'Quick 38-second breakdown of how missing a state security deposit return deadline can trigger forfeiture of deductions and statutory 2x bad-faith damages.',
+            thumbnailUrl: ['https://i.ytimg.com/vi/127ETa3b7AY/hqdefault.jpg'],
+            uploadDate: '2026-12-23T00:00:00Z',
+            duration: 'PT38S',
+            embedUrl: 'https://www.youtube-nocookie.com/embed/127ETa3b7AY',
+            contentUrl: 'https://www.youtube.com/shorts/127ETa3b7AY'
+          }
         ]}
       />
       <div className="space-y-3 border-b border-slate-200 pb-6">
@@ -142,6 +154,32 @@ export default function SecurityDepositPenaltyPage() {
         toolkitsHref="/toolkits/"
         toolkitsLabel="Inspect Paid VIP Toolkit ($19 .DOCX / .XLSX) →"
       />
+
+      {/* Featured YouTube Shorts Walkthrough */}
+      <section className="no-print bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div className="text-center max-w-xl mx-auto mb-6">
+          <span className="inline-block px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold uppercase tracking-wider mb-2">
+            38-Second Video Summary
+          </span>
+          <h2 className="text-xl font-extrabold text-[#0f2747]">
+            Late Security Deposit? How Missing the Deadline Costs 2x
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 mt-1.5">
+            See why missing the statutory return clock can forfeit deductions and expose a landlord to double damages in states with 2x penalty statutes.
+          </p>
+        </div>
+        <div className="mx-auto w-full max-w-[340px] aspect-[9/16] rounded-2xl overflow-hidden border border-slate-200 bg-slate-950 shadow-md">
+          <iframe
+            className="w-full h-full"
+            src="https://www.youtube-nocookie.com/embed/127ETa3b7AY"
+            title="Late Security Deposit? How Missing the Deadline Costs 2x #Shorts"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </div>
+      </section>
 
       {/* Worked Verification Math Example */}
       <section className="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-3 no-print">
