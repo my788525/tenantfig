@@ -183,6 +183,54 @@ export default function WearAndTearPage() {
         ]}
         faqs={WEAR_AND_TEAR_FAQS}
       />
+
+      <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+        <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+          Worked Scenario · Excessive Repair Charge &amp; Double Damages
+        </div>
+        <h2 className="text-xl font-bold text-[#0f2747]">
+          Ohio Security Deposit Overcharge Audit (ORC § 5321.16 Example)
+        </h2>
+        <p className="text-sm text-slate-600 leading-relaxed">
+          Suppose a tenant moves out after 2 years with a <strong>$1,500</strong> security deposit. The landlord withholds <strong>$1,200</strong> to replace 4-year-old apartment carpet (5-year HUD useful life) and sends the itemized statement after day 35 without prior forwarding-address disputes.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-slate-200 rounded-lg overflow-hidden">
+            <thead className="bg-slate-50 text-left text-xs uppercase text-slate-600">
+              <tr>
+                <th className="px-4 py-2.5 border-b">Audit Step</th>
+                <th className="px-4 py-2.5 border-b">Formula / Statutory Rule</th>
+                <th className="px-4 py-2.5 border-b text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200">
+              <tr>
+                <td className="px-4 py-2.5 font-medium">Landlord Claimed Deduction</td>
+                <td className="px-4 py-2.5 text-slate-600">Full new carpet invoice</td>
+                <td className="px-4 py-2.5 text-right">$1,200</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2.5 font-medium">Allowed Prorated Charge (20% life left)</td>
+                <td className="px-4 py-2.5 text-slate-600">$1,200 × (1 yr ÷ 5 yr HUD 4350.3)</td>
+                <td className="px-4 py-2.5 text-right">$240</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2.5 font-medium">Wrongfully Withheld Balance</td>
+                <td className="px-4 py-2.5 text-slate-600">$1,200 − $240</td>
+                <td className="px-4 py-2.5 text-right font-semibold text-rose-700">$960</td>
+              </tr>
+              <tr className="bg-emerald-50/60">
+                <td className="px-4 py-2.5 font-bold text-[#0f2747]">Total Potential Recovery (OH 2× Penalty)</td>
+                <td className="px-4 py-2.5 text-slate-700">ORC § 5321.16(C): 2× wrongfully withheld + attorney fees</td>
+                <td className="px-4 py-2.5 text-right font-bold text-emerald-700">$1,920</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-xs text-slate-500">
+          Educational estimate only—not legal advice. Verify forwarding-address notice requirements under your state statute before filing in Small Claims Court.
+        </p>
+      </section>
     </div>
   );
 }
