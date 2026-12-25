@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import LeaseBreakCalc from '@/components/calculators/LeaseBreakCalc';
 import CalculatorAuthoritySection from '@/components/CalculatorAuthoritySection';
 import StatutoryAuditStamp from '@/components/StatutoryAuditStamp';
+import RoommateExitChecklist from '@/components/RoommateExitChecklist';
 import {
   JsonLd,
   breadcrumbJsonLd,
@@ -183,6 +184,8 @@ export default function LeaseBreakMitigationPage() {
         ]}
         faqs={LEASE_BREAK_FAQS}
       />
+
+      <RoommateExitChecklist />
     </div>
   );
 }
