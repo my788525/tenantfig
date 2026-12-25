@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { CITY_RENT_CAPS_2026, getCityBySlug } from '@/data/city_rent_caps_2026';
 import { JsonLd, breadcrumbJsonLd, faqJsonLd } from '@/components/JsonLd';
 import ToolPaywallDossier from '@/components/ToolPaywallDossier';
+import CopyTextButton from '@/components/CopyTextButton';
 import { fitTitle } from '@/lib/seo';
 
 export function generateStaticParams() {
@@ -178,6 +179,19 @@ export default async function CityDetailPage({ params }: { params: Promise<{ cit
           >
             Official {c.city} Housing Portal ↗
           </a>
+          <CopyTextButton
+            text={[
+              `${c.city}, ${c.stateCode} Rent Cap & Notice Objection Summary (2026)`,
+              `Ordinance: ${c.ordinanceName}`,
+              `Effective Rent Cap: ${c.hasLocalRentCap && c.effectiveMaxCapPct !== null ? `Max ${c.effectiveMaxCapPct}% (${c.annualCapFormula})` : `No local percentage cap (${c.annualCapFormula})`}`,
+              `Mandatory Written Notice: ${c.noticeDaysRequired} days`,
+              `Just Cause Eviction: ${c.justCauseEviction ? 'Yes' : 'State-level rules apply'}`,
+              `Exemptions: ${c.exemptionsSummary}`,
+              `Official Housing Portal: ${c.officialPortalUrl}`,
+              `Source: https://tenantfig.com/cities/${c.slug}/`,
+            ].join('\n')}
+            label="Copy Objection Summary"
+          />
         </div>
       </div>
 
