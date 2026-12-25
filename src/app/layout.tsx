@@ -25,11 +25,11 @@ export const metadata: Metadata = {
     canonical: './'
   },
   title: {
-    default: 'TenantFig — 2026 U.S. Tenant & Deposit Defense',
+    default: 'TenantFig — 2026–2027 U.S. Tenant & Deposit Defense',
     template: '%s | TenantFig'
   },
   description:
-    'Institutional-grade 2026 U.S. tenant statutory defense calculators: security deposit 2x/3x penalty clocks, HUD carpet & paint depreciation, rent increase caps (CA AB 1482, NYC Good Cause), lease break mitigation, and small claims ROI across all 51 jurisdictions.',
+    'Institutional-grade 2026–2027 U.S. tenant statutory defense calculators: security deposit 2x/3x penalty clocks, HUD carpet & paint depreciation, rent increase caps (CA AB 1482, NYC Good Cause), lease break mitigation, and small claims ROI across all 51 jurisdictions.',
   keywords: [
     'security deposit penalty calculator',
     'normal wear and tear carpet depreciation',

@@ -15,9 +15,9 @@ import {
 } from '@/components/visuals/DepositVisuals';
 
 export const metadata: Metadata = {
-  title: 'Security Deposit & Tenant Rights Calculator (2026)',
+  title: 'Security Deposit & Tenant Rights Calculator (2026–2027)',
   description:
-    'Audit security deposit deductions, 2x/3x bad-faith penalties, and 2026 rent-increase caps across all 51 US jurisdictions. Free, no signup.',
+    'Audit security deposit deductions, 2x/3x bad-faith penalties, and 2026–2027 rent-increase caps across all 51 US jurisdictions. Free, no signup.',
   alternates: {
     canonical: '/'
   }
