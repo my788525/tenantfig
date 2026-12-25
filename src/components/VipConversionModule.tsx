@@ -66,11 +66,16 @@ export default function VipConversionModule({
       maximumFractionDigits: 0,
     }).format(n);
 
-  const todayStr = new Date().toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  });
+  const [todayStr, setTodayStr] = useState('');
+  useEffect(() => {
+    setTodayStr(
+      new Date().toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+      })
+    );
+  }, []);
 
   // [C5] IntersectionObserver for vip_preview_viewed (once)
   useEffect(() => {
