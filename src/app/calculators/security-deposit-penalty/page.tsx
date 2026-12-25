@@ -502,6 +502,26 @@ export default function SecurityDepositPenaltyPage() {
         />
         <figcaption className="mt-2 text-center text-xs text-slate-500">Statutory landlord security deposit return deadlines across major U.S. states.</figcaption>
       </figure>
+
+      <section data-matrix-preview="1" className="my-8 rounded-xl border border-slate-200 bg-slate-50/80 p-5 sm:p-6">
+        <p className="text-xs font-semibold uppercase tracking-wider text-slate-600">Optional Editable Workbook · 2027 Preview</p>
+        <h2 className="mt-1 text-lg font-bold text-slate-900">Security Deposit Demand & Statutory Penalty Ledger</h2>
+        <p className="mt-1.5 text-sm text-slate-700 leading-relaxed">Document move-out photos, statutory return deadlines, and itemized landlord deductions in an editable log ready for certified-mail follow-up.</p>
+        <figure className="mt-4">
+          <img
+            src="/previews/tenantfig_Security_Deposit_Demand_Calc_2027_preview_1200.webp"
+            alt="Preview of the 2027 Security Deposit Demand Calculator and itemized deduction log"
+            width={1200}
+            height={675}
+            loading="lazy"
+            className="w-full max-w-2xl h-auto rounded-lg border border-slate-200 bg-white shadow-sm"
+          />
+          <figcaption className="mt-2 text-xs text-slate-500">
+            Preview of the optional editable 2027 workbook. Free .gov forms stay free; optional toolkit includes a 14-day full refund guarantee.
+          </figcaption>
+        </figure>
+      </section>
+
 </div>
   );
 }
