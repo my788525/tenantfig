@@ -490,6 +490,18 @@ export default function SecurityDepositPenaltyPage() {
           </li>
         </ul>
       </section>
-    </div>
+    
+      <figure className="my-8 mx-auto w-full max-w-4xl">
+        <img
+          src="/charts/tenantfig_deposit_return_days.webp"
+          alt="State security deposit return deadline days chart"
+          width={1200}
+          height={675}
+          loading="lazy"
+          className="w-full h-auto rounded-xl border border-slate-200 bg-white"
+        />
+        <figcaption className="mt-2 text-center text-xs text-slate-500">Statutory landlord security deposit return deadlines across major U.S. states.</figcaption>
+      </figure>
+</div>
   );
 }
