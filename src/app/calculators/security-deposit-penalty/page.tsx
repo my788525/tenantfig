@@ -503,10 +503,20 @@ export default function SecurityDepositPenaltyPage() {
         <figcaption className="mt-2 text-center text-xs text-slate-500">Statutory landlord security deposit return deadlines across major U.S. states.</figcaption>
       </figure>
 
-      <section data-matrix-preview="1" className="my-8 rounded-xl border border-slate-200 bg-slate-50/80 p-5 sm:p-6">
-        <p className="text-xs font-semibold uppercase tracking-wider text-slate-600">Optional Editable Workbook · 2027 Preview</p>
-        <h2 className="mt-1 text-lg font-bold text-slate-900">Security Deposit Demand & Statutory Penalty Ledger</h2>
-        <p className="mt-1.5 text-sm text-slate-700 leading-relaxed">Document move-out photos, statutory return deadlines, and itemized landlord deductions in an editable log ready for certified-mail follow-up.</p>
+      <section data-matrix-offer="1" data-offer-slot="inline" data-offer-id="prod_YREqauhBueVBKVe63h2zt" className="my-8 rounded-xl border border-slate-200 bg-slate-50/80 p-5 sm:p-6">
+        <p className="text-xs font-semibold uppercase tracking-wider text-slate-600">Optional Editable Workbook · $14.00 One-Time</p>
+        <h2 className="mt-1 text-lg font-bold text-slate-900">Security Deposit &amp; Statutory Penalty Tracker (2027)</h2>
+        <p className="mt-1.5 text-sm text-slate-700 leading-relaxed">Document move-out photos, statutory return deadlines, and itemized landlord deductions in an editable log ready for certified-mail follow-up. No Macros · Excel &amp; Google Sheets · Edit Blue Cells Only · One-Time Purchase · 14-day full refund.</p>
+        <div className="mt-4">
+          <a
+            href="https://www.creem.io/product/prod_YREqauhBueVBKVe63h2zt?src=tenantfig_deposit"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 transition"
+          >
+            Get 2027 Tracker ($14.00) &rarr;
+          </a>
+        </div>
         <figure className="mt-4">
           <img
             src="/previews/tenantfig_Security_Deposit_Demand_Calc_2027_preview_1200.webp"
