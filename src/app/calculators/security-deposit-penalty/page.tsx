@@ -532,6 +532,21 @@ export default function SecurityDepositPenaltyPage() {
         </figure>
       </section>
 
+      <section id="tx-30-day-scenario" className="rounded-xl border border-slate-200 bg-white p-6 space-y-3">
+        <div className="text-xs font-mono uppercase tracking-widest text-[#c8a24a] font-bold">
+          WORKED SCENARIO · TEX. PROP. CODE § 92.109
+        </div>
+        <h2 className="text-xl font-extrabold text-[#0f2747]">
+          Texas 30-Day Security Deposit Bad-Faith Recovery Example
+        </h2>
+        <p className="text-sm text-slate-700 leading-relaxed">
+          Under <strong>Texas Property Code § 92.103 &amp; § 92.109</strong>, a landlord must return the deposit or an itemized deduction list within <strong>30 days</strong> after you surrender possession and provide a written forwarding address. If $1,500 is withheld in bad faith (no timely list or unsupported deductions), statutory damages reach <strong>$100 + 3× wrongfully withheld ($4,500) = $4,600</strong> plus reasonable attorney fees in Justice Court (Small Claims).
+        </p>
+        <p className="text-xs text-slate-500">
+          Informational estimate only — not legal representation. Bring your signed lease, move-out photos, USPS Certified Mail forwarding-address receipt, and any late landlord correspondence when consulting a Texas tenant attorney or filing pro se.
+        </p>
+      </section>
+
 </div>
   );
 }

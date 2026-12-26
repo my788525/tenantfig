@@ -108,6 +108,49 @@ export default function LandlordIgnoredDemandLetterPage() {
       {/* FAQ Section */}
       <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-4">
         <div className="text-xs font-mono uppercase tracking-widest text-[#c8a24a] font-bold">
+          SCENARIO ADD-ON · UCC § 3-310 &amp; GRACE PERIODS
+        </div>
+        <h2 className="text-xl font-extrabold text-[#0f2747]">
+          Lost Rent Check &amp; Late-Fee Waiver Checklist
+        </h2>
+        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          If your landlord misplaces a timely rent check, <strong>UCC § 3-310</strong> suspends the underlying obligation while an uncertified check is held—meaning a landlord cannot claim late fees until a replacement request is documented. Never cancel a check without written acknowledgment of loss and a stop-payment fee waiver offset.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr className="border-b-2 border-[#0f2747]/15 text-[#0f2747] font-extrabold">
+                <th className="py-2 pr-4">Cost Item</th>
+                <th className="py-2 pr-4">Typical Range</th>
+                <th className="py-2">Who Should Pay?</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200 text-slate-700">
+              <tr>
+                <td className="py-2.5 pr-4 font-bold text-[#0f2747]">Bank Stop-Payment Fee</td>
+                <td className="py-2.5 pr-4">$30 – $35</td>
+                <td className="py-2.5">Offset against replacement check if landlord lost the original.</td>
+              </tr>
+              <tr>
+                <td className="py-2.5 pr-4 font-bold text-[#0f2747]">Improper Late Fee</td>
+                <td className="py-2.5 pr-4">5% – 10% of rent</td>
+                <td className="py-2.5">Dispute in writing using check-image/mail-date proof.</td>
+              </tr>
+              <tr>
+                <td className="py-2.5 pr-4 font-bold text-[#0f2747]">USPS Certified Mail Proof</td>
+                <td className="py-2.5 pr-4">~$9 – $11</td>
+                <td className="py-2.5">Required paper trail before issuing any second check.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul className="list-disc pl-5 text-xs sm:text-sm text-slate-700 space-y-1">
+          <li>Request a <strong>written confirmation</strong> from the landlord stating the original check is lost and will be destroyed if found.</li>
+          <li>Place a bank stop-payment on the original check number and save the bank confirmation PDF ($30–$35 fee).</li>
+          <li>Send the replacement check via <strong>USPS Certified Mail</strong> (or tracked ACH/portal receipt) deducting the stop-payment fee only with written notice.</li>
+          <li>Note: This is general statutory education, not legal representation. Consult a local tenant-rights attorney if a 3-day pay-or-quit notice is issued.</li>
+        </ul>
+        <div className="pt-4 border-t border-slate-100 text-xs font-mono uppercase tracking-widest text-[#c8a24a] font-bold">
           ESCALATION FREQUENTLY ASKED QUESTIONS
         </div>
         <h2 className="text-xl font-extrabold text-[#0f2747]">
