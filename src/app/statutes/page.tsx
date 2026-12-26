@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { TENANT_STATUTES_2026 } from '@/data/tenant_statutes_2026';
+import { CiteThisPage } from '@/components/CiteThisPage';
 
 export const metadata: Metadata = {
   title: '2026 Master Statutory Citation Ledger',
@@ -43,6 +44,19 @@ export default function StatutesLedgerPage() {
           </table>
         </div>
       </div>
+
+      <CiteThisPage
+        siteName="TenantFig"
+        pageTitle="Master 2026 Statutory Citation Ledger (51 Jurisdictions)"
+        canonicalUrl="https://tenantfig.com/statutes/"
+        updatedDate="December 26, 2026"
+        yearLabel="2026–2027"
+        sources={[
+          { label: 'California Civil Code § 1950.5 — Security Deposits', url: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5' },
+          { label: 'Texas Property Code Chapter 92 — Residential Tenancies', url: 'https://statutes.capitol.texas.gov/Docs/PR/htm/PR.92.htm' },
+          { label: 'New York General Obligations Law § 7-108', url: 'https://www.nysenate.gov/legislation/laws/GOB/7-108' },
+        ]}
+      />
     </div>
   );
 }

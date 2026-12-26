@@ -6,6 +6,7 @@ import {
   MoveOutToSmallClaimsTimelineSvg,
 } from '@/components/visuals/DepositVisuals';
 import { JsonLd } from '@/components/JsonLd';
+import { CiteThisPage } from '@/components/CiteThisPage';
 
 export const metadata: Metadata = {
   title: '2026–2027 50-State Security Deposit Index: Deadlines, Multipliers & Interest | TenantFig',
@@ -37,6 +38,12 @@ export default function FiftyStateDepositIndexPage() {
       'security deposit penalty multiplier',
       'small claims court limit',
       'landlord tenant statute 2026',
+    ],
+    citation: [
+      { '@type': 'CreativeWork', name: 'California Civil Code § 1950.5 — Security Deposits', url: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5' },
+      { '@type': 'CreativeWork', name: 'New York General Obligations Law § 7-108', url: 'https://www.nysenate.gov/legislation/laws/GOB/7-108' },
+      { '@type': 'CreativeWork', name: 'Texas Property Code §§ 92.103–92.109', url: 'https://statutes.capitol.texas.gov/Docs/PR/htm/PR.92.htm' },
+      { '@type': 'CreativeWork', name: 'Florida Statutes § 83.49 — Deposit Money or Advance Rent', url: 'https://www.leg.state.fl.us/statutes/' },
     ],
   };
 
@@ -135,6 +142,20 @@ export default function FiftyStateDepositIndexPage() {
             </ul>
           </div>
         </section>
+
+        <CiteThisPage
+          siteName="TenantFig"
+          pageTitle="2026–2027 50-State Security Deposit Statutory Index"
+          canonicalUrl="https://tenantfig.com/research/2026-2027-50-state-security-deposit-index/"
+          updatedDate="December 26, 2026"
+          yearLabel="2026–2027"
+          sources={[
+            { label: 'California Civil Code § 1950.5 — Security Deposits (leginfo.legislature.ca.gov)', url: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5' },
+            { label: 'New York General Obligations Law § 7-108 (nysenate.gov)', url: 'https://www.nysenate.gov/legislation/laws/GOB/7-108' },
+            { label: 'Texas Property Code §§ 92.103–92.109 (statutes.capitol.texas.gov)', url: 'https://statutes.capitol.texas.gov/Docs/PR/htm/PR.92.htm' },
+            { label: 'Florida Statutes § 83.49 — Deposit Money or Advance Rent (leg.state.fl.us)', url: 'https://www.leg.state.fl.us/statutes/' },
+          ]}
+        />
       </div>
     </div>
   );
