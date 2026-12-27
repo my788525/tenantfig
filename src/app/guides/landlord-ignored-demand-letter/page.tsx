@@ -6,7 +6,7 @@ import TableExitCaptureStrip from '@/components/TableExitCaptureStrip';
 import IgnoredDemandEscalationClient from './IgnoredDemandEscalationClient';
 
 export const metadata: Metadata = {
-  title: 'Landlord Ignored Demand Letter? 3-Step Guide (2026–2027)',
+  title: 'Landlord Ignored Demand Letter (2026–2027)',
   description:
     'What to do when your landlord ignores a certified security deposit demand letter: copy the State AG & Real Estate Board, calculate 2x–3x Small Claims damages, and pack your court evidence binder.',
   alternates: {
