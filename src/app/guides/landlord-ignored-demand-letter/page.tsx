@@ -6,7 +6,7 @@ import TableExitCaptureStrip from '@/components/TableExitCaptureStrip';
 import IgnoredDemandEscalationClient from './IgnoredDemandEscalationClient';
 
 export const metadata: Metadata = {
-  title: 'Landlord Ignored Your Demand Letter? 3-Step Escalation Roadmap (2026)',
+  title: 'Landlord Ignored Demand Letter? 3-Step Guide (2026–2027)',
   description:
     'What to do when your landlord ignores a certified security deposit demand letter: copy the State AG & Real Estate Board, calculate 2x–3x Small Claims damages, and pack your court evidence binder.',
   alternates: {
@@ -163,6 +163,13 @@ export default function LandlordIgnoredDemandLetterPage() {
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{f.answer}</p>
             </div>
           ))}
+        </div>
+        <div className="pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600">
+          <div className="font-bold text-slate-800">Official Government Housing &amp; Consumer Sources</div>
+          <ul className="list-disc pl-5 space-y-1">
+            <li><a href="https://www.usa.gov/housing-complaints" target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-900">USA.gov — Housing Complaints &amp; Tenant Rights</a></li>
+            <li><a href="https://www.usa.gov/state-attorney-general" target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-900">USA.gov — Find Your State Attorney General</a></li>
+          </ul>
         </div>
         <div className="pt-4 border-t border-slate-100 flex flex-wrap gap-3 text-xs font-bold">
           <Link href="/calculators/small-claims-roi/" className="text-[#059669] hover:underline">
