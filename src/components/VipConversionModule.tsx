@@ -118,7 +118,7 @@ export default function VipConversionModule({
       `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
       `DTSTART;VALUE=DATE:${ymd}`,
       `SUMMARY:${stateName} Security Deposit Statutory Deadline (${statuteCitation})`,
-      `DESCRIPTION:Check Certified Mail receipt & landlord itemized accounting for your ${fmt(totalClaim)} claim. Return to https://tenantfig.com/calculators/deposit-penalty/ to generate your Demand Dossier.`,
+      `DESCRIPTION:Check Certified Mail receipt & landlord itemized accounting for your ${fmt(totalClaim)} claim. Return to https://tenantfig.com/calculators/security-deposit-penalty/ to generate your Demand Dossier.`,
       'END:VEVENT',
       'END:VCALENDAR',
     ].join('\r\n');

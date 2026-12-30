@@ -116,8 +116,12 @@ export default function ToolPaywallDossier({
     }
   };
 
-  const checkoutUrl = `https://checkout.dodopayments.com/buy/${encodeURIComponent(pid)}`;
-  const allAccessUrl = `https://checkout.dodopayments.com/buy/${encodeURIComponent(MATRIX_ALL_ACCESS_PID)}`;
+  const checkoutUrl = pid.startsWith('prod_')
+    ? `https://mail.lianu.com/api/creem/checkout?pid=${encodeURIComponent(pid)}`
+    : `https://checkout.dodopayments.com/buy/${encodeURIComponent(pid)}`;
+  const allAccessUrl = MATRIX_ALL_ACCESS_PID.startsWith('prod_')
+    ? `https://mail.lianu.com/api/creem/checkout?pid=${encodeURIComponent(MATRIX_ALL_ACCESS_PID)}`
+    : `https://checkout.dodopayments.com/buy/${encodeURIComponent(MATRIX_ALL_ACCESS_PID)}`;
   const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=4&data=${encodeURIComponent(checkoutUrl)}`;
 
   const handleCheckout = (targetPid: string, targetUrl: string) => {
