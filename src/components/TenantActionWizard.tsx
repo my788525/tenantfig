@@ -767,7 +767,7 @@ Failure to cure within 7 business days will result in formal escalation to Small
                 const isMatched = tier.pid === audit.matchedTier.pid;
                 const buyUrl = tier.pid.startsWith('prod_')
                   ? `https://mail.lianu.com/api/creem/checkout?pid=${encodeURIComponent(tier.pid)}`
-                  : `https://checkout.dodopayments.com/buy/${encodeURIComponent(tier.pid)}`;
+                  : '/toolkits/';
                 return (
                   <div
                     key={tier.pid}
