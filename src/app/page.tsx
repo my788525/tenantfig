@@ -426,7 +426,7 @@ export default function HomePage() {
               Most &ldquo;double damages&rdquo; statutes award <strong>2x total</strong> (withheld principal + an equal penalty), <em>not</em> principal + 2x (which would equal 3x). Always verify your state&apos;s exact statutory structure (e.g., MN § 504B.178 subd. 4 &amp; 7, WI § 100.20(5), MI § 554.613).
             </p>
             <p>
-              <strong>HUD Handbook 4350.3 Scope:</strong> Directly governs only HUD-subsidized multifamily housing (e.g., project-based Section 8). For private market-rate rentals, its useful-life schedule is an industry reference only; state law and your lease control.
+              <strong>HUD Handbook 4350.3 Scope &amp; HOTMA Effective Dates:</strong> Directly governs only HUD-subsidized multifamily housing (e.g., project-based Section 8 / PBRA). For private market-rate rentals, its useful-life schedule is an industry reference only; state law and your lease control. Note that HOTMA Sections 102 &amp; 104 are mandatory Jan 1, 2027 for Public &amp; Indian Housing (HCV/PBV/Public Housing, Notice PIH 2026-15, barring MTW/FRS exceptions), while HUD Multifamily (PBRA/202/811) and HOPWA/ESG/CoC are delayed to Jan 1, 2028 (Notice H 2026-07).
             </p>
             <p>
               <strong>Official &amp; Free Authoritative Sources:</strong>{' '}
