@@ -1,7 +1,19 @@
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { CITY_RENT_CAPS_2026 } from '@/data/city_rent_caps_2026';
+
+interface SafmrEntry {
+  a: string;
+  f: [number, number, number, number, number];
+}
+
+interface SafmrShard {
+  prefix: string;
+  zips: Record<string, SafmrEntry>;
+}
+
+const BEDROOM_OPTIONS = ['0BR (Studio)', '1BR', '2BR', '3BR', '4BR'] as const;
 import StatutoryBriefBox from '@/components/StatutoryBriefBox';
 import ToolPaywallDossier from '@/components/ToolPaywallDossier';
 import { saveProPrefill } from '@/lib/proPrefill';
@@ -14,6 +26,55 @@ export default function RentIncreaseCapCalc() {
   const [localCpi, setLocalCpi] = useState(3.45);
   const [noticeDaysGiven, setNoticeDaysGiven] = useState(60);
   const [isCoveredUnit, setIsCoveredUnit] = useState(true);
+
+  const safmrCacheRef = useRef<Map<string, SafmrShard>>(new Map());
+  const [benchZip, setBenchZip] = useState('');
+  const [benchBedrooms, setBenchBedrooms] = useState(2);
+  const [benchStatus, setBenchStatus] = useState<'idle' | 'loading' | 'found' | 'missing' | 'error'>('idle');
+  const [benchEntry, setBenchEntry] = useState<SafmrEntry | null>(null);
+
+  const handleFetchSafmr = async () => {
+    const clean = benchZip.trim();
+    if (!/^\d{5}$/.test(clean)) {
+      setBenchStatus('error');
+      setBenchEntry(null);
+      return;
+    }
+    setBenchStatus('loading');
+    try {
+      const prefix = clean.slice(0, 2);
+      let shard = safmrCacheRef.current.get(prefix);
+      if (!shard) {
+        const res = await fetch(`https://voucherfig.com/data/safmr-2027/${prefix}.json`);
+        if (!res.ok) {
+          setBenchStatus('missing');
+          setBenchEntry(null);
+          return;
+        }
+        shard = (await res.json()) as SafmrShard;
+        safmrCacheRef.current.set(prefix, shard);
+      }
+      const entry = shard.zips?.[clean];
+      if (!entry) {
+        setBenchStatus('missing');
+        setBenchEntry(null);
+        return;
+      }
+      setBenchEntry(entry);
+      setBenchStatus('found');
+    } catch {
+      setBenchStatus('error');
+      setBenchEntry(null);
+    }
+  };
+
+  const benchComparison = useMemo(() => {
+    if (!benchEntry) return null;
+    const safmrRent = benchEntry.f[benchBedrooms];
+    const diff = proposedRent - safmrRent;
+    const pctDiff = safmrRent > 0 ? (diff / safmrRent) * 100 : 0;
+    return { safmrRent, diff, pctDiff };
+  }, [benchEntry, benchBedrooms, proposedRent]);
 
   const city = useMemo(
     () => CITY_RENT_CAPS_2026.find((c) => c.slug === citySlug) || CITY_RENT_CAPS_2026[0],
@@ -309,6 +370,128 @@ Please issue a compliant renewal offer at or below ${fmt(results.maxLegalRent)}/
         verdict={`${city.annualCapFormula}. ${city.exemptionsSummary}`}
         noticeText={noticeText}
       />
+
+      <section
+        aria-label="Compare Against Local HUD FY2027 Market Rent"
+        className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4"
+      >
+        <div>
+          <div className="text-[11px] font-mono uppercase tracking-widest text-[#0f2747]/70 font-bold">
+            Optional Market Benchmark
+          </div>
+          <h2 className="text-lg font-extrabold text-[#0f2747] mt-0.5">
+            Compare Against Local HUD FY2027 Market Rent (ZIP)
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+          <div className="sm:col-span-5">
+            <label htmlFor="safmr-zip" className="block text-xs font-bold text-slate-700 mb-1">
+              5-Digit ZIP Code
+            </label>
+            <input
+              id="safmr-zip"
+              type="text"
+              inputMode="numeric"
+              maxLength={5}
+              placeholder="e.g. 10001"
+              value={benchZip}
+              onChange={(e) => setBenchZip(e.target.value.replace(/\D/g, '').slice(0, 5))}
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm tabular-nums"
+            />
+          </div>
+          <div className="sm:col-span-4">
+            <label htmlFor="safmr-br" className="block text-xs font-bold text-slate-700 mb-1">
+              Bedrooms
+            </label>
+            <select
+              id="safmr-br"
+              value={benchBedrooms}
+              onChange={(e) => setBenchBedrooms(Number(e.target.value))}
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
+            >
+              {BEDROOM_OPTIONS.map((label, idx) => (
+                <option key={label} value={idx}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="sm:col-span-3">
+            <button
+              type="button"
+              onClick={handleFetchSafmr}
+              disabled={benchStatus === 'loading'}
+              className="w-full rounded-xl bg-[#0f2747] hover:bg-[#173660] text-white text-sm font-bold px-4 py-2 transition cursor-pointer disabled:opacity-60"
+            >
+              {benchStatus === 'loading' ? 'Loading…' : 'Check ZIP'}
+            </button>
+          </div>
+        </div>
+
+        {benchStatus === 'error' && (
+          <p className="text-xs text-red-700 font-medium">
+            Enter a valid 5-digit U.S. ZIP code to look up the HUD FY2027 SAFMR benchmark.
+          </p>
+        )}
+
+        {benchStatus === 'missing' && (
+          <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3">
+            ZIP {benchZip} is not published in the official HUD FY2027 Small Area FMR table. Rural or non-SAFMR areas use county-level FMR instead.
+          </p>
+        )}
+
+        {benchStatus === 'found' && benchEntry && benchComparison && (
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <div className="text-xs text-slate-600">Proposed New Rent</div>
+              <div className="text-xl font-black text-[#0f2747] tabular-nums mt-0.5">
+                {fmt(proposedRent)}/mo
+              </div>
+            </div>
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <div className="text-xs text-slate-600">
+                HUD FY2027 SAFMR ({BEDROOM_OPTIONS[benchBedrooms]})
+              </div>
+              <div className="text-xl font-black text-[#0f2747] tabular-nums mt-0.5">
+                {fmt(benchComparison.safmrRent)}/mo
+              </div>
+              <div className="text-[11px] text-slate-500 truncate mt-0.5">{benchEntry.a}</div>
+            </div>
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <div className="text-xs text-slate-600">vs. 40th-Percentile Benchmark</div>
+              <div
+                className={`text-xl font-black tabular-nums mt-0.5 ${
+                  benchComparison.diff > 0 ? 'text-amber-700' : 'text-emerald-700'
+                }`}
+              >
+                {benchComparison.diff >= 0 ? '+' : '-'}
+                {fmt(Math.abs(benchComparison.diff))}{' '}
+                <span className="text-sm font-bold">
+                  ({benchComparison.pctDiff >= 0 ? '+' : ''}
+                  {benchComparison.pctDiff.toFixed(1)}%)
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <p className="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-3 leading-relaxed">
+          <strong>Compliance boundary:</strong> HUD SAFMR is a market reference benchmark (40th-percentile benchmark), not a state or municipal statutory rent cap. Use it for renewal negotiation context only; it does not replace statutory cap calculations above.
+        </p>
+
+        <p className="text-[11px] text-slate-500">
+          Benchmark: HUD FY2027 SAFMR via{' '}
+          <a
+            href="https://voucherfig.com/"
+            target="_blank"
+            rel="noopener"
+            className="text-[#0f2747] font-semibold underline underline-offset-2"
+          >
+            VoucherFig
+          </a>
+        </p>
+      </section>
 
       <ToolPaywallDossier
         dynamicAmount={fmt(results.annualOvercharge)}

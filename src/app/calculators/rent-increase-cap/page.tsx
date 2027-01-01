@@ -70,7 +70,7 @@ export default function RentIncreaseCapPage() {
               '25-city municipal rent cap and statutory notice-period compliance calculator.',
             url: 'https://tenantfig.com/calculators/rent-increase-cap/',
             datePublished: '2026-10-25',
-            dateModified: '2026-12-17',
+            dateModified: '2027-01-01',
             citation: [
               'https://www.consumerfinance.gov/housing/',
               'https://www.huduser.gov/portal/datasets/fmr.html',
@@ -87,7 +87,7 @@ export default function RentIncreaseCapPage() {
           <span className="text-[#c8a24a] font-bold">CALCULATOR 03 · 25 METRO ORDINANCES</span>
           <span className="text-slate-300">·</span>
           <span className="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold normal-case tracking-normal">
-            Updated: Dec 17, 2026
+            Updated: Jan 1, 2027
           </span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0f2747] tracking-tight">
