@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import RentIncreaseCapCalc from '@/components/calculators/RentIncreaseCapCalc';
+import NyGoodCauseEvictionPanel from '@/components/calculators/NyGoodCauseEvictionPanel';
 import CalculatorAuthoritySection from '@/components/CalculatorAuthoritySection';
 import StatutoryAuditStamp from '@/components/StatutoryAuditStamp';
 import {
@@ -130,8 +131,9 @@ export default function RentIncreaseCapPage() {
           .
         </p>
       </div>
-      <StatutoryAuditStamp auditedDate="Updated: Dec 17, 2026" />
+      <StatutoryAuditStamp auditedDate="Updated: Jan 2, 2027" />
       <RentIncreaseCapCalc />
+      <NyGoodCauseEvictionPanel />
 
       {/* Worked Verification Math Example */}
       <section className="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-3 no-print">
